@@ -7,7 +7,7 @@
 
 [functions]
   node_bundler = "esbuild"
-  included_files = ["all-99-biases.js", "lib/**"]
+  included_files = ["lib/**", "content/**"]
 
 [[redirects]]
   from = "/api/venice/image"
@@ -40,9 +40,37 @@
   force = true
 
 [[redirects]]
+  from = "/api/diagnose"
+  to = "/.netlify/functions/diagnose"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/bias-learning-hub.html"
   to = "/"
   status = 301
+
+[[redirects]]
+  from = "/enhanced-index.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/complete-54-biases.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/comprehensive-bias-guide.html"
+  to = "/"
+  status = 301
+
+
+[[redirects]]
+  from = "/content/*"
+  to = "/404.html"
+  status = 404
+  force = true
 
 [[redirects]]
   from = "/*"

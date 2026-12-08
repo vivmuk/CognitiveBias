@@ -12,7 +12,6 @@ const fs = require('fs');
 const fsp = require('fs/promises');
 const path = require('path');
 const zlib = require('zlib');
-const { Readable } = require('stream');
 const venice = require('./lib/venice');
 
 const ROOT = __dirname;
@@ -42,8 +41,11 @@ const COMPRESSIBLE = /^(text\/|application\/(json|xml|manifest)|image\/svg)/;
 // Never serve server-side source, config or VCS data.
 const DENY = [
     /^\/\./, /\/\./, /^\/node_modules\//, /^\/lib\//, /^\/scripts\//, /^\/test\//, /^\/netlify\//,
-    /^\/server\.js$/, /^\/package(-lock)?\.json$/, /^\/railway\.json$/, /^\/netlify\.toml$/
+    /^\/content\//, /^\/server\.js$/, /^\/package(-lock)?\.json$/, /^\/railway\.json$/, /^\/netlify\.toml$/
 ];
+
+// Old pages from earlier versions of the site.
+const LEGACY = new Set(['/index.html', '/bias-learning-hub.html', '/enhanced-index.html', '/complete-54-biases.html', '/comprehensive-bias-guide.html']);
 
 // ---------------------------------------------------------------------------
 // Image cache (images/biases/bias-<id>.<ext> + manifest.json)
@@ -183,6 +185,8 @@ async function serveStatic(req, res, pathname) {
     try { rel = decodeURIComponent(pathname); } catch (_) { return notFound(res); }
     if (rel.includes('\0') || DENY.some(r => r.test(rel))) return notFound(res);
     if (rel.endsWith('/')) rel += 'index.html';
+    // Extensionless URLs such as /dashboard resolve to dashboard.html.
+    else if (!path.extname(rel) && fs.existsSync(path.join(ROOT, rel + '.html'))) rel += '.html';
 
     const file = path.join(ROOT, path.normalize(rel));
     if (!file.startsWith(ROOT + path.sep)) return notFound(res);
@@ -252,26 +256,84 @@ async function handleChat(req, res) {
     const body = await readJson(req);
     const { key, source } = venice.resolveKey(req.headers);
     if (source === 'server' && rateLimited(clientIp(req), 'chat', 40, 600e3)) {
-        throw new venice.VeniceError(429, 'The shared AI quota is busy — wait a few minutes or add your own Venice key.', 'RATE_LIMITED');
+        throw new venice.VeniceError(429, 'The shared AI quota is busy. Wait a few minutes or add your own Venice key.', 'RATE_LIMITED');
     }
 
     const abort = new AbortController();
     res.on('close', () => { if (!res.writableEnded) abort.abort(); });
 
-    const { res: up, model, stream } = await venice.chat(key, body, abort.signal);
-    if (stream && up.body) {
+    if (body.stream !== true) {
+        const out = await venice.chatComplete(key, body, abort.signal);
+        res.setHeader('X-Venice-Model', out.model);
+        return sendJson(res, 200, venice.completionBody(out));
+    }
+
+    // Normalised SSE: OpenAI-style content deltas only (thinking stripped), then a
+    // final meta event and [DONE]. Headers are sent with the first visible text, so a
+    // model that fails before answering is replaced by the next one transparently.
+    const send = obj => res.write(`data: ${JSON.stringify(obj)}\n\n`);
+    const open = () => {
+        if (res.headersSent) return;
         res.writeHead(200, {
             'Content-Type': 'text/event-stream; charset=utf-8',
             'Cache-Control': 'no-store',
-            'X-Accel-Buffering': 'no',
-            'X-Venice-Model': model
+            'X-Accel-Buffering': 'no'
         });
-        Readable.fromWeb(up.body).on('error', () => res.end()).pipe(res);
-        return;
+    };
+    try {
+        const out = await venice.chatStream(key, body, {
+            signal: abort.signal,
+            onDelta: text => { open(); send({ choices: [{ index: 0, delta: { content: text } }] }); }
+        });
+        open();
+        send({ meta: { model: out.model, warning: out.error || undefined } });
+        res.end('data: [DONE]\n\n');
+    } catch (err) {
+        if (!res.headersSent) throw err;
+        if (err && err.name === 'AbortError') return res.end();
+        send({ error: { message: err.message || 'The stream was interrupted.', status: err.status || 502, code: err.code || 'ERROR' } });
+        res.end('data: [DONE]\n\n');
     }
-    const data = await up.json();
-    res.setHeader('X-Venice-Model', model);
-    sendJson(res, 200, data);
+}
+
+// GET /api/diagnose — a real round trip to Venice with the server key, so a deployer can
+// confirm the chatbot works. Rate-limited because it spends a few tokens.
+async function handleDiagnose(req, res) {
+    const { key, source } = venice.resolveKey(req.headers);
+    const report = {
+        ok: false,
+        keySource: source,
+        models: { text: venice.TEXT_MODELS(), image: venice.IMAGE_MODELS() },
+        upstream: venice.API_BASE.replace(/\/api\/v1$/, ''),
+        node: process.version,
+        biases: venice.biases.length,
+        time: new Date().toISOString()
+    };
+    if (!key) {
+        report.hint = 'No VENICE_API_KEY on the server. Set it in your host\'s environment variables, or send your own key in the x-venice-key header.';
+        return sendJson(res, 200, report);
+    }
+    if (rateLimited(clientIp(req), 'diagnose', 6, 600e3)) {
+        throw new venice.VeniceError(429, 'Diagnose was run too often. Try again in a few minutes.', 'RATE_LIMITED');
+    }
+    const t0 = Date.now();
+    try {
+        let streamed = '';
+        const out = await venice.chatStream(key, {
+            biasId: 30,
+            max_tokens: 60,
+            temperature: 0,
+            messages: [{ role: 'user', content: 'Reply with one short sentence that defines anchoring.' }]
+        }, { onDelta: t => { streamed += t; } });
+        report.ok = true;
+        report.chat = { model: out.model, ms: Date.now() - t0, sample: out.text.slice(0, 200), streamedChars: streamed.length };
+    } catch (err) {
+        report.chat = { error: err.message, status: err.status || 502, code: err.code || 'ERROR', ms: Date.now() - t0 };
+        report.hint = err.status === 401 ? 'Venice rejected the key: check VENICE_API_KEY.'
+            : err.status === 402 ? 'The Venice account has no credits left.'
+                : 'Check the model names in VENICE_TEXT_MODEL, or Venice\'s status page.';
+    }
+    sendJson(res, 200, report);
 }
 
 async function handleImage(req, res) {
@@ -333,6 +395,7 @@ function status() {
         imageCache: true,
         cached: [...imageCache.keys()].sort((a, b) => a - b),
         models: { text: venice.TEXT_MODELS(), image: venice.IMAGE_MODELS() },
+        biases: venice.biases.length,
         time: new Date().toISOString()
     };
 }
@@ -350,6 +413,7 @@ async function handler(req, res) {
             return sendJson(res, 200, { status: 'ok', timestamp: new Date().toISOString() });
         }
         if (p === '/api/status' && req.method === 'GET') return sendJson(res, 200, status());
+        if (p === '/api/diagnose' && req.method === 'GET') return await handleDiagnose(req, res);
 
         if (p === '/api/venice' || p === '/api/chat') {
             if (req.method !== 'POST') return sendJson(res, 405, { error: 'Use POST' });
@@ -364,7 +428,7 @@ async function handler(req, res) {
         if (p.startsWith('/api/')) return sendJson(res, 404, { error: 'Unknown API route' });
 
         if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, { error: 'Method not allowed' });
-        if (p === '/index.html' || p === '/bias-learning-hub.html') return redirect(res, '/' + url.search);
+        if (LEGACY.has(p)) return redirect(res, '/' + url.search);
         if (IMAGE_DIR !== path.join(ROOT, 'images', 'biases') && p.startsWith('/images/biases/')) {
             return await serveFile(req, res, path.join(IMAGE_DIR, path.basename(p)), p);
         }

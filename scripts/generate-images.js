@@ -11,7 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const venice = require('../lib/venice');
-const biases = require('../all-99-biases.js');
+const { biases } = require('../lib/data');
 
 const DIR = path.join(__dirname, '..', 'images', 'biases');
 const MANIFEST = path.join(DIR, 'manifest.json');

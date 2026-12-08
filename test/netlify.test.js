@@ -12,7 +12,7 @@ before(async () => {
             const j = JSON.parse(body || '{}');
             res.writeHead(200, { 'Content-Type': 'application/json' });
             if (req.url === '/chat/completions') {
-                return res.end(JSON.stringify({ stream: j.stream, choices: [{ message: { content: 'ok:' + req.headers.authorization } }] }));
+                return res.end(JSON.stringify({ stream: j.stream, choices: [{ message: { content: `ok:${j.stream}:${req.headers.authorization}` } }] }));
             }
             return res.end(JSON.stringify({ images: [Buffer.from('RIFF0000WEBPVP8 ').toString('base64')] }));
         });
@@ -32,8 +32,7 @@ test('venice-proxy: forces non-streaming, prefers the learner key', async () => 
     });
     assert.equal(res.statusCode, 200);
     const data = JSON.parse(res.body);
-    assert.equal(data.stream, false);
-    assert.equal(data.choices[0].message.content, 'ok:Bearer learner');
+    assert.equal(data.choices[0].message.content, 'ok:false:Bearer learner');
     assert.equal((await handler({ httpMethod: 'GET' })).statusCode, 405);
     assert.equal((await handler({ httpMethod: 'OPTIONS' })).statusCode, 204);
 });
@@ -49,4 +48,9 @@ test('venice-image: returns a data URL; status reports server key', async () => 
     const status = JSON.parse((await require('../netlify/functions/status').handler()).body);
     assert.equal(status.serverKey, true);
     assert.equal(status.imageCache, false);
+    assert.equal(status.biases, 99);
+
+    const diag = JSON.parse((await require('../netlify/functions/diagnose').handler({ headers: {} })).body);
+    assert.equal(diag.ok, true);
+    assert.match(diag.chat.sample, /^ok:false:Bearer site-key/);
 });

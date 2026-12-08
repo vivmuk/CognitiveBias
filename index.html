@@ -3,93 +3,861 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Cognitive Bias Hub · Neural Atlas</title>
-    <meta name="description" content="An interactive atlas of 99 cognitive biases with quizzes, an AI mentor and generated visuals, powered by Venice AI.">
-    <meta name="theme-color" content="#04050d">
-    <meta property="og:title" content="Cognitive Bias Hub · Neural Atlas">
-    <meta property="og:description" content="An interactive atlas of 99 cognitive biases with quizzes, an AI mentor and generated visuals, powered by Venice AI.">
+    <title>Errata · A field guide to 99 errors of thought</title>
+    <meta name="description" content="Ninety-nine cognitive biases explained with real studies, scenario quizzes and an AI mentor for every chapter.">
+    <meta name="theme-color" content="#f3efe6">
+    <meta property="og:title" content="Errata · A field guide to 99 errors of thought">
+    <meta property="og:description" content="Ninety-nine cognitive biases explained with real studies, scenario quizzes and an AI mentor for every chapter.">
     <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <script>try{var t=localStorage.getItem('cbh-theme');if(t){document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#11100e'}}catch(e){}</script>
     <link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="Cog/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="Cog/favicon-96x96.png">
     <link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
     <link rel="manifest" href="Cog/manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/nexus.css?v=6a04c063">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/errata.css?v=e65b8b13">
 </head>
-<body>
+<body class="home">
 
-<div class="cosmos" aria-hidden="true"><canvas id="neural"></canvas></div>
-<a class="sr-only" href="#main">Skip to content</a>
-<header class="hud">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
     <div class="wrap">
-        <a class="brand" href="./" aria-label="Cognitive Bias Hub — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-    <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ef2ff"/><stop offset=".55" stop-color="#a98bff"/><stop offset="1" stop-color="#ff6ad5"/></linearGradient></defs>
-    <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="url(#bm)" stroke-width="1.6"/>
-    <polygon points="20,9 30,14.5 30,25.5 20,31 10,25.5 10,14.5" fill="url(#bm)" opacity=".16"/>
-    <circle cx="20" cy="20" r="5.2" fill="none" stroke="url(#bm)" stroke-width="1.6"/>
-    <circle cx="20" cy="20" r="1.9" fill="#fff"/>
-    <path d="M20 2v7M36 29l-6-3.5M4 29l6-3.5" stroke="url(#bm)" stroke-width="1.2"/>
-</svg>
-            <span class="full">Cognitive Bias Hub<small>NEURAL ATLAS · 2300</small></span></a>
-        <nav class="hud-links" aria-label="Primary">
-            <a href="./" aria-current="page">Atlas</a>
-            <a href="dashboard.html">Telemetry</a>
+        <a class="wordmark" href="./" aria-label="Errata, home"><span class="name">Errata<i>.</i></span><span class="tag label">A field guide to 99 errors of thought</span></a>
+        <nav class="nav" aria-label="Primary">
+            <a href="./#index">Index</a>
+            <a href="dashboard.html">Progress</a>
+            <a href="bias-1.html" data-random class="hide-sm">Random</a>
+            <button type="button" data-jump aria-label="Search chapters">Search <kbd class="hide-sm">⌘K</kbd></button>
         </nav>
-        <button class="key-btn" data-open-key type="button"><span class="key-dot"></span><span class="lbl">AI key</span></button>
+        <div class="tools">
+            <button class="pill ai-pill" type="button" data-open-key><span class="dot"></span><span class="lbl">AI</span></button>
+            <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch light or dark theme"></button>
+        </div>
     </div>
 </header>
 <main id="main">
-    <section class="hero wrap">
-        <div class="hero-grid">
-            <div class="reveal">
-                <span class="mono eyebrow">Neural atlas · 99 thinking errors</span>
-                <h1 class="display h1">Debug the<br><span class="grad-text">human mind.</span></h1>
-                <p class="lead">Every cognitive bias from <em>The Art of Thinking Clearly</em>, rebuilt as a living field guide. Spot each one, train against it in a quiz, and question it with an AI mentor.</p>
-                <div class="search">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                    <label class="sr-only" for="search">Search biases</label>
-                    <input id="search" data-search type="search" placeholder="Search a bias: anchoring, sunk cost, regret…" autocomplete="off">
-                    <kbd>/</kbd>
-                </div>
+    <section class="hero">
+        <div class="wrap">
+            <div class="hero-top">
+                <span class="label">Vol. I · <b>Ninety-nine chapters</b></span>
+                <span class="label" id="today-label">The error of the day</span>
             </div>
-            <div class="readouts reveal">
-                <div class="readout glass" id="rDone"><span class="mono">Mastered</span><b>0</b><span class="muted" style="font-size:.8rem">of 99</span><div class="bar"><i></i></div></div>
-                <div class="readout glass" id="rActive"><span class="mono">In orbit</span><b>0</b><span class="muted" style="font-size:.8rem">exploring</span><div class="bar"><i></i></div></div>
-                <div class="readout glass" id="rStreak"><span class="mono">Streak</span><b>0</b><span class="muted" style="font-size:.8rem">days</span><div class="bar"><i></i></div></div>
+            <div class="hero-grid">
+                <div>
+                    <h1 class="display d1 rise">Ninety-nine ways to be wrong, <span class="accent">and how to be less so.</span></h1>
+                    <p class="lead rise">A field guide to the systematic errors of the mind. Each chapter pairs the research with a classic case, three scenario questions and a mentor you can argue with.</p>
+                    <div class="actions rise">
+                        <a class="btn" href="#index">Open the index <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                        <a class="btn btn-line" href="bias-1.html" id="continue">Begin with chapter one</a>
+                    </div>
+                </div>
+                <a class="feature rise" id="feature" href="bias-1.html">
+                    <figure class="plate" id="feature-plate"></figure>
+                    <div>
+                        <div class="cap"><span class="label" id="feature-no">Nº 001</span><span class="label" id="feature-cat"></span></div>
+                        <h2 class="display d3" id="feature-title">Survivorship Bias</h2>
+                        <p id="feature-sub">Success is loud and failure is silent, so we overestimate our odds by studying only the winners who are still standing.</p>
+                    </div>
+                </a>
             </div>
         </div>
     </section>
 
-    <section class="wrap" aria-label="Bias library">
-        <div class="toolbar">
-            <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
-            <div style="display:flex;gap:12px;align-items:center">
-                <label class="sr-only" for="statusFilter">Progress filter</label>
-                <select id="statusFilter" class="chip select">
-                    <option value="all">All progress</option>
-                    <option value="todo">Not mastered</option>
+    <div class="wrap">
+        <section class="figures" aria-label="In numbers">
+            <div><b class="num">99</b><span class="label">Chapters</span></div>
+            <div><b class="num">297</b><span class="label">Scenario questions</span></div>
+            <div><b class="num">4</b><span class="label">Domains of error</span></div>
+            <div><b class="num" id="fig-mastered">0</b><span class="label">Mastered by you</span></div>
+        </section>
+
+        <section class="section" aria-labelledby="domains-h">
+            <div class="section-head">
+                <div><span class="label">The territory</span><h2 class="display d2" id="domains-h">Four domains <em>of error</em></h2></div>
+            </div>
+            <div class="domains">
+            <button class="domain cat-decision rise" type="button" data-domain="decision">
+                <span class="n">i.</span>
+                <h3>Decision &amp; Judgment</h3>
+                <p>How we weigh options, time and risk. <span class="muted">36 chapters.</span></p>
+                <span class="bar"><i></i></span>
+                <span class="go">Browse</span>
+            </button>
+            <button class="domain cat-social rise" type="button" data-domain="social">
+                <span class="n">ii.</span>
+                <h3>Social Forces</h3>
+                <p>How other people bend what we think. <span class="muted">20 chapters.</span></p>
+                <span class="bar"><i></i></span>
+                <span class="go">Browse</span>
+            </button>
+            <button class="domain cat-memory rise" type="button" data-domain="memory">
+                <span class="n">iii.</span>
+                <h3>Memory &amp; Perception</h3>
+                <p>How we notice, store and retell. <span class="muted">18 chapters.</span></p>
+                <span class="bar"><i></i></span>
+                <span class="go">Browse</span>
+            </button>
+            <button class="domain cat-probability rise" type="button" data-domain="probability">
+                <span class="n">iv.</span>
+                <h3>Probability &amp; Evidence</h3>
+                <p>How we misread chance and data. <span class="muted">25 chapters.</span></p>
+                <span class="bar"><i></i></span>
+                <span class="go">Browse</span>
+            </button>
+            </div>
+        </section>
+
+        <section class="section" id="index" aria-labelledby="index-h">
+            <div class="section-head">
+                <div><span class="label">The index</span><h2 class="display d2" id="index-h">Every chapter</h2>
+                <p>Search, filter by domain, or switch to plates. Press <kbd>/</kbd> to search from anywhere on this page.</p></div>
+            </div>
+            <div class="index-tools">
+                <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg><span class="sr-only">Search the index</span>
+                    <input type="search" data-search id="q" placeholder="Search ninety-nine errors…" autocomplete="off"><kbd>/</kbd></label>
+                <div class="filters" role="group" aria-label="Filter by domain">
+                    <button class="pill" type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button class="pill cat-decision" type="button" data-filter="decision" aria-pressed="false"><span class="cat-dot"></span>Decision</button>
+                    <button class="pill cat-social" type="button" data-filter="social" aria-pressed="false"><span class="cat-dot"></span>Social</button>
+                    <button class="pill cat-memory" type="button" data-filter="memory" aria-pressed="false"><span class="cat-dot"></span>Perception</button>
+                    <button class="pill cat-probability" type="button" data-filter="probability" aria-pressed="false"><span class="cat-dot"></span>Evidence</button>
+                </div>
+                <label class="sr-only" for="status">Progress</label>
+                <select class="pill select" id="status">
+                    <option value="all">Any progress</option>
+                    <option value="todo">Not yet mastered</option>
                     <option value="done">Mastered</option>
                 </select>
-                <span class="result-count" id="resultCount" aria-live="polite"></span>
+                <div class="view-toggle" role="group" aria-label="View">
+                    <button type="button" data-view="list" aria-pressed="true">List</button>
+                    <button type="button" data-view="plates" aria-pressed="false">Plates</button>
+                </div>
+                <span class="count" id="count" aria-live="polite">99 chapters</span>
             </div>
-        </div>
-        <div class="grid" id="grid">
-            <noscript><p class="empty">Enable JavaScript to browse the atlas, or open <a href="bias-1.html">bias #1</a>.</p></noscript>
-        </div>
-    </section>
+            <ol class="rows" id="rows">
+            <li><a class="row cat-probability" href="bias-1.html" data-id="1" data-cat="probability">
+                <span class="no">001</span>
+                <span class="t">Survivorship Bias</span>
+                <span class="s">The invisible graveyard</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-2.html" data-id="2" data-cat="probability">
+                <span class="no">002</span>
+                <span class="t">Swimmer’s Body Illusion</span>
+                <span class="s">Selection mistaken for effect</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-3.html" data-id="3" data-cat="probability">
+                <span class="no">003</span>
+                <span class="t">Clustering Illusion</span>
+                <span class="s">Faces in the noise</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-4.html" data-id="4" data-cat="social">
+                <span class="no">004</span>
+                <span class="t">Social Proof</span>
+                <span class="s">The pull of the crowd</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-5.html" data-id="5" data-cat="decision">
+                <span class="no">005</span>
+                <span class="t">Sunk Cost Fallacy</span>
+                <span class="s">Throwing good money after bad</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-6.html" data-id="6" data-cat="social">
+                <span class="no">006</span>
+                <span class="t">Reciprocity</span>
+                <span class="s">The debt you never agreed to</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-7.html" data-id="7" data-cat="decision">
+                <span class="no">007</span>
+                <span class="t">Confirmation Bias I</span>
+                <span class="s">Seeing what we already believe</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-8.html" data-id="8" data-cat="decision">
+                <span class="no">008</span>
+                <span class="t">Confirmation Bias II</span>
+                <span class="s">The comfort of vague predictions</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-9.html" data-id="9" data-cat="social">
+                <span class="no">009</span>
+                <span class="t">Authority Bias</span>
+                <span class="s">Deference to the uniform</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-10.html" data-id="10" data-cat="memory">
+                <span class="no">010</span>
+                <span class="t">Contrast Effect</span>
+                <span class="s">Everything is relative</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-11.html" data-id="11" data-cat="memory">
+                <span class="no">011</span>
+                <span class="t">Availability Bias</span>
+                <span class="s">What comes to mind, comes to count</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-12.html" data-id="12" data-cat="probability">
+                <span class="no">012</span>
+                <span class="t">The It’ll-Get-Worse-Before-It-Gets-Better Fallacy</span>
+                <span class="s">A prediction that cannot lose</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-13.html" data-id="13" data-cat="memory">
+                <span class="no">013</span>
+                <span class="t">Story Bias</span>
+                <span class="s">Why narrative beats truth</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-14.html" data-id="14" data-cat="memory">
+                <span class="no">014</span>
+                <span class="t">Hindsight Bias</span>
+                <span class="s">“I knew it all along”</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-15.html" data-id="15" data-cat="decision">
+                <span class="no">015</span>
+                <span class="t">Overconfidence Effect</span>
+                <span class="s">Knowing less than we think</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-16.html" data-id="16" data-cat="decision">
+                <span class="no">016</span>
+                <span class="t">Chauffeur Knowledge</span>
+                <span class="s">Performing understanding</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-17.html" data-id="17" data-cat="decision">
+                <span class="no">017</span>
+                <span class="t">Illusion of Control</span>
+                <span class="s">Pressing buttons that do nothing</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-18.html" data-id="18" data-cat="social">
+                <span class="no">018</span>
+                <span class="t">Incentive Super-Response Tendency</span>
+                <span class="s">People do what you pay for</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-19.html" data-id="19" data-cat="probability">
+                <span class="no">019</span>
+                <span class="t">Regression to the Mean</span>
+                <span class="s">Extremes don’t last</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-20.html" data-id="20" data-cat="decision">
+                <span class="no">020</span>
+                <span class="t">Outcome Bias</span>
+                <span class="s">Judging decisions by their results</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-21.html" data-id="21" data-cat="decision">
+                <span class="no">021</span>
+                <span class="t">The Paradox of Choice</span>
+                <span class="s">When more is less</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-22.html" data-id="22" data-cat="social">
+                <span class="no">022</span>
+                <span class="t">Liking Bias</span>
+                <span class="s">We buy from people we like</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-23.html" data-id="23" data-cat="decision">
+                <span class="no">023</span>
+                <span class="t">Endowment Effect</span>
+                <span class="s">Why mine is worth more</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-24.html" data-id="24" data-cat="probability">
+                <span class="no">024</span>
+                <span class="t">Coincidence</span>
+                <span class="s">The improbable is inevitable</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-25.html" data-id="25" data-cat="social">
+                <span class="no">025</span>
+                <span class="t">Groupthink</span>
+                <span class="s">When smart teams decide stupidly</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-26.html" data-id="26" data-cat="probability">
+                <span class="no">026</span>
+                <span class="t">Neglect of Probability</span>
+                <span class="s">Feeling the size, ignoring the odds</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-27.html" data-id="27" data-cat="decision">
+                <span class="no">027</span>
+                <span class="t">Scarcity Error</span>
+                <span class="s">Rare feels valuable</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-28.html" data-id="28" data-cat="probability">
+                <span class="no">028</span>
+                <span class="t">Base-Rate Neglect</span>
+                <span class="s">Ignoring how common things are</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-29.html" data-id="29" data-cat="probability">
+                <span class="no">029</span>
+                <span class="t">Gambler’s Fallacy</span>
+                <span class="s">Chance has no memory</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-30.html" data-id="30" data-cat="decision">
+                <span class="no">030</span>
+                <span class="t">The Anchor</span>
+                <span class="s">The first number wins</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-31.html" data-id="31" data-cat="probability">
+                <span class="no">031</span>
+                <span class="t">Induction</span>
+                <span class="s">The goose that trusted the farmer</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-32.html" data-id="32" data-cat="decision">
+                <span class="no">032</span>
+                <span class="t">Loss Aversion</span>
+                <span class="s">Losses hurt twice as much</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-33.html" data-id="33" data-cat="social">
+                <span class="no">033</span>
+                <span class="t">Social Loafing</span>
+                <span class="s">Hiding in the team</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-34.html" data-id="34" data-cat="probability">
+                <span class="no">034</span>
+                <span class="t">Exponential Growth</span>
+                <span class="s">Why our intuition is linear</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-35.html" data-id="35" data-cat="decision">
+                <span class="no">035</span>
+                <span class="t">Winner’s Curse</span>
+                <span class="s">Winning by overpaying</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-36.html" data-id="36" data-cat="social">
+                <span class="no">036</span>
+                <span class="t">Fundamental Attribution Error</span>
+                <span class="s">Blaming people, ignoring situations</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-37.html" data-id="37" data-cat="probability">
+                <span class="no">037</span>
+                <span class="t">False Causality</span>
+                <span class="s">Correlation is not causation</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-38.html" data-id="38" data-cat="memory">
+                <span class="no">038</span>
+                <span class="t">Halo Effect</span>
+                <span class="s">One trait colours everything</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-39.html" data-id="39" data-cat="probability">
+                <span class="no">039</span>
+                <span class="t">Alternative Paths</span>
+                <span class="s">The outcomes that didn’t happen</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-40.html" data-id="40" data-cat="decision">
+                <span class="no">040</span>
+                <span class="t">Forecast Illusion</span>
+                <span class="s">Experts who can’t see the future</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-41.html" data-id="41" data-cat="probability">
+                <span class="no">041</span>
+                <span class="t">Conjunction Fallacy</span>
+                <span class="s">Why more detail feels more likely</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-42.html" data-id="42" data-cat="memory">
+                <span class="no">042</span>
+                <span class="t">Framing</span>
+                <span class="s">The same facts, different choices</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-43.html" data-id="43" data-cat="decision">
+                <span class="no">043</span>
+                <span class="t">Action Bias</span>
+                <span class="s">Doing something for the sake of it</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-44.html" data-id="44" data-cat="decision">
+                <span class="no">044</span>
+                <span class="t">Omission Bias</span>
+                <span class="s">Harm by inaction feels innocent</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-45.html" data-id="45" data-cat="social">
+                <span class="no">045</span>
+                <span class="t">Self-Serving Bias</span>
+                <span class="s">Credit for wins, excuses for losses</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-46.html" data-id="46" data-cat="decision">
+                <span class="no">046</span>
+                <span class="t">Hedonic Treadmill</span>
+                <span class="s">Why gains don’t keep us happy</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-47.html" data-id="47" data-cat="probability">
+                <span class="no">047</span>
+                <span class="t">Self-Selection Bias</span>
+                <span class="s">When you are the skewed sample</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-48.html" data-id="48" data-cat="memory">
+                <span class="no">048</span>
+                <span class="t">Association Bias</span>
+                <span class="s">Shooting the messenger</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-49.html" data-id="49" data-cat="probability">
+                <span class="no">049</span>
+                <span class="t">Beginner’s Luck</span>
+                <span class="s">The dangerous early win</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-50.html" data-id="50" data-cat="decision">
+                <span class="no">050</span>
+                <span class="t">Cognitive Dissonance</span>
+                <span class="s">The sour grapes reflex</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-51.html" data-id="51" data-cat="decision">
+                <span class="no">051</span>
+                <span class="t">Hyperbolic Discounting</span>
+                <span class="s">Why ‘now’ beats ‘later’ — inconsistently</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-52.html" data-id="52" data-cat="social">
+                <span class="no">052</span>
+                <span class="t">The ‘Because’ Justification</span>
+                <span class="s">Any reason is better than none</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-53.html" data-id="53" data-cat="decision">
+                <span class="no">053</span>
+                <span class="t">Decision Fatigue</span>
+                <span class="s">Why late decisions are lazy</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-54.html" data-id="54" data-cat="memory">
+                <span class="no">054</span>
+                <span class="t">Contagion Bias</span>
+                <span class="s">Objects carry no curse</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-55.html" data-id="55" data-cat="probability">
+                <span class="no">055</span>
+                <span class="t">The Problem with Averages</span>
+                <span class="s">Bill Gates walks into a bar</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-56.html" data-id="56" data-cat="social">
+                <span class="no">056</span>
+                <span class="t">Motivation Crowding</span>
+                <span class="s">When money kills good will</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-57.html" data-id="57" data-cat="social">
+                <span class="no">057</span>
+                <span class="t">Twaddle Tendency</span>
+                <span class="s">Big words hiding empty thought</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-58.html" data-id="58" data-cat="probability">
+                <span class="no">058</span>
+                <span class="t">Will Rogers Phenomenon</span>
+                <span class="s">Raise two averages by moving one item</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-59.html" data-id="59" data-cat="decision">
+                <span class="no">059</span>
+                <span class="t">Information Bias</span>
+                <span class="s">More data, worse decisions</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-60.html" data-id="60" data-cat="decision">
+                <span class="no">060</span>
+                <span class="t">Effort Justification</span>
+                <span class="s">Why we overvalue what we toiled for</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-61.html" data-id="61" data-cat="probability">
+                <span class="no">061</span>
+                <span class="t">The Law of Small Numbers</span>
+                <span class="s">Small samples produce extreme results</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-62.html" data-id="62" data-cat="social">
+                <span class="no">062</span>
+                <span class="t">Handle Your Expectations</span>
+                <span class="s">Beliefs that fulfil themselves</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-63.html" data-id="63" data-cat="probability">
+                <span class="no">063</span>
+                <span class="t">Simple Logic</span>
+                <span class="s">The bat, the ball and the quick wrong answer</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-64.html" data-id="64" data-cat="memory">
+                <span class="no">064</span>
+                <span class="t">Forer Effect</span>
+                <span class="s">Why horoscopes feel personal</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-65.html" data-id="65" data-cat="decision">
+                <span class="no">065</span>
+                <span class="t">Volunteer’s Folly</span>
+                <span class="s">Do good by doing what you do best</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">4 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-66.html" data-id="66" data-cat="decision">
+                <span class="no">066</span>
+                <span class="t">Affect Heuristic</span>
+                <span class="s">Feelings as shortcuts</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-67.html" data-id="67" data-cat="memory">
+                <span class="no">067</span>
+                <span class="t">Introspection Illusion</span>
+                <span class="s">Looking inward isn’t seeing clearly</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-68.html" data-id="68" data-cat="decision">
+                <span class="no">068</span>
+                <span class="t">Inability to Close Doors</span>
+                <span class="s">Keeping options open at a cost</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-69.html" data-id="69" data-cat="decision">
+                <span class="no">069</span>
+                <span class="t">Neomania</span>
+                <span class="s">The lure of the shiny and new</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-70.html" data-id="70" data-cat="memory">
+                <span class="no">070</span>
+                <span class="t">Sleeper Effect</span>
+                <span class="s">Propaganda that grows stronger</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-71.html" data-id="71" data-cat="decision">
+                <span class="no">071</span>
+                <span class="t">Alternative Blindness</span>
+                <span class="s">Compared with what?</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-72.html" data-id="72" data-cat="social">
+                <span class="no">072</span>
+                <span class="t">Social Comparison Bias</span>
+                <span class="s">Why we don’t hire people better than us</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-73.html" data-id="73" data-cat="memory">
+                <span class="no">073</span>
+                <span class="t">Primacy and Recency Effects</span>
+                <span class="s">First and last impressions win</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-74.html" data-id="74" data-cat="social">
+                <span class="no">074</span>
+                <span class="t">Not-Invented-Here Syndrome</span>
+                <span class="s">If we didn’t think of it, it’s no good</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-75.html" data-id="75" data-cat="probability">
+                <span class="no">075</span>
+                <span class="t">The Black Swan</span>
+                <span class="s">Planning for the unthinkable</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-76.html" data-id="76" data-cat="decision">
+                <span class="no">076</span>
+                <span class="t">Domain Dependence</span>
+                <span class="s">Smart here, foolish there</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-77.html" data-id="77" data-cat="social">
+                <span class="no">077</span>
+                <span class="t">False-Consensus Effect</span>
+                <span class="s">Everyone thinks like me, surely</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-78.html" data-id="78" data-cat="memory">
+                <span class="no">078</span>
+                <span class="t">Falsification of History</span>
+                <span class="s">Memory rewrites itself</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-79.html" data-id="79" data-cat="social">
+                <span class="no">079</span>
+                <span class="t">In-Group Out-Group Bias</span>
+                <span class="s">Us versus them, instantly</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-80.html" data-id="80" data-cat="decision">
+                <span class="no">080</span>
+                <span class="t">Ambiguity Aversion</span>
+                <span class="s">Known risks beat unknown ones</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-81.html" data-id="81" data-cat="decision">
+                <span class="no">081</span>
+                <span class="t">Default Effect</span>
+                <span class="s">The power of the pre-ticked box</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-82.html" data-id="82" data-cat="decision">
+                <span class="no">082</span>
+                <span class="t">Fear of Regret</span>
+                <span class="s">The last-chance trap</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-83.html" data-id="83" data-cat="memory">
+                <span class="no">083</span>
+                <span class="t">Salience Effect</span>
+                <span class="s">The loud detail wins</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-84.html" data-id="84" data-cat="decision">
+                <span class="no">084</span>
+                <span class="t">House-Money Effect</span>
+                <span class="s">Easy come, easy go</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-85.html" data-id="85" data-cat="decision">
+                <span class="no">085</span>
+                <span class="t">Procrastination</span>
+                <span class="s">Why we put off what matters</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-86.html" data-id="86" data-cat="social">
+                <span class="no">086</span>
+                <span class="t">Envy</span>
+                <span class="s">Comparing ourselves to the wrong people</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-87.html" data-id="87" data-cat="social">
+                <span class="no">087</span>
+                <span class="t">Personification</span>
+                <span class="s">Faces move us, numbers don’t</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-88.html" data-id="88" data-cat="memory">
+                <span class="no">088</span>
+                <span class="t">Illusion of Attention</span>
+                <span class="s">The gorilla you didn’t see</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-social" href="bias-89.html" data-id="89" data-cat="social">
+                <span class="no">089</span>
+                <span class="t">Strategic Misrepresentation</span>
+                <span class="s">Lying to win the deal</span>
+                <span class="c"><span class="cat-dot"></span>Social Forces</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-90.html" data-id="90" data-cat="decision">
+                <span class="no">090</span>
+                <span class="t">Overthinking</span>
+                <span class="s">The centipede that forgot how to walk</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-91.html" data-id="91" data-cat="decision">
+                <span class="no">091</span>
+                <span class="t">Planning Fallacy</span>
+                <span class="s">Everything takes longer than you think</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-decision" href="bias-92.html" data-id="92" data-cat="decision">
+                <span class="no">092</span>
+                <span class="t">Déformation Professionnelle</span>
+                <span class="s">If all you have is a hammer</span>
+                <span class="c"><span class="cat-dot"></span>Decision &amp; Judgment</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-93.html" data-id="93" data-cat="memory">
+                <span class="no">093</span>
+                <span class="t">Zeigarnik Effect</span>
+                <span class="s">Unfinished tasks nag the mind</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-94.html" data-id="94" data-cat="probability">
+                <span class="no">094</span>
+                <span class="t">Illusion of Skill</span>
+                <span class="s">When luck wears a suit</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-95.html" data-id="95" data-cat="memory">
+                <span class="no">095</span>
+                <span class="t">Feature-Positive Effect</span>
+                <span class="s">Absence is invisible</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-96.html" data-id="96" data-cat="probability">
+                <span class="no">096</span>
+                <span class="t">Cherry Picking</span>
+                <span class="s">Showcasing the best, hiding the rest</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-97.html" data-id="97" data-cat="probability">
+                <span class="no">097</span>
+                <span class="t">Fallacy of the Single Cause</span>
+                <span class="s">There is rarely just one reason</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-probability" href="bias-98.html" data-id="98" data-cat="probability">
+                <span class="no">098</span>
+                <span class="t">Intention-to-Treat Error</span>
+                <span class="s">When dropouts make treatments look good</span>
+                <span class="c"><span class="cat-dot"></span>Probability &amp; Evidence</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            <li><a class="row cat-memory" href="bias-99.html" data-id="99" data-cat="memory">
+                <span class="no">099</span>
+                <span class="t">News Illusion</span>
+                <span class="s">Why the news makes us less informed</span>
+                <span class="c"><span class="cat-dot"></span>Memory &amp; Perception</span>
+                <span class="st" data-s="not-started">3 min</span>
+            </a></li>
+            </ol>
+            <div class="cards" id="cards" hidden></div>
+            <div class="empty" id="empty" hidden><p class="display d3">Nothing matches.</p><p>Try a different word, or <button class="link" type="button" id="clear">clear the filters</button>.</p></div>
+        </section>
+    </div>
+    <figure class="preview plate" id="preview" aria-hidden="true"></figure>
 </main>
 
-<footer class="foot">
+<footer class="colophon">
     <div class="wrap">
-        <span>Cognitive Bias Hub · concepts from Rolf Dobelli’s <em>The Art of Thinking Clearly</em></span>
-        <span>AI mentor &amp; visuals by <a href="https://venice.ai/chat?ref=yN8qqI" target="_blank" rel="noopener">Venice AI</a> · progress stays on your device</span>
+        <div class="grid">
+            <div>
+                <p class="big">Think <em>slower</em>,<br>where it matters.</p>
+                <p>Ninety-nine chapters on the systematic errors of the mind, after Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original cases, quizzes and a mentor for each.</p>
+            </div>
+            <div><span class="label">Domains</span><ul><li><a href="./?domain=decision#index">Decision &amp; Judgment</a></li><li><a href="./?domain=social#index">Social Forces</a></li><li><a href="./?domain=memory#index">Memory &amp; Perception</a></li><li><a href="./?domain=probability#index">Probability &amp; Evidence</a></li></ul></div>
+            <div><span class="label">Elsewhere</span><ul>
+                <li><a href="dashboard.html">Your progress</a></li>
+                <li><a href="bias-1.html" data-random>A random chapter</a></li>
+                <li><a href="https://venice.ai" target="_blank" rel="noopener">Venice AI ↗</a></li>
+            </ul></div>
+        </div>
+        <div class="base label"><span>Errata · A field guide to 99 errors of thought</span><span>Progress stays on this device</span></div>
     </div>
 </footer>
-<script src="all-99-biases.js?v=6a04c063"></script>
-<script src="assets/js/core.js?v=6a04c063"></script>
-<script src="assets/js/library.js?v=6a04c063"></script>
+<script src="assets/data/index.js?v=e65b8b13"></script>
+<script src="assets/js/core.js?v=e65b8b13"></script>
+<script src="assets/js/home.js?v=e65b8b13"></script>
 </body>
 </html>

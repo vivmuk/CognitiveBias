@@ -3,98 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Telemetry · Cognitive Bias Hub</title>
-    <meta name="description" content="Your mastery telemetry across all 99 cognitive biases.">
-    <meta name="theme-color" content="#04050d">
-    <meta property="og:title" content="Telemetry · Cognitive Bias Hub">
-    <meta property="og:description" content="Your mastery telemetry across all 99 cognitive biases.">
+    <title>Your progress · Errata</title>
+    <meta name="description" content="Your mastery across all ninety-nine chapters, kept on this device.">
+    <meta name="theme-color" content="#f3efe6">
+    <meta property="og:title" content="Your progress · Errata">
+    <meta property="og:description" content="Your mastery across all ninety-nine chapters, kept on this device.">
     <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <script>try{var t=localStorage.getItem('cbh-theme');if(t){document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#11100e'}}catch(e){}</script>
     <link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="Cog/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="Cog/favicon-96x96.png">
     <link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
     <link rel="manifest" href="Cog/manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/nexus.css?v=6a04c063">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/errata.css?v=e65b8b13">
 </head>
 <body>
 
-<div class="cosmos" aria-hidden="true"><canvas id="neural"></canvas></div>
-<a class="sr-only" href="#main">Skip to content</a>
-<header class="hud">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
     <div class="wrap">
-        <a class="brand" href="./" aria-label="Cognitive Bias Hub — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-    <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ef2ff"/><stop offset=".55" stop-color="#a98bff"/><stop offset="1" stop-color="#ff6ad5"/></linearGradient></defs>
-    <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="url(#bm)" stroke-width="1.6"/>
-    <polygon points="20,9 30,14.5 30,25.5 20,31 10,25.5 10,14.5" fill="url(#bm)" opacity=".16"/>
-    <circle cx="20" cy="20" r="5.2" fill="none" stroke="url(#bm)" stroke-width="1.6"/>
-    <circle cx="20" cy="20" r="1.9" fill="#fff"/>
-    <path d="M20 2v7M36 29l-6-3.5M4 29l6-3.5" stroke="url(#bm)" stroke-width="1.2"/>
-</svg>
-            <span class="full">Cognitive Bias Hub<small>NEURAL ATLAS · 2300</small></span></a>
-        <nav class="hud-links" aria-label="Primary">
-            <a href="./">Atlas</a>
-            <a href="dashboard.html" aria-current="page">Telemetry</a>
+        <a class="wordmark" href="./" aria-label="Errata, home"><span class="name">Errata<i>.</i></span><span class="tag label">A field guide to 99 errors of thought</span></a>
+        <nav class="nav" aria-label="Primary">
+            <a href="./#index">Index</a>
+            <a href="dashboard.html" aria-current="page">Progress</a>
+            <a href="bias-1.html" data-random class="hide-sm">Random</a>
+            <button type="button" data-jump aria-label="Search chapters">Search <kbd class="hide-sm">⌘K</kbd></button>
         </nav>
-        <button class="key-btn" data-open-key type="button"><span class="key-dot"></span><span class="lbl">AI key</span></button>
+        <div class="tools">
+            <button class="pill ai-pill" type="button" data-open-key><span class="dot"></span><span class="lbl">AI</span></button>
+            <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch light or dark theme"></button>
+        </div>
     </div>
 </header>
 <main id="main" class="wrap">
-    <section class="dash-hero">
-        <div class="gauge reveal">
-            <svg viewBox="0 0 200 200" aria-hidden="true">
-                <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ef2ff"/><stop offset=".55" stop-color="#a98bff"/><stop offset="1" stop-color="#ff6ad5"/></linearGradient></defs>
-                <circle class="track" cx="100" cy="100" r="88" fill="none" stroke-width="10"/>
-                <circle class="val" cx="100" cy="100" r="88" fill="none" stroke-width="10"/>
-            </svg>
-            <div class="center"><div><b id="pct">0%</b><span class="mono">Total mastery</span></div></div>
+    <section class="prog-hero">
+        <div>
+            <span class="label">Your progress</span>
+            <div class="pct" id="pct" aria-live="polite">0<em>%</em></div>
         </div>
-        <div class="reveal">
-            <span class="mono eyebrow">Telemetry</span>
-            <h1 class="display h2" style="font-size:clamp(2rem,4.6vw,3.6rem);margin:18px 0 16px">Your mind,<br><span class="grad-text">instrumented.</span></h1>
-            <p class="lead">Progress is stored only in this browser. Master a bias from its page, or pass its quiz, and it lights up below.</p>
-            <div class="actions" style="margin-top:24px">
-                <a class="btn" id="nextUp" href="bias-1.html"><span data-t>Continue</span> →</a>
-                <a class="btn btn-ghost" href="./">Open the atlas</a>
+        <div>
+            <h1 class="display d3" style="margin-bottom:18px">A ledger of the errors <em>you can now see.</em></h1>
+            <p class="lead" style="margin:0 0 28px">Progress lives only in this browser. A chapter counts as mastered when you mark it, or score three out of three on its questions.</p>
+            <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap">
+                <a class="btn" id="next-up" href="bias-1.html">Continue reading <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a class="btn btn-line" href="./#index">The index</a>
             </div>
         </div>
     </section>
 
-    <section class="tiles">
-        <div class="tile glass reveal" data-cat="probability"><span class="mono">Mastered</span><b id="tDone">0</b><p>biases locked in</p></div>
-        <div class="tile glass reveal" data-cat="memory"><span class="mono">In orbit</span><b id="tActive">0</b><p>opened, not yet mastered</p></div>
-        <div class="tile glass reveal" data-cat="social"><span class="mono">Quiz accuracy</span><b id="tQuiz">—</b><p id="tQuizN">No quizzes yet</p></div>
-        <div class="tile glass reveal"><span class="mono">Streak</span><b id="tStreak">0</b><p>consecutive active days</p></div>
+    <section class="tally" aria-label="Summary">
+        <div><span class="label">Mastered</span><b class="num" id="t-done">0</b><p>of ninety-nine chapters</p></div>
+        <div><span class="label">In progress</span><b class="num" id="t-active">0</b><p>opened, not yet mastered</p></div>
+        <div><span class="label">Quiz accuracy</span><b class="num" id="t-quiz">—</b><p id="t-quiz-n">no questions answered yet</p></div>
+        <div><span class="label">Streak</span><b class="num" id="t-streak">0</b><p>consecutive days</p></div>
     </section>
 
-    <section class="split" style="margin-bottom:28px">
-        <div class="glass section reveal">
-            <div class="section-head"><div><span class="mono eyebrow">Domains</span><h2 class="display h2">Mastery by domain</h2></div></div>
-            <div class="bars" id="bars"></div>
-        </div>
-        <div class="glass section reveal">
-            <div class="section-head"><div><span class="mono eyebrow">Neural matrix</span><h2 class="display h2">All 99 nodes</h2></div></div>
+    <div class="two section">
+        <section aria-labelledby="dom-h">
+            <div class="block-head"><h2 id="dom-h" class="display d4">By domain</h2></div>
+            <table class="ledger"><thead><tr><th>Domain</th><th>Mastery</th><th style="text-align:right">Done</th></tr></thead><tbody id="ledger"></tbody></table>
+        </section>
+        <section aria-labelledby="mat-h">
+            <div class="block-head"><h2 id="mat-h" class="display d4">All ninety-nine</h2></div>
             <div class="matrix" id="matrix"></div>
             <div class="legend">
-                <span><i style="background:var(--cyan)"></i>Mastered</span>
-                <span><i style="border:1px solid var(--cyan);background:rgba(94,242,255,.14)"></i>In orbit</span>
-                <span><i style="background:rgba(255,255,255,.05);border:1px solid var(--line)"></i>Unexplored</span>
+                <span><i style="background:var(--ink);border-color:var(--ink)"></i>Mastered</span>
+                <span><i style="border-color:var(--ink)"></i>In progress</span>
+                <span><i></i>Unread</span>
             </div>
-        </div>
+        </section>
+    </div>
+
+    <section class="section" aria-labelledby="rev-h">
+        <div class="block-head"><h2 id="rev-h" class="display d4">Worth another look</h2><span class="label" id="rev-n"></span></div>
+        <ul class="review-list" id="review"></ul>
     </section>
-    <div style="text-align:center;padding:10px 0 80px"><button class="btn btn-ghost btn-sm" id="reset">Reset progress on this device</button></div>
+
+    <div style="text-align:center;padding:72px 0 0"><button class="link" type="button" id="reset">Reset progress on this device</button></div>
 </main>
 
-<footer class="foot">
+<footer class="colophon">
     <div class="wrap">
-        <span>Cognitive Bias Hub · concepts from Rolf Dobelli’s <em>The Art of Thinking Clearly</em></span>
-        <span>AI mentor &amp; visuals by <a href="https://venice.ai/chat?ref=yN8qqI" target="_blank" rel="noopener">Venice AI</a> · progress stays on your device</span>
+        <div class="grid">
+            <div>
+                <p class="big">Think <em>slower</em>,<br>where it matters.</p>
+                <p>Ninety-nine chapters on the systematic errors of the mind, after Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original cases, quizzes and a mentor for each.</p>
+            </div>
+            <div><span class="label">Domains</span><ul><li><a href="./?domain=decision#index">Decision &amp; Judgment</a></li><li><a href="./?domain=social#index">Social Forces</a></li><li><a href="./?domain=memory#index">Memory &amp; Perception</a></li><li><a href="./?domain=probability#index">Probability &amp; Evidence</a></li></ul></div>
+            <div><span class="label">Elsewhere</span><ul>
+                <li><a href="dashboard.html">Your progress</a></li>
+                <li><a href="bias-1.html" data-random>A random chapter</a></li>
+                <li><a href="https://venice.ai" target="_blank" rel="noopener">Venice AI ↗</a></li>
+            </ul></div>
+        </div>
+        <div class="base label"><span>Errata · A field guide to 99 errors of thought</span><span>Progress stays on this device</span></div>
     </div>
 </footer>
-<script src="all-99-biases.js?v=6a04c063"></script>
-<script src="assets/js/core.js?v=6a04c063"></script>
-<script src="assets/js/dashboard.js?v=6a04c063"></script>
+<script src="assets/data/index.js?v=e65b8b13"></script>
+<script src="assets/js/core.js?v=e65b8b13"></script>
+<script src="assets/js/progress.js?v=e65b8b13"></script>
 </body>
 </html>

@@ -9,5 +9,6 @@ exports.handler = async () => json(200, {
     imageCache: false,
     cached: [],
     models: { text: venice.TEXT_MODELS(), image: venice.IMAGE_MODELS() },
+    biases: venice.biases.length,
     time: new Date().toISOString()
 });

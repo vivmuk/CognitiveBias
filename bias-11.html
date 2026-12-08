@@ -3,234 +3,181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Availability Heuristic · Cognitive Bias Hub</title>
-    <meta name="description" content="We judge the probability of events by how easily examples come to mind. Vivid, recent, or emotional events seem more common than they actually are.">
-    <meta name="theme-color" content="#04050d">
-    <meta property="og:title" content="Availability Heuristic · Cognitive Bias Hub">
-    <meta property="og:description" content="We judge the probability of events by how easily examples come to mind. Vivid, recent, or emotional events seem more common than they actually are.">
+    <title>Availability Bias · Errata</title>
+    <meta name="description" content="We judge how likely or common something is by how easily examples spring to mind — so vivid, recent and dramatic events feel far more probable than they are.">
+    <meta name="theme-color" content="#f3efe6">
+    <meta property="og:title" content="Availability Bias · Errata">
+    <meta property="og:description" content="We judge how likely or common something is by how easily examples spring to mind — so vivid, recent and dramatic events feel far more probable than they are.">
     <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <script>try{var t=localStorage.getItem('cbh-theme');if(t){document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#11100e'}}catch(e){}</script>
     <link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="Cog/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="Cog/favicon-96x96.png">
     <link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
     <link rel="manifest" href="Cog/manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/nexus.css?v=6a04c063">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/errata.css?v=e65b8b13">
 </head>
-<body data-bias-id="11" data-cat="decision">
-<div class="beam" aria-hidden="true"></div>
+<body class="chapter cat-memory" data-bias-id="11">
 
-<div class="cosmos" aria-hidden="true"><canvas id="neural"></canvas></div>
-<a class="sr-only" href="#main">Skip to content</a>
-<header class="hud">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
     <div class="wrap">
-        <a class="brand" href="./" aria-label="Cognitive Bias Hub — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-    <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ef2ff"/><stop offset=".55" stop-color="#a98bff"/><stop offset="1" stop-color="#ff6ad5"/></linearGradient></defs>
-    <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="url(#bm)" stroke-width="1.6"/>
-    <polygon points="20,9 30,14.5 30,25.5 20,31 10,25.5 10,14.5" fill="url(#bm)" opacity=".16"/>
-    <circle cx="20" cy="20" r="5.2" fill="none" stroke="url(#bm)" stroke-width="1.6"/>
-    <circle cx="20" cy="20" r="1.9" fill="#fff"/>
-    <path d="M20 2v7M36 29l-6-3.5M4 29l6-3.5" stroke="url(#bm)" stroke-width="1.2"/>
-</svg>
-            <span class="full">Cognitive Bias Hub<small>NEURAL ATLAS · 2300</small></span></a>
-        <nav class="hud-links" aria-label="Primary">
-            <a href="./">Atlas</a>
-            <a href="dashboard.html">Telemetry</a>
+        <a class="wordmark" href="./" aria-label="Errata, home"><span class="name">Errata<i>.</i></span><span class="tag label">A field guide to 99 errors of thought</span></a>
+        <nav class="nav" aria-label="Primary">
+            <a href="./#index">Index</a>
+            <a href="dashboard.html">Progress</a>
+            <a href="bias-1.html" data-random class="hide-sm">Random</a>
+            <button type="button" data-jump aria-label="Search chapters">Search <kbd class="hide-sm">⌘K</kbd></button>
         </nav>
-        <button class="key-btn" data-open-key type="button"><span class="key-dot"></span><span class="lbl">AI key</span></button>
+        <div class="tools">
+            <button class="pill ai-pill" type="button" data-open-key><span class="dot"></span><span class="lbl">AI</span></button>
+            <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch light or dark theme"></button>
+        </div>
     </div>
 </header>
 <main id="main">
     <div class="wrap">
         <div class="crumbs">
-            <a class="back" href="./"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Atlas</a>
+            <nav aria-label="Breadcrumb" class="label">
+                <a href="./#index">Index</a><span class="sep">/</span>
+                <a href="./?domain=memory#index">Memory &amp; Perception</a><span class="sep">/</span>
+                <span aria-current="page">Nº 011</span>
+            </nav>
             <div class="pager">
-                <a class="icon-btn" data-prev href="bias-10.html" aria-label="Previous bias" title="Previous (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></a>
-                <span class="count">BX·011 / 099</span>
-                <a class="icon-btn" data-next href="bias-12.html" aria-label="Next bias" title="Next (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+                <a class="icon-btn" href="bias-10.html" data-prev aria-label="Previous: Contrast Effect" title="Previous (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+                <a class="icon-btn" href="bias-12.html" data-next aria-label="Next: The It’ll-Get-Worse-Before-It-Gets-Better Fallacy" title="Next (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
             </div>
         </div>
 
-        <header class="bias-hero">
-            <div class="reveal">
-                <span class="mono eyebrow">Decision Making · Chapter 11</span>
-                <h1 class="display h1">Availability Heuristic</h1>
-                <p class="tagline">What Comes to Mind First</p>
-                <p class="lead">We judge the probability of events by how easily examples come to mind. Vivid, recent, or emotional events seem more common than they actually are.</p>
-                <div class="meta">
-                    <span class="pill accent">Decision Making</span>
-                    <span class="pill">Intermediate</span>
-                    <span class="pill">≈ 6 min</span>
+        <header class="ch-head">
+            <div>
+                <div class="ch-no"><span class="big">11</span><span class="label">Chapter 11 of 99<br><b>Memory &amp; Perception</b></span></div>
+                <div>
+                <h1 class="display d2 ch-title">Availability Bias</h1>
+                <p class="ch-sub">What comes to mind, comes to count</p>
+                <div class="ch-meta">
+                    <span class="pill"><span class="cat-dot"></span>Perception</span>
+                    <span class="pill">4 min read</span>
+                    <span class="pill">3 questions</span>
+                    <button class="pill mark-btn" type="button" data-mark aria-pressed="false">Mark as mastered</button>
                 </div>
-                <div class="actions">
-                    <button class="btn" type="button" data-complete>Mark as mastered</button>
-                    <a class="btn btn-ghost" href="#quiz">Take the quiz</a>
-                    <a class="btn btn-ghost" href="#mentor">Ask the mentor</a>
                 </div>
             </div>
-            <figure class="frame glass brackets reveal" id="heroFrame" style="margin:0">
-                <span class="bk tl"></span><span class="bk tr"></span><span class="bk bl"></span><span class="bk br"></span>
-                <div class="veil"></div><div class="scan"></div>
-                <span class="frame-status" hidden>Materializing…</span>
-                <figcaption class="frame-meta">
-                    <span class="mono" data-visual-label>Generative emblem</span>
-                    <button class="btn btn-ghost btn-sm" id="renderBtn" type="button">Render with Venice</button>
-                </figcaption>
+            <figure class="ch-plate">
+                <div class="plate" id="plate"><div class="loading" hidden><div class="spinner"></div></div></div>
+                <figcaption><span class="label" id="plate-cap">Plate 11 · Emblem</span><button class="link" type="button" id="render">Render with Venice</button></figcaption>
             </figure>
         </header>
-    </div>
 
-    <nav class="subnav" aria-label="Sections">
-        <div class="wrap">
-            <a href="#signal"><b>01</b>Signal</a>
-            <a href="#mechanism"><b>02</b>Mechanism</a>
-            <a href="#field"><b>03</b>Field case</a>
-            <a href="#quiz"><b>04</b>Quiz</a>
-            <a href="#mentor"><b>05</b>AI mentor</a>
-            <a href="#render"><b>06</b>Holo-render</a>
+        <div class="ch-body">
+            <nav class="toc" aria-label="In this chapter">
+                <span class="label">In this chapter</span>
+                <ol><li><a href="#summary">In brief</a></li><li><a href="#mechanism">How it works</a></li><li><a href="#case">The classic case</a></li><li><a href="#spot">How to spot it</a></li><li><a href="#countermoves">Countermoves</a></li><li><a href="#test">Test yourself</a></li><li><a href="#mentor">Ask the mentor</a></li><li><a href="#yourcase">Your own case</a></li></ol>
+                <div class="meter"><i id="meter"></i></div>
+            </nav>
+
+            <article>
+                <section class="block" id="summary">
+                    <p class="standfirst dropcap">We judge how likely or common something is by how easily examples spring to mind — so vivid, recent and dramatic events feel far more probable than they are.</p>
+                </section>
+                <section class="block" id="mechanism">
+                    <div class="block-head"><h2>How it works</h2></div>
+                    <div class="prose"><p>Memory is a poor statistics department. Plane crashes, shark attacks and terrorist attacks are memorable and heavily reported, so they feel common; diabetes, falls and car accidents kill far more people but rarely make headlines. We also prefer wrong information that is easy to recall over correct information that is hard to find.</p></div>
+                </section>
+                <section class="block" id="case">
+                    <div class="block-head"><h2>The classic case</h2></div>
+                    <blockquote class="case"><p>After a widely publicised plane crash, many people switch to driving for their next trip, even though per kilometre driving is far more dangerous. Studies after 9/11 estimated that the shift from flying to driving in the US led to well over a thousand additional road deaths in the following year.</p></blockquote>
+                </section>
+                <section class="block" id="spot">
+                    <div class="block-head"><h2>How to spot it</h2></div>
+                    <div class="spot"><span class="label">The tell</span><p>When estimating a risk or frequency, ask where your examples came from. If they came from news, social media or one vivid story, look up the actual numbers.</p></div>
+                </section>
+                <section class="block" id="countermoves">
+                    <div class="block-head"><h2>Countermoves</h2></div>
+                    <ol class="moves"><li>Replace recalled examples with base-rate statistics.</li><li>Ask what is common but boring — and therefore under-reported.</li><li>In meetings, collect evidence systematically instead of relying on whoever remembers the most vivid case.</li></ol>
+                </section>
+                <section class="block" id="test">
+                    <div class="block-head"><h2>Test yourself</h2><span class="label" id="best"></span></div>
+                    <div class="quiz" id="quiz">
+                        <noscript><div class="quiz-body"><ol><li><p>Are there more English words that begin with the letter K, or words with K as the third letter?</p><p class="muted">Answer: More have K as the third letter. Words with K in third position are more common, but words starting with K are easier to retrieve — a classic availability demonstration.</p></li><li><p>After a friend is burgled, you estimate your neighbourhood’s burglary rate has doubled. What is the best corrective step?</p><p class="muted">Answer: Check police statistics for your area over several years. A vivid personal case inflates perceived frequency. Statistical base rates replace the ease-of-recall estimate.</p></li><li><p>A risk committee spends most of its time on a dramatic cyber-attack scenario and little on routine supplier failure, which historically caused ten times more losses. Which bias best explains this allocation?</p><p class="muted">Answer: Availability bias. Dramatic, easily imagined risks capture attention regardless of their actual frequency or historical cost.</p></li></ol></div></noscript>
+                    </div>
+                </section>
+                <section class="block" id="mentor">
+                    <div class="block-head"><h2>Ask the mentor</h2></div>
+                    <p class="muted" style="margin:-8px 0 20px;font-size:15px">An AI tutor that has read this chapter. Bring it a decision you’re facing, or argue with the research.</p>
+                    <div class="mentor" id="mentor-box">
+                        <div class="mentor-top">
+                            <div class="who"><span class="avatar">E</span><div><div style="font-weight:500;font-size:14px">The mentor</div><div class="label" id="mentor-state">On Availability Bias</div></div></div>
+                            <div style="display:flex;gap:16px;align-items:center">
+                                <label class="switch" title="Let the mentor search the web for recent sources"><input type="checkbox" id="web"> Web</label>
+                                <button class="link" type="button" id="new-thread">New conversation</button>
+                            </div>
+                        </div>
+                        <div class="thread" id="thread" aria-live="polite">
+                            <div class="intro"><p class="display d4">What would you like to know about Availability Bias?</p><p>Try one of these, or ask your own.</p></div>
+                        </div>
+                        <div class="probes" id="probes"><button class="probe" type="button">Which risks do I overrate because they are memorable?</button><button class="probe" type="button">How did availability bias shape behaviour after 9/11?</button><button class="probe" type="button">How can a team audit its risk register for availability bias?</button></div>
+                        <div class="nokey" id="nokey" hidden>
+                            <p><b>The mentor needs a Venice API key.</b> This site has no shared key configured, so paste your own. It stays in this browser.</p>
+                            <div class="inline"><input class="field" id="nokey-input" type="password" placeholder="Venice API key" autocomplete="off" aria-label="Venice API key"><button class="btn btn-sm" type="button" id="nokey-save">Save</button></div>
+                        </div>
+                        <form class="composer" id="composer">
+                            <label class="sr-only" for="ask">Your question</label>
+                            <textarea class="field" id="ask" rows="1" placeholder="Ask about Availability Bias…"></textarea>
+                            <button class="btn" type="submit" id="send">Send</button>
+                        </form>
+                    </div>
+                </section>
+                <section class="block" id="yourcase">
+                    <div class="block-head"><h2>Your own case</h2></div>
+                    <div class="yourcase">
+                        <div>
+                            <p class="muted" style="margin:0 0 14px;font-size:15px">Describe a moment when this bias caught you. Venice will turn it into a plate to remember it by.</p>
+                            <label class="sr-only" for="scenario">Your scenario</label>
+                            <textarea class="field" id="scenario" maxlength="600" placeholder="e.g. After the project failed I was sure I’d “always known” it would…"></textarea>
+                            <div class="actions"><button class="btn btn-sm" type="button" id="scenario-go">Render my case</button><a class="link" id="scenario-dl" hidden download="availability-bias-my-case.webp">Download</a></div>
+                        </div>
+                        <figure class="plate" id="scenario-plate" style="margin:0"><div class="loading" hidden><div class="spinner"></div></div></figure>
+                    </div>
+                </section>
+            </article>
+
+            <aside class="aside">
+                <div class="note"><span class="label">Research note</span><p>Tversky and Kahneman (1973) showed people judge English words starting with ‘k’ to be more common than words with ‘k’ as the third letter — because the former are easier to retrieve, although the latter are more frequent.</p></div>
+                <div class="note"><span class="label">Domain</span><p><a class="link" href="./?domain=memory#index">Memory &amp; Perception</a>: How we notice, store and retell.</p></div>
+            </aside>
         </div>
-    </nav>
 
-    <div class="wrap">
-        <section id="signal" class="glass section reveal">
-            <div class="section-head">
-                <div><span class="mono eyebrow">01 · Spot the signal</span><h2 class="display h2">Catch it before it catches you</h2>
-                <p>The cues that show this bias is steering a conversation, including the one in your head.</p></div>
-                <span class="tag">Field notes</span>
-            </div>
-            <div class="tri">
-                <article class="cell"><span class="mono">Where it shows up</span><p>We judge the probability of events by how easily examples come to mind. Vivid, recent, or emotional events seem more common than they actually are.</p></article>
-                <article class="cell"><span class="mono">What to watch</span><p>Notice when you're making probability judgments based on how easily you can recall examples. Be especially cautious when recent events, dramatic stories, or emotional experiences influence your risk assessments.</p></article>
-                <article class="cell"><span class="mono">Why it fools us</span><p>The availability heuristic evolved as a useful shortcut - if you could easily remember being attacked by a tiger, tigers were probably dangerous. In our media-saturated world, this same mechanism creates distorted risk perceptions.</p></article>
-            </div>
-        </section>
-
-        <section id="mechanism" class="glass section reveal">
-            <div class="section-head">
-                <div><span class="mono eyebrow">02 · Mechanism</span><h2 class="display h2">How it works and how to counter it</h2>
-                <p>Turn awareness into a repeatable protocol.</p></div>
-                <span class="tag">Practice</span>
-            </div>
-            <div class="split">
-                <div>
-                    <p class="prose-lg">The availability heuristic causes us to overestimate the likelihood of events that are easily recalled from memory. This happens because we use mental shortcuts - if we can easily think of examples, we assume those events are common. However, memorable events are often rare, and our memory is biased toward vivid, recent, or emotional experiences.</p>
-                    <div class="callout"><span class="mono">Detection cue</span><p>Notice when you're making probability judgments based on how easily you can recall examples. Be especially cautious when recent events, dramatic stories, or emotional experiences influence your risk assessments.</p></div>
-                </div>
-                <div>
-                    <span class="mono" style="display:block;margin-bottom:12px">Countermeasure protocols</span>
-                    <ol class="protocols"><li>Look for actual statistical data rather than relying on memorable examples</li><li>Recognize that vivid events are often rare, not common</li><li>Consider base rates - what's the actual frequency of this event?</li><li>Be aware that media coverage distorts our perception of risk</li></ol>
-                </div>
-            </div>
-        </section>
-
-        <section id="field" class="glass section reveal">
-            <div class="section-head">
-                <div><span class="mono eyebrow">03 · Field case</span><h2 class="display h2">Availability Heuristic in the wild</h2>
-                <p>A concrete scenario to anchor the concept.</p></div>
-                <span class="tag">Case study</span>
-            </div>
-            <div class="case">
-                <p class="quote">After seeing news reports about plane crashes, people become afraid of flying and overestimate the danger. In reality, flying is extremely safe - you're more likely to die driving to the airport than in a plane crash. But plane crashes are dramatic and memorable, so they feel more common than they are.</p>
-                <div class="callout"><span class="mono">Why it matters</span><p>The availability heuristic evolved as a useful shortcut - if you could easily remember being attacked by a tiger, tigers were probably dangerous. In our media-saturated world, this same mechanism creates distorted risk perceptions.</p></div>
-            </div>
-            <div class="steps">
-                <div class="step"><span class="n">01</span><h4>Spot it</h4><p>Notice when you're making probability judgments based on how easily you can recall examples. Be especially cautious when recent events, dramatic stories, or emotional experiences influence your risk assessments.</p></div>
-                <div class="step"><span class="n">02</span><h4>Evaluate</h4><p>Recognize that vivid events are often rare, not common</p></div>
-                <div class="step"><span class="n">03</span><h4>Respond</h4><p>Look for actual statistical data rather than relying on memorable examples</p></div>
-            </div>
-        </section>
-
-        <section id="quiz" class="glass section reveal">
-            <div class="section-head">
-                <div><span class="mono eyebrow">04 · Calibration</span><h2 class="display h2">Test your intuition</h2>
-                <p id="quizPrior">One question. Answer with a click or press A–D.</p></div>
-                <span class="tag">≈ 1 min</span>
-            </div>
-            <p class="quiz-q">After watching news about shark attacks, you become afraid to swim in the ocean. This fear is likely influenced by:</p>
-            <div class="options" id="options" role="group" aria-label="Answers"></div>
-            <div class="verdict" id="verdict" aria-live="polite"></div>
-        </section>
-
-        <section id="mentor" class="glass section reveal">
-            <div class="section-head">
-                <div><span class="mono eyebrow">05 · AI mentor</span><h2 class="display h2">Interrogate the bias</h2>
-                <p>Pick a lens or ask anything. Answers stream live from Venice AI.</p></div>
-                <button class="btn btn-ghost btn-sm" id="clearThread" type="button">New thread</button>
-            </div>
-            <div class="mentor-grid">
-                <div>
-                    <div class="lenses" id="lenses"></div>
-                    <div class="thread" id="thread" data-empty="Choose a lens above or transmit a question" aria-live="polite"></div>
-                    <div class="composer">
-                        <label class="sr-only" for="ask">Ask the mentor</label>
-                        <textarea id="ask" rows="2" placeholder="Ask anything about Availability Heuristic…"></textarea>
-                        <button class="btn btn-sm" id="send" type="button">Transmit</button>
-                    </div>
-                </div>
-                <aside class="side-stack">
-                    <span class="mono">Quick probes</span>
-                    <button class="suggest" type="button" data-suggest>How can I catch Availability Heuristic in real time, before it shapes my decision?</button>
-                    <button class="suggest" type="button" data-suggest>What are surprising ways Availability Heuristic shows up in modern life?</button>
-                    <button class="suggest" type="button" data-suggest>How does Availability Heuristic interact with social media and algorithms?</button>
-                    <button class="suggest" type="button" data-suggest>Which other biases amplify Availability Heuristic?</button>
-                </aside>
-            </div>
-        </section>
-
-        <section id="render" class="glass section reveal">
-            <div class="section-head">
-                <div><span class="mono eyebrow">06 · Holo-render</span><h2 class="display h2">Picture your own case</h2>
-                <p>Describe a moment where this bias caught you. Venice will render it as an image to remember it by.</p></div>
-                <span class="tag">Venice image</span>
-            </div>
-            <div class="render-grid">
-                <div>
-                    <label class="mono" for="holoText">Your scenario</label>
-                    <textarea id="holoText" maxlength="600" placeholder="e.g. A product team keeps funding a failing feature because of all the months already invested…"></textarea>
-                    <div class="actions">
-                        <button class="btn" id="holoBtn" type="button">Render scenario</button>
-                        <a class="btn btn-ghost" id="holoDl" download="availability-heuristic-render.webp" hidden>Download</a>
-                    </div>
-                </div>
-                <figure class="frame glass brackets render-out" id="holoOut" style="margin:0">
-                    <span class="bk tl"></span><span class="bk tr"></span><span class="bk bl"></span><span class="bk br"></span>
-                    <div class="veil"></div><div class="scan"></div>
-                    <span class="frame-status" hidden>Rendering…</span>
-                    <figcaption class="frame-meta"><span class="mono" data-visual-label>Awaiting scenario</span></figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <a class="next glass reveal" href="bias-12.html" data-cat="decision">
-            <div class="card-media" data-id="12"></div>
-            <div>
-                <span class="mono eyebrow">Next transmission · BX·012</span>
-                <h3 class="display h2" style="margin:10px 0 6px">The It'll-Get-Worse-Before-It-Gets-Better Fallacy</h3>
-                <p class="muted" style="margin:0">False Hope in Decline</p>
-            </div>
-            <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
-        </a>
+        <nav class="next-ch" aria-label="More chapters">
+            <a href="bias-10.html"><span class="label">← Chapter 10</span><span class="t">Contrast Effect</span></a>
+            <a href="bias-12.html"><span class="label">Chapter 12 →</span><span class="t">The It’ll-Get-Worse-Before-It-Gets-Better Fallacy</span></a>
+        </nav>
     </div>
 </main>
 
-<footer class="foot">
+<footer class="colophon">
     <div class="wrap">
-        <span>Cognitive Bias Hub · concepts from Rolf Dobelli’s <em>The Art of Thinking Clearly</em></span>
-        <span>AI mentor &amp; visuals by <a href="https://venice.ai/chat?ref=yN8qqI" target="_blank" rel="noopener">Venice AI</a> · progress stays on your device</span>
+        <div class="grid">
+            <div>
+                <p class="big">Think <em>slower</em>,<br>where it matters.</p>
+                <p>Ninety-nine chapters on the systematic errors of the mind, after Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original cases, quizzes and a mentor for each.</p>
+            </div>
+            <div><span class="label">Domains</span><ul><li><a href="./?domain=decision#index">Decision &amp; Judgment</a></li><li><a href="./?domain=social#index">Social Forces</a></li><li><a href="./?domain=memory#index">Memory &amp; Perception</a></li><li><a href="./?domain=probability#index">Probability &amp; Evidence</a></li></ul></div>
+            <div><span class="label">Elsewhere</span><ul>
+                <li><a href="dashboard.html">Your progress</a></li>
+                <li><a href="bias-1.html" data-random>A random chapter</a></li>
+                <li><a href="https://venice.ai" target="_blank" rel="noopener">Venice AI ↗</a></li>
+            </ul></div>
+        </div>
+        <div class="base label"><span>Errata · A field guide to 99 errors of thought</span><span>Progress stays on this device</span></div>
     </div>
 </footer>
-<script src="all-99-biases.js?v=6a04c063"></script>
-<script src="assets/js/core.js?v=6a04c063"></script>
-<script>
-    (function () {
-        var b = CBH.getBias(11), n = CBH.getBias(12);
-        document.getElementById('heroFrame').insertAdjacentHTML('afterbegin', CBH.sigil(b.id, b.category, { animate: true }));
-        var m = document.querySelector('.next .card-media');
-        if (m && !m.firstChild) m.innerHTML = CBH.sigil(n.id, n.category);
-    })();
-</script>
-<script src="assets/js/bias-page.js?v=6a04c063"></script>
+<script type="application/json" id="chapter-data">{"id":11,"title":"Availability Bias","subtitle":"What comes to mind, comes to count","category":"memory","quiz":[{"q":"Are there more English words that begin with the letter K, or words with K as the third letter?","options":["More words begin with K","About the same","More have K as the third letter","It depends on the dictionary"],"answer":2,"why":"Words with K in third position are more common, but words starting with K are easier to retrieve — a classic availability demonstration."},{"q":"After a friend is burgled, you estimate your neighbourhood’s burglary rate has doubled. What is the best corrective step?","options":["Buy an alarm immediately","Ask neighbours if they feel unsafe","Read local news more closely","Check police statistics for your area over several years"],"answer":3,"why":"A vivid personal case inflates perceived frequency. Statistical base rates replace the ease-of-recall estimate."},{"q":"A risk committee spends most of its time on a dramatic cyber-attack scenario and little on routine supplier failure, which historically caused ten times more losses. Which bias best explains this allocation?","options":["Availability bias","The sunk cost fallacy","Authority bias","Ambiguity aversion"],"answer":0,"why":"Dramatic, easily imagined risks capture attention regardless of their actual frequency or historical cost."}],"probes":["Which risks do I overrate because they are memorable?","How did availability bias shape behaviour after 9/11?","How can a team audit its risk register for availability bias?"]}</script>
+<script src="assets/data/index.js?v=e65b8b13"></script>
+<script src="assets/js/core.js?v=e65b8b13"></script>
+<script src="assets/js/chapter.js?v=e65b8b13"></script>
 </body>
 </html>

@@ -11,6 +11,14 @@ Verify after deploy:
 curl https://<your-app>.up.railway.app/api/status
 ```
 
-`serverKey: true` means the shared key is active. `cached` lists bias ids with a stored visual.
+`serverKey: true` means the shared key is active. `cached` lists bias ids with a stored plate.
 
-Railway's filesystem is reset on each deploy, so visuals rendered at runtime are lost. To keep them, run `VENICE_API_KEY=... npm run images` locally and commit `images/biases/`.
+Then confirm the mentor really answers:
+
+```bash
+curl https://<your-app>.up.railway.app/api/diagnose
+```
+
+`"ok": true` with a `chat.model` and `chat.sample` means Venice responded. Otherwise `chat.error` and `hint` say what failed (missing key, rejected key, no credits, or an unknown model name in `VENICE_TEXT_MODEL`).
+
+Railway's filesystem is reset on each deploy, so plates rendered at runtime are lost. To keep them, run `VENICE_API_KEY=... npm run images` locally and commit `images/biases/`.
