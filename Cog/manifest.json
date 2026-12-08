@@ -1,11 +1,11 @@
 {
- "name": "Cognitive Bias Learning Hub",
- "short_name": "Cog Bias Hub",
+ "name": "Errata: a field guide to 99 errors of thought",
+ "short_name": "Errata",
  "description": "Learn all 99 cognitive biases from The Art of Thinking Clearly",
  "start_url": "/",
  "display": "standalone",
- "background_color": "#1a1a2e",
- "theme_color": "#0f3460",
+ "background_color": "#f3efe6",
+ "theme_color": "#f3efe6",
  "icons": [
   {
    "src": "/Cog/android-icon-36x36.png",

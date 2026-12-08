@@ -2,306 +2,108 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Executive Dashboard - Cognitive Bias Learning</title>
-    
-    <!-- Favicon and App Icons -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Your progress · Errata</title>
+    <meta name="description" content="Your mastery across all ninety-nine chapters, kept on this device.">
+    <meta name="theme-color" content="#f3efe6">
+    <meta property="og:title" content="Your progress · Errata">
+    <meta property="og:description" content="Your mastery across all ninety-nine chapters, kept on this device.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <script>try{var t=localStorage.getItem('cbh-theme');if(t){document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#11100e'}}catch(e){}</script>
     <link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="styles.css">
-    
-    <style>
-        :root {
-            --midnight: #0b1021;
-            --ink: #121730;
-            --frost: rgba(255, 255, 255, 0.06);
-            --glow: rgba(255, 255, 255, 0.12);
-            --accent: #7ce7cf;
-            --amber: #f0c86e;
-            --rose: #f28f8f;
-            --azure: #7cb7ff;
-        }
-
-        body {
-            background: var(--midnight);
-            color: #e8ebf7;
-            font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        .dashboard-shell {
-            backdrop-filter: blur(16px);
-            background: linear-gradient(135deg, var(--frost), transparent);
-            border: 1px solid var(--glow);
-            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-            transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
-        }
-
-        .dashboard-shell:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255, 255, 255, 0.18);
-            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        }
-
-        .surface-ring {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: radial-gradient(circle at 10% 20%, rgba(124, 231, 207, 0.18), transparent 25%),
-                        radial-gradient(circle at 90% 30%, rgba(124, 183, 255, 0.12), transparent 30%),
-                        radial-gradient(circle at 50% 80%, rgba(240, 200, 110, 0.12), transparent 25%);
-            filter: blur(60px);
-            opacity: 0.75;
-        }
-
-        .divider-glow {
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-        }
-    </style>
-  <script src="byok.js"></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="Cog/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
+    <link rel="manifest" href="Cog/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/errata.css?v=e65b8b13">
 </head>
-<body class="text-slate-100 min-h-screen">
-    <div class="surface-ring"></div>
+<body>
 
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-[rgba(12,18,36,0.9)] backdrop-blur-xl border-b border-white/10">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 bg-white/10 border border-white/15 rounded-xl flex items-center justify-center text-sm font-semibold text-white tracking-tight">CB</div>
-                <span class="text-lg font-semibold text-white tracking-tight">Cognitive Bias Hub</span>
-            </div>
-            <div class="flex gap-6 text-sm font-medium text-slate-200">
-                <a href="bias-learning-hub.html" class="hover:text-white transition-colors">Library</a>
-                <a href="dashboard.html" class="text-white border-b-2 border-white pb-1">Dashboard</a>
-                <a href="#" class="hover:text-white transition-colors opacity-50 cursor-not-allowed">Tools (Soon)</a>
-            </div>
-        </div>
-    </nav>
-
-    <div class="container mx-auto px-6 py-14 relative">
-        <!-- Header -->
-        <div class="mb-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div>
-                <p class="text-sm uppercase tracking-[0.25em] text-slate-400">Learning hub dashboard</p>
-                <h1 class="text-4xl lg:text-5xl font-semibold text-white mt-3">Executive insight at a glance</h1>
-                <p class="text-slate-300 mt-4 max-w-2xl leading-relaxed">Curated signals to keep you immersed, motivated, and celebrating wins as you move through every cognitive bias.</p>
-            </div>
-            <div class="flex items-center gap-4">
-                <div class="text-right">
-                    <p class="text-xs uppercase tracking-wide text-slate-400">Consistency streak</p>
-                    <p class="text-3xl font-semibold text-white">7 days</p>
-                </div>
-                <div class="h-12 w-px bg-white/15"></div>
-                <button onclick="window.location.href='bias-learning-hub.html'" class="px-5 py-3 rounded-full bg-white text-slate-900 font-semibold shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 transition">Return to Library</button>
-            </div>
-        </div>
-
-        <!-- Main Stats Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            <div class="dashboard-shell p-6 rounded-2xl">
-                <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <div class="text-xs uppercase tracking-[0.2em] text-slate-400">Total Mastery</div>
-                        <div class="text-4xl font-semibold text-white mt-1" id="totalProgress">0%</div>
-                    </div>
-                    <div class="h-12 w-12 rounded-full bg-emerald-400/10 border border-emerald-300/30 flex items-center justify-center text-emerald-200 text-lg">◎</div>
-                </div>
-                <div class="h-1 w-full rounded-full bg-white/5 overflow-hidden">
-                    <div class="h-full bg-gradient-to-r from-emerald-400 to-emerald-300" style="width: 0%" id="totalBar"></div>
-                </div>
-                <p class="text-xs text-slate-400 mt-3">Progress across all 99 biases</p>
-            </div>
-
-            <div class="dashboard-shell p-6 rounded-2xl">
-                <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <div class="text-xs uppercase tracking-[0.2em] text-slate-400">Completed</div>
-                        <div class="text-4xl font-semibold text-emerald-200 mt-1" id="completedCount">0</div>
-                    </div>
-                    <div class="h-12 w-12 rounded-full bg-emerald-400/10 border border-emerald-300/30 flex items-center justify-center text-emerald-200 text-lg">✓</div>
-                </div>
-                <p class="text-sm text-slate-300">Biases analyzed</p>
-            </div>
-
-            <div class="dashboard-shell p-6 rounded-2xl">
-                <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <div class="text-xs uppercase tracking-[0.2em] text-slate-400">In Progress</div>
-                        <div class="text-4xl font-semibold text-amber-200 mt-1" id="inProgressCount">0</div>
-                    </div>
-                    <div class="h-12 w-12 rounded-full bg-amber-300/10 border border-amber-200/30 flex items-center justify-center text-amber-200 text-lg">↻</div>
-                </div>
-                <p class="text-sm text-slate-300">Active explorations</p>
-            </div>
-
-            <div class="dashboard-shell p-6 rounded-2xl">
-                <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <div class="text-xs uppercase tracking-[0.2em] text-slate-400">Quiz Avg</div>
-                        <div class="text-4xl font-semibold text-sky-100 mt-1" id="quizAverage">0%</div>
-                    </div>
-                    <div class="h-12 w-12 rounded-full bg-sky-300/10 border border-sky-200/30 flex items-center justify-center text-sky-100 text-lg">★</div>
-                </div>
-                <p class="text-sm text-slate-300">Retention rate</p>
-            </div>
-        </div>
-
-        <!-- Detailed Progress Section -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-            <!-- Recent Activity / Focus -->
-            <div class="lg:col-span-2 dashboard-shell rounded-2xl p-8">
-                <div class="flex items-center justify-between mb-6">
-                    <div>
-                        <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Momentum map</p>
-                        <h3 class="text-2xl font-semibold text-white">Strategic Focus Areas</h3>
-                    </div>
-                    <div class="flex gap-2 items-center text-sm text-slate-300">
-                        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-                        Live progress pulses
-                    </div>
-                </div>
-
-                <div class="space-y-6">
-                    <div>
-                        <div class="flex justify-between mb-2 text-sm">
-                            <span class="font-semibold text-white">Decision Making</span>
-                            <span class="text-slate-400" id="decisionProgress">0/0</span>
-                        </div>
-                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-emerald-400 to-emerald-200 w-0 transition-all duration-1000" id="decisionBar"></div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between mb-2 text-sm">
-                            <span class="font-semibold text-white">Social Dynamics</span>
-                            <span class="text-slate-400" id="socialProgress">0/0</span>
-                        </div>
-                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-sky-300 to-emerald-200 w-0 transition-all duration-1000" id="socialBar"></div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between mb-2 text-sm">
-                            <span class="font-semibold text-white">Memory & Recall</span>
-                            <span class="text-slate-400" id="memoryProgress">0/0</span>
-                        </div>
-                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-amber-300 to-orange-200 w-0 transition-all duration-1000" id="memoryBar"></div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between mb-2 text-sm">
-                            <span class="font-semibold text-white">Probability & Logic</span>
-                            <span class="text-slate-400" id="probProgress">0/0</span>
-                        </div>
-                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-indigo-200 to-sky-300 w-0 transition-all duration-1000" id="probBar"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quick Actions -->
-            <div class="dashboard-shell rounded-2xl p-8 bg-white/5 border border-white/10">
-                <p class="text-xs uppercase tracking-[0.2em] text-slate-300 mb-3">Actions</p>
-                <h3 class="text-2xl font-semibold text-white mb-4">Stay in flow</h3>
-                <p class="text-slate-300 mb-8 leading-relaxed">Reset your baseline, revisit the library, or pulse your focus without breaking momentum.</p>
-
-                <button onclick="resetProgress()" class="w-full py-3 px-4 bg-gradient-to-r from-rose-400 to-amber-300 text-slate-900 font-semibold rounded-xl transition hover:shadow-[0_15px_50px_rgba(242,143,143,0.35)] mb-3 flex items-center justify-center gap-2">
-                    <span>↺</span> Reset All Progress
-                </button>
-
-                <button onclick="window.location.href='bias-learning-hub.html'" class="w-full py-3 px-4 bg-white/10 text-white border border-white/15 hover:border-white/25 rounded-xl transition font-semibold flex items-center justify-center gap-2">
-                    <span>→</span> Return to Library
-                </button>
-
-                <div class="mt-8 h-px divider-glow"></div>
-                <p class="text-xs text-slate-400 mt-4">Tip: small daily reps build long-term bias immunity. Keep your streak alive.</p>
-            </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+    <div class="wrap">
+        <a class="wordmark" href="./" aria-label="Errata, home"><span class="name">Errata<i>.</i></span><span class="tag label">A field guide to 99 errors of thought</span></a>
+        <nav class="nav" aria-label="Primary">
+            <a href="./#index">Index</a>
+            <a href="dashboard.html" aria-current="page">Progress</a>
+            <a href="bias-1.html" data-random class="hide-sm">Random</a>
+            <button type="button" data-jump aria-label="Search chapters">Search <kbd class="hide-sm">⌘K</kbd></button>
+        </nav>
+        <div class="tools">
+            <button class="pill ai-pill" type="button" data-open-key><span class="dot"></span><span class="lbl">AI</span></button>
+            <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch light or dark theme"></button>
         </div>
     </div>
+</header>
+<main id="main" class="wrap">
+    <section class="prog-hero">
+        <div>
+            <span class="label">Your progress</span>
+            <div class="pct" id="pct" aria-live="polite">0<em>%</em></div>
+        </div>
+        <div>
+            <h1 class="display d3" style="margin-bottom:18px">A ledger of the errors <em>you can now see.</em></h1>
+            <p class="lead" style="margin:0 0 28px">Progress lives only in this browser. A chapter counts as mastered when you mark it, or score three out of three on its questions.</p>
+            <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap">
+                <a class="btn" id="next-up" href="bias-1.html">Continue reading <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a class="btn btn-line" href="./#index">The index</a>
+            </div>
+        </div>
+    </section>
 
-    <script src="all-99-biases.js"></script>
-    <script>
-        // Load data
-        const progressData = JSON.parse(localStorage.getItem('biasProgress') || '{}');
-        const quizScores = JSON.parse(localStorage.getItem('quizScores') || '{}');
+    <section class="tally" aria-label="Summary">
+        <div><span class="label">Mastered</span><b class="num" id="t-done">0</b><p>of ninety-nine chapters</p></div>
+        <div><span class="label">In progress</span><b class="num" id="t-active">0</b><p>opened, not yet mastered</p></div>
+        <div><span class="label">Quiz accuracy</span><b class="num" id="t-quiz">—</b><p id="t-quiz-n">no questions answered yet</p></div>
+        <div><span class="label">Streak</span><b class="num" id="t-streak">0</b><p>consecutive days</p></div>
+    </section>
 
-        function calculateStats() {
-            const total = 99;
-            const completed = Object.values(progressData).filter(s => s === 'completed').length;
-            const inProgress = Object.values(progressData).filter(s => s === 'in-progress').length;
-            
-            const scores = Object.values(quizScores);
-            const avgScore = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : 0;
+    <div class="two section">
+        <section aria-labelledby="dom-h">
+            <div class="block-head"><h2 id="dom-h" class="display d4">By domain</h2></div>
+            <table class="ledger"><thead><tr><th>Domain</th><th>Mastery</th><th style="text-align:right">Done</th></tr></thead><tbody id="ledger"></tbody></table>
+        </section>
+        <section aria-labelledby="mat-h">
+            <div class="block-head"><h2 id="mat-h" class="display d4">All ninety-nine</h2></div>
+            <div class="matrix" id="matrix"></div>
+            <div class="legend">
+                <span><i style="background:var(--ink);border-color:var(--ink)"></i>Mastered</span>
+                <span><i style="border-color:var(--ink)"></i>In progress</span>
+                <span><i></i>Unread</span>
+            </div>
+        </section>
+    </div>
 
-            // Update DOM
-            const totalPercent = Math.round((completed/total)*100);
-            document.getElementById('totalProgress').textContent = totalPercent + '%';
-            document.getElementById('completedCount').textContent = completed;
-            document.getElementById('inProgressCount').textContent = inProgress;
-            document.getElementById('quizAverage').textContent = avgScore + '%';
+    <section class="section" aria-labelledby="rev-h">
+        <div class="block-head"><h2 id="rev-h" class="display d4">Worth another look</h2><span class="label" id="rev-n"></span></div>
+        <ul class="review-list" id="review"></ul>
+    </section>
 
-            const totalBar = document.getElementById('totalBar');
-            if (totalBar) totalBar.style.width = `${totalPercent}%`;
+    <div style="text-align:center;padding:72px 0 0"><button class="link" type="button" id="reset">Reset progress on this device</button></div>
+</main>
 
-            // Category Stats (Need bias data for this)
-            if (typeof all99CognitiveBiases !== 'undefined') {
-                updateCategoryStats(all99CognitiveBiases);
-            }
-        }
-
-        function updateCategoryStats(biases) {
-            const categories = {
-                'decision-making': { total: 0, completed: 0, elId: 'decision' },
-                'social': { total: 0, completed: 0, elId: 'social' },
-                'memory': { total: 0, completed: 0, elId: 'memory' },
-                'probability': { total: 0, completed: 0, elId: 'prob' }
-            };
-
-            function getCat(id) {
-                if (id <= 25) return 'decision-making';
-                if (id <= 50) return 'social';
-                if (id <= 75) return 'memory';
-                return 'probability';
-            }
-
-            biases.forEach(bias => {
-                const cat = getCat(bias.id);
-                const category = categories[cat];
-                category.total += 1;
-                const status = progressData[bias.id];
-                if (status === 'completed') {
-                    category.completed += 1;
-                }
-            });
-
-            Object.values(categories).forEach(category => {
-                const percent = category.total ? Math.round((category.completed / category.total) * 100) : 0;
-                const progressEl = document.getElementById(`${category.elId}Progress`);
-                const barEl = document.getElementById(`${category.elId}Bar`);
-                if (progressEl) progressEl.textContent = `${category.completed}/${category.total}`;
-                if (barEl) barEl.style.width = `${percent}%`;
-            });
-        }
-
-        function resetProgress() {
-            if(confirm('Reset all progress?')) {
-                localStorage.clear();
-                location.reload();
-            }
-        }
-
-        // Init
-        calculateStats();
-    </script>
+<footer class="colophon">
+    <div class="wrap">
+        <div class="grid">
+            <div>
+                <p class="big">Think <em>slower</em>,<br>where it matters.</p>
+                <p>Ninety-nine chapters on the systematic errors of the mind, after Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original cases, quizzes and a mentor for each.</p>
+            </div>
+            <div><span class="label">Domains</span><ul><li><a href="./?domain=decision#index">Decision &amp; Judgment</a></li><li><a href="./?domain=social#index">Social Forces</a></li><li><a href="./?domain=memory#index">Memory &amp; Perception</a></li><li><a href="./?domain=probability#index">Probability &amp; Evidence</a></li></ul></div>
+            <div><span class="label">Elsewhere</span><ul>
+                <li><a href="dashboard.html">Your progress</a></li>
+                <li><a href="bias-1.html" data-random>A random chapter</a></li>
+                <li><a href="https://venice.ai" target="_blank" rel="noopener">Venice AI ↗</a></li>
+            </ul></div>
+        </div>
+        <div class="base label"><span>Errata · A field guide to 99 errors of thought</span><span>Progress stays on this device</span></div>
+    </div>
+</footer>
+<script src="assets/data/index.js?v=e65b8b13"></script>
+<script src="assets/js/core.js?v=e65b8b13"></script>
+<script src="assets/js/progress.js?v=e65b8b13"></script>
 </body>
 </html>
