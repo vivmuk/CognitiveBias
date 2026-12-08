@@ -2,648 +2,235 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">Loading Bias #28... - Cognitive Bias Learning Hub</title>
-
-    <!-- Icons -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Gambler's Fallacy · Cognitive Bias Hub</title>
+    <meta name="description" content="We believe that past random events influence future random events. After a string of heads, we think tails is 'due,' but each flip is independent.">
+    <meta name="theme-color" content="#04050d">
+    <meta property="og:title" content="Gambler's Fallacy · Cognitive Bias Hub">
+    <meta property="og:description" content="We believe that past random events influence future random events. After a string of heads, we think tails is 'due,' but each flip is independent.">
+    <meta property="og:type" content="website">
     <link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
-    <link rel="icon" type="image/png" sizes="16x16" href="Cog/favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="Cog/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="96x96" href="Cog/favicon-96x96.png">
-    <link rel="apple-touch-icon" sizes="57x57" href="Cog/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="Cog/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="Cog/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="Cog/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="Cog/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="Cog/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="Cog/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="Cog/apple-icon-152x152.png">
     <link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
-    <link rel="apple-touch-icon" href="Cog/apple-icon.png">
     <link rel="manifest" href="Cog/manifest.json">
-    <meta name="msapplication-TileColor" content="#0f3460">
-    <meta name="msapplication-TileImage" content="Cog/ms-icon-144x144.png">
-    <meta name="msapplication-config" content="Cog/browserconfig.xml">
-    <meta name="theme-color" content="#0f3460">
-
-    <!-- Fonts & Styles -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Data & Logic -->
-    <script src="all-99-biases.js"></script>
-    <script src="venice-api.js"></script>
-  <script src="byok.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/nexus.css?v=6a04c063">
 </head>
+<body data-bias-id="28" data-cat="probability">
+<div class="beam" aria-hidden="true"></div>
 
-<body class="bias-detail-body">
-    <div class="progress-indicator">
-        <div class="progress-fill" id="progressFill"></div>
+<div class="cosmos" aria-hidden="true"><canvas id="neural"></canvas></div>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="hud">
+    <div class="wrap">
+        <a class="brand" href="./" aria-label="Cognitive Bias Hub — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+    <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ef2ff"/><stop offset=".55" stop-color="#a98bff"/><stop offset="1" stop-color="#ff6ad5"/></linearGradient></defs>
+    <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="url(#bm)" stroke-width="1.6"/>
+    <polygon points="20,9 30,14.5 30,25.5 20,31 10,25.5 10,14.5" fill="url(#bm)" opacity=".16"/>
+    <circle cx="20" cy="20" r="5.2" fill="none" stroke="url(#bm)" stroke-width="1.6"/>
+    <circle cx="20" cy="20" r="1.9" fill="#fff"/>
+    <path d="M20 2v7M36 29l-6-3.5M4 29l6-3.5" stroke="url(#bm)" stroke-width="1.2"/>
+</svg>
+            <span class="full">Cognitive Bias Hub<small>NEURAL ATLAS · 2300</small></span></a>
+        <nav class="hud-links" aria-label="Primary">
+            <a href="./">Atlas</a>
+            <a href="dashboard.html">Telemetry</a>
+        </nav>
+        <button class="key-btn" data-open-key type="button"><span class="key-dot"></span><span class="lbl">AI key</span></button>
     </div>
-
-    <div class="bias-page-shell">
-        <div class="navigation-bar">
-            <a href="index.html" class="back-link">
-                <svg fill="none" viewBox="0 0 24 24">
-                    <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span>Back to Bias Library</span>
-            </a>
-            <div class="nav-right">
-                <span class="nav-pill" id="biasCounter">Bias #28 / 99</span>
-                <div class="nav-controls">
-                    <a href="bias-27.html" class="ghost-button">Previous</a>
-                    <a href="bias-29.html" class="ghost-button">Next</a>
-                </div>
+</header>
+<main id="main">
+    <div class="wrap">
+        <div class="crumbs">
+            <a class="back" href="./"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Atlas</a>
+            <div class="pager">
+                <a class="icon-btn" data-prev href="bias-27.html" aria-label="Previous bias" title="Previous (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></a>
+                <span class="count">BX·028 / 099</span>
+                <a class="icon-btn" data-next href="bias-29.html" aria-label="Next bias" title="Next (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
             </div>
         </div>
 
-        <header id="overview" class="bias-hero">
-            <div>
-                <p class="eyebrow" id="categoryEyebrow">Category Focus</p>
-                <h1 class="text-4xl md:text-5xl font-extrabold mb-4" id="biasTitle">Loading...</h1>
-                <p class="text-xl text-slate-300 italic mb-4" id="biasSubtitle">Subtitle</p>
-                <p class="lead" id="heroSummary">Summary</p>
-                <div class="hero-meta">
-                    <span class="meta-chip accent" id="metaCategory">Category</span>
-                    <span class="meta-chip" id="metaDifficulty">Difficulty</span>
-                    <span class="meta-chip" id="metaChapter">Chapter #</span>
+        <header class="bias-hero">
+            <div class="reveal">
+                <span class="mono eyebrow">Probability &amp; Logic · Chapter 28</span>
+                <h1 class="display h1">Gambler's Fallacy</h1>
+                <p class="tagline">Believing Past Events Affect Future Random Events</p>
+                <p class="lead">We believe that past random events influence future random events. After a string of heads, we think tails is 'due,' but each flip is independent.</p>
+                <div class="meta">
+                    <span class="pill accent">Probability &amp; Logic</span>
+                    <span class="pill">Intermediate</span>
+                    <span class="pill">≈ 6 min</span>
                 </div>
-                <div class="hero-cta">
-                    <button type="button" class="primary-btn" onclick="completeLesson()">Mark Lesson Complete</button>
-                    <button type="button" class="secondary-btn" onclick="scrollToSection('quiz')">Jump to Quiz</button>
-                </div>
-            </div>
-            <div class="hero-grid">
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg class="w-6 h-6 text-cyan-300" xmlns="http://www.w3.org/2000/svg" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                d="M3 16l6-6 4 4 8-8" />
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="stat-label">Essential Theme</p>
-                        <p class="stat-value" id="statTheme">...</p>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg class="w-6 h-6 text-purple-300" xmlns="http://www.w3.org/2000/svg" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                d="M12 6v6l4 2" />
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="stat-label">Difficulty</p>
-                        <p class="stat-value" id="statDifficulty">...</p>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg class="w-6 h-6 text-emerald-300" xmlns="http://www.w3.org/2000/svg" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="stat-label">Progress Status</p>
-                        <p class="stat-value" id="statProgress">Not started</p>
-                    </div>
+                <div class="actions">
+                    <button class="btn" type="button" data-complete>Mark as mastered</button>
+                    <a class="btn btn-ghost" href="#quiz">Take the quiz</a>
+                    <a class="btn btn-ghost" href="#mentor">Ask the mentor</a>
                 </div>
             </div>
+            <figure class="frame glass brackets reveal" id="heroFrame" style="margin:0">
+                <span class="bk tl"></span><span class="bk tr"></span><span class="bk bl"></span><span class="bk br"></span>
+                <div class="veil"></div><div class="scan"></div>
+                <span class="frame-status" hidden>Materializing…</span>
+                <figcaption class="frame-meta">
+                    <span class="mono" data-visual-label>Generative emblem</span>
+                    <button class="btn btn-ghost btn-sm" id="renderBtn" type="button">Render with Venice</button>
+                </figcaption>
+            </figure>
         </header>
-
-        <section id="signals" class="content-card layered-panel mt-10">
-            <div class="section-heading">
-                <div>
-                    <h2 class="text-3xl font-bold mb-2">Spot the Signal</h2>
-                    <p id="spotIntro">Identify the cues before the bias takes over.</p>
-                </div>
-                <span class="badge-pill">Field Notes</span>
-            </div>
-            <div class="insight-grid">
-                <article class="insight-card">
-                    <h3>Where it shows up</h3>
-                    <p id="spotSummary">...</p>
-                </article>
-                <article class="insight-card">
-                    <h3>What to watch</h3>
-                    <p id="spotDetect">...</p>
-                </article>
-                <article class="insight-card">
-                    <h3>Why it fools us</h3>
-                    <p id="spotPsychology">...</p>
-                </article>
-            </div>
-            <div class="callout mt-6">
-                <strong>Key reminder:</strong>
-                <p class="mt-2" id="calloutText">...</p>
-            </div>
-        </section>
-
-        <section id="details" class="content-card layered-panel mt-10">
-            <div class="section-heading">
-                <div>
-                    <h2 class="text-3xl font-bold mb-2">Build a Better Lens</h2>
-                    <p>Translate awareness into applied judgment.</p>
-                </div>
-                <span class="badge-pill">Practice</span>
-            </div>
-            <div class="detail-layout">
-                <div>
-                    <h3 class="text-2xl font-semibold mb-3">Deep Explanation</h3>
-                    <p class="text-slate-200" id="deepExplanation">...</p>
-                    <ul class="detail-list" id="countermeasureList"></ul>
-                </div>
-                <div class="callout">
-                    <strong>Detection cue</strong>
-                    <p class="mt-2" id="detectionCallout">...</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="examples" class="content-card case-study mt-10">
-            <div class="section-heading">
-                <div>
-                    <h2 class="text-3xl font-bold mb-2">Real-world Pattern Watch</h2>
-                    <p>Ground the concept with a concrete scenario.</p>
-                </div>
-                <span class="badge-pill">Case Study</span>
-            </div>
-            <div class="case-grid">
-                <div>
-                    <div class="case-label" id="caseLabel">Case Study</div>
-                    <p id="exampleText">...</p>
-                </div>
-                <div class="case-metrics">
-                    <div class="case-metric">
-                        <p class="uppercase tracking-wide text-xs text-slate-300 mb-1">Category</p>
-                        <span id="caseCategory">...</span>
-                        <p class="text-slate-400 text-sm">Primary arena</p>
-                    </div>
-                    <div class="case-metric">
-                        <p class="uppercase tracking-wide text-xs text-slate-300 mb-1">Difficulty</p>
-                        <span id="caseDifficulty">...</span>
-                        <p class="text-slate-400 text-sm">Relative mastery effort</p>
-                    </div>
-                    <div class="case-metric">
-                        <p class="uppercase tracking-wide text-xs text-slate-300 mb-1">Theme</p>
-                        <span id="caseTheme">...</span>
-                        <p class="text-slate-400 text-sm">Pattern headline</p>
-                    </div>
-                </div>
-            </div>
-            <div class="timeline mt-8">
-                <div class="timeline-item">
-                    <span class="timeline-marker"></span>
-                    <h4>Spot it</h4>
-                    <p id="timelineSpot">...</p>
-                </div>
-                <div class="timeline-item">
-                    <span class="timeline-marker"></span>
-                    <h4>Evaluate</h4>
-                    <p id="timelineEvaluate">...</p>
-                </div>
-                <div class="timeline-item">
-                    <span class="timeline-marker"></span>
-                    <h4>Respond</h4>
-                    <p id="timelineRespond">...</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="quiz" class="quiz-container mt-10">
-            <div class="section-heading">
-                <div>
-                    <h2 class="text-3xl font-bold mb-2">Test Your Intuition</h2>
-                    <p>Quick pulse-check to lock in the concept.</p>
-                </div>
-                <span class="badge-pill">3 min</span>
-            </div>
-            <div id="quizContent">
-                <div class="mb-6">
-                    <h3 class="text-xl font-bold mb-4" id="quizQuestion">Loading question...</h3>
-                    <div class="space-y-3" id="quizOptions"></div>
-                </div>
-                <div id="quizResult" class="hidden mt-6">
-                    <div id="resultText"></div>
-                    <button onclick="completeLesson()" 
-                        class="mt-4 px-6 py-3 bg-indigo-600 text-white rounded-lg font-bold hover:bg-indigo-700 transition-colors">
-                        Mark as Complete & Continue
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <section id="explore" class="deep-dive-section mt-10">
-            <div class="section-heading">
-                <div>
-                    <h2 class="text-3xl font-bold mb-2">Explore with the AI Mentor</h2>
-                    <p>Unlock industry-specific examples, mitigation scripts, or custom prompts.</p>
-                </div>
-                <span class="badge-pill">Interactive</span>
-            </div>
-
-            <div class="mb-6">
-                <h3 class="text-xl font-bold mb-3">Choose an exploration focus:</h3>
-                <div class="flex flex-wrap gap-3">
-                    <button class="exploration-button" data-explore-focus="true" onclick="exploreCategory('business', this)">Business Impact</button>
-                    <button class="exploration-button" data-explore-focus="true" onclick="exploreCategory('personal', this)">Personal Life</button>
-                    <button class="exploration-button" data-explore-focus="true" onclick="exploreCategory('scientific', this)">Scientific Research</button>
-                    <button class="exploration-button" data-explore-focus="true" onclick="exploreCategory('historical', this)">Historical Lens</button>
-                    <button class="exploration-button" data-explore-focus="true" onclick="exploreCategory('general', this)">Deep Psychology</button>
-                </div>
-            </div>
-
-            <div class="mb-6">
-                <h3 class="text-xl font-bold mb-3">Or ask your own question:</h3>
-                <textarea class="custom-prompt-area" placeholder="Ask anything about this bias..." id="customPrompt"></textarea>
-                <button onclick="exploreCustom()" class="exploration-button mt-3">Get AI Insights</button>
-            </div>
-
-            <div class="mb-6">
-                <h3 class="text-xl font-bold mb-3">Quick questions to explore:</h3>
-                <div class="space-y-2" id="suggestedQuestions"></div>
-            </div>
-
-            <div id="aiResponse" class="hidden">
-                <h3 class="text-xl font-bold mb-4 text-indigo-300">AI Insights</h3>
-                <div id="responseContent" class="ai-response-viewer"></div>
-            </div>
-
-            <div id="loadingState" class="hidden text-center py-8">
-                <div class="loading-spinner mx-auto mb-4"></div>
-                <p class="text-lg">Generating deep insights...</p>
-            </div>
-        </section>
     </div>
 
-    <script>
-        const veniceAPI = new VeniceAPIService();
-        const BIAS_ID = 28;
-        let currentBias = null;
+    <nav class="subnav" aria-label="Sections">
+        <div class="wrap">
+            <a href="#signal"><b>01</b>Signal</a>
+            <a href="#mechanism"><b>02</b>Mechanism</a>
+            <a href="#field"><b>03</b>Field case</a>
+            <a href="#quiz"><b>04</b>Quiz</a>
+            <a href="#mentor"><b>05</b>AI mentor</a>
+            <a href="#render"><b>06</b>Holo-render</a>
+        </div>
+    </nav>
 
-        document.addEventListener('DOMContentLoaded', () => {
-            loadBiasData();
-            updateProgress();
-        });
+    <div class="wrap">
+        <section id="signal" class="glass section reveal">
+            <div class="section-head">
+                <div><span class="mono eyebrow">01 · Spot the signal</span><h2 class="display h2">Catch it before it catches you</h2>
+                <p>The cues that show this bias is steering a conversation, including the one in your head.</p></div>
+                <span class="tag">Field notes</span>
+            </div>
+            <div class="tri">
+                <article class="cell"><span class="mono">Where it shows up</span><p>We believe that past random events influence future random events. After a string of heads, we think tails is 'due,' but each flip is independent.</p></article>
+                <article class="cell"><span class="mono">What to watch</span><p>Notice when you think past random events make future events more or less likely. Ask: are these events actually independent?</p></article>
+                <article class="cell"><span class="mono">Why it fools us</span><p>We're wired to see patterns and believe in 'fairness' or 'balance' in random processes. However, true randomness has no memory - each event is independent.</p></article>
+            </div>
+        </section>
 
-        function loadBiasData() {
-            if (typeof all99CognitiveBiases === "undefined") {
-                setTimeout(loadBiasData, 60);
-                return;
-            }
+        <section id="mechanism" class="glass section reveal">
+            <div class="section-head">
+                <div><span class="mono eyebrow">02 · Mechanism</span><h2 class="display h2">How it works and how to counter it</h2>
+                <p>Turn awareness into a repeatable protocol.</p></div>
+                <span class="tag">Practice</span>
+            </div>
+            <div class="split">
+                <div>
+                    <p class="prose-lg">The gambler's fallacy occurs when we believe that past random events influence future random events. We think that after a string of one outcome, the opposite outcome becomes more likely, when in reality, each event is independent. This leads to poor decisions in gambling, investing, and other areas involving randomness.</p>
+                    <div class="callout"><span class="mono">Detection cue</span><p>Notice when you think past random events make future events more or less likely. Ask: are these events actually independent?</p></div>
+                </div>
+                <div>
+                    <span class="mono" style="display:block;margin-bottom:12px">Countermeasure protocols</span>
+                    <ol class="protocols"><li>Understand that random events are independent</li><li>Don't think outcomes are 'due' after a string</li><li>Recognize that past random events don't influence future ones</li><li>Use actual probabilities, not patterns you perceive</li></ol>
+                </div>
+            </div>
+        </section>
 
-            const bias = all99CognitiveBiases.find(b => b.id === BIAS_ID);
-            if (!bias) {
-                document.body.innerHTML = '<div class="bias-page-shell"><h1 class="text-4xl font-bold mb-4">Bias #' + BIAS_ID + ' not found</h1><p class="text-slate-300">Please verify the data source.</p></div>';
-                return;
-            }
+        <section id="field" class="glass section reveal">
+            <div class="section-head">
+                <div><span class="mono eyebrow">03 · Field case</span><h2 class="display h2">Gambler's Fallacy in the wild</h2>
+                <p>A concrete scenario to anchor the concept.</p></div>
+                <span class="tag">Case study</span>
+            </div>
+            <div class="case">
+                <p class="quote">A roulette wheel lands on black five times in a row. You bet on red, thinking 'red is due.' But each spin is independent - the probability of red is still 50%, regardless of previous outcomes. Or you avoid a stock that's been going up, thinking it 'must' go down, when in reality, past performance doesn't predict future performance.</p>
+                <div class="callout"><span class="mono">Why it matters</span><p>We're wired to see patterns and believe in 'fairness' or 'balance' in random processes. However, true randomness has no memory - each event is independent.</p></div>
+            </div>
+            <div class="steps">
+                <div class="step"><span class="n">01</span><h4>Spot it</h4><p>Notice when you think past random events make future events more or less likely. Ask: are these events actually independent?</p></div>
+                <div class="step"><span class="n">02</span><h4>Evaluate</h4><p>Don't think outcomes are 'due' after a string</p></div>
+                <div class="step"><span class="n">03</span><h4>Respond</h4><p>Understand that random events are independent</p></div>
+            </div>
+        </section>
 
-            currentBias = bias;
-            populatePage(bias);
-        }
+        <section id="quiz" class="glass section reveal">
+            <div class="section-head">
+                <div><span class="mono eyebrow">04 · Calibration</span><h2 class="display h2">Test your intuition</h2>
+                <p id="quizPrior">One question. Answer with a click or press A–D.</p></div>
+                <span class="tag">≈ 1 min</span>
+            </div>
+            <p class="quiz-q">A coin has come up heads 10 times in a row. You think tails is 'due.' This is:</p>
+            <div class="options" id="options" role="group" aria-label="Answers"></div>
+            <div class="verdict" id="verdict" aria-live="polite"></div>
+        </section>
 
-        function populatePage(bias) {
-            const difficulty = getBiasDifficulty(bias);
-            const category = getBiasCategory(bias);
-            const categoryLabel = formatCategoryLabel(category);
+        <section id="mentor" class="glass section reveal">
+            <div class="section-head">
+                <div><span class="mono eyebrow">05 · AI mentor</span><h2 class="display h2">Interrogate the bias</h2>
+                <p>Pick a lens or ask anything. Answers stream live from Venice AI.</p></div>
+                <button class="btn btn-ghost btn-sm" id="clearThread" type="button">New thread</button>
+            </div>
+            <div class="mentor-grid">
+                <div>
+                    <div class="lenses" id="lenses"></div>
+                    <div class="thread" id="thread" data-empty="Choose a lens above or transmit a question" aria-live="polite"></div>
+                    <div class="composer">
+                        <label class="sr-only" for="ask">Ask the mentor</label>
+                        <textarea id="ask" rows="2" placeholder="Ask anything about Gambler's Fallacy…"></textarea>
+                        <button class="btn btn-sm" id="send" type="button">Transmit</button>
+                    </div>
+                </div>
+                <aside class="side-stack">
+                    <span class="mono">Quick probes</span>
+                    <button class="suggest" type="button" data-suggest>How can I catch Gambler's Fallacy in real time, before it shapes my decision?</button>
+                    <button class="suggest" type="button" data-suggest>What are surprising ways Gambler's Fallacy shows up in modern life?</button>
+                    <button class="suggest" type="button" data-suggest>How does Gambler's Fallacy interact with social media and algorithms?</button>
+                    <button class="suggest" type="button" data-suggest>Which other biases amplify Gambler's Fallacy?</button>
+                </aside>
+            </div>
+        </section>
 
-            document.title = bias.title + " - Cognitive Bias Learning Hub";
-            setText('biasCounter', 'Bias #' + bias.id + ' / 99');
-            setText('categoryEyebrow', categoryLabel + ' Focus');
-            setText('biasTitle', bias.title);
-            setText('biasSubtitle', bias.subtitle);
-            setText('heroSummary', bias.summary);
-            setText('metaCategory', categoryLabel);
-            setText('metaDifficulty', difficulty);
-            setText('metaChapter', 'Chapter ' + bias.id);
-            setText('statTheme', bias.subtitle || bias.title);
-            setText('statDifficulty', difficulty);
-            setText('statProgress', getProgressLabel());
-            setText('spotIntro', 'Use these cues when the conversation starts leaning on this bias.');
-            setText('spotSummary', bias.summary);
-            setText('spotDetect', bias.howToDetect);
-            setText('spotPsychology', bias.psychologyInsight);
-            setText('calloutText', bias.howToDetect);
-            setText('deepExplanation', bias.detailedExplanation);
-            setText('detectionCallout', bias.psychologyInsight);
+        <section id="render" class="glass section reveal">
+            <div class="section-head">
+                <div><span class="mono eyebrow">06 · Holo-render</span><h2 class="display h2">Picture your own case</h2>
+                <p>Describe a moment where this bias caught you. Venice will render it as an image to remember it by.</p></div>
+                <span class="tag">Venice image</span>
+            </div>
+            <div class="render-grid">
+                <div>
+                    <label class="mono" for="holoText">Your scenario</label>
+                    <textarea id="holoText" maxlength="600" placeholder="e.g. A product team keeps funding a failing feature because of all the months already invested…"></textarea>
+                    <div class="actions">
+                        <button class="btn" id="holoBtn" type="button">Render scenario</button>
+                        <a class="btn btn-ghost" id="holoDl" download="gambler-s-fallacy-render.webp" hidden>Download</a>
+                    </div>
+                </div>
+                <figure class="frame glass brackets render-out" id="holoOut" style="margin:0">
+                    <span class="bk tl"></span><span class="bk tr"></span><span class="bk bl"></span><span class="bk br"></span>
+                    <div class="veil"></div><div class="scan"></div>
+                    <span class="frame-status" hidden>Rendering…</span>
+                    <figcaption class="frame-meta"><span class="mono" data-visual-label>Awaiting scenario</span></figcaption>
+                </figure>
+            </div>
+        </section>
 
-            renderCountermeasures(bias.countermeasures || []);
+        <a class="next glass reveal" href="bias-29.html" data-cat="decision">
+            <div class="card-media" data-id="29"></div>
+            <div>
+                <span class="mono eyebrow">Next transmission · BX·029</span>
+                <h3 class="display h2" style="margin:10px 0 6px">Anchoring</h3>
+                <p class="muted" style="margin:0">The First Number Sticks</p>
+            </div>
+            <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        </a>
+    </div>
+</main>
 
-            setText('caseLabel', bias.title + ' in the wild');
-            setText('exampleText', bias.realWorldExample);
-            setText('caseCategory', categoryLabel);
-            setText('caseDifficulty', difficulty);
-            setText('caseTheme', bias.subtitle || bias.title);
-            setText('timelineSpot', bias.summary);
-            setText('timelineEvaluate', bias.howToDetect);
-            setText('timelineRespond', (bias.countermeasures && bias.countermeasures[0]) || 'Translate awareness into concrete actions.');
-
-            renderQuiz(bias);
-
-            const promptArea = document.getElementById('customPrompt');
-            if (promptArea) {
-                promptArea.placeholder = 'Ask anything about ' + bias.title + '...';
-            }
-
-            loadSuggestedQuestions();
-        }
-
-        function renderCountermeasures(list) {
-            const container = document.getElementById('countermeasureList');
-            if (!container) return;
-            container.innerHTML = '';
-            if (!list.length) {
-                const li = document.createElement('li');
-                li.textContent = 'Document at least one countermeasure for this bias.';
-                container.appendChild(li);
-                return;
-            }
-            list.forEach(item => {
-                const li = document.createElement('li');
-                li.textContent = item;
-                container.appendChild(li);
-            });
-        }
-
-        function renderQuiz(bias) {
-            const quizQuestion = document.getElementById('quizQuestion');
-            const quizOptions = document.getElementById('quizOptions');
-            if (!quizQuestion || !quizOptions) return;
-
-            quizQuestion.textContent = bias.quiz?.question || 'What best describes this bias?';
-            quizOptions.innerHTML = '';
-
-            const incorrect = bias.quiz?.incorrect || [];
-            incorrect.forEach(option => {
-                const button = document.createElement('button');
-                button.className = 'quiz-option w-full text-left';
-                button.textContent = option;
-                button.onclick = () => selectAnswer(button, false);
-                quizOptions.appendChild(button);
-            });
-
-            const correctButton = document.createElement('button');
-            correctButton.className = 'quiz-option w-full text-left';
-            correctButton.textContent = bias.quiz?.correct || 'Seek more data before deciding.';
-            correctButton.onclick = () => selectAnswer(correctButton, true);
-            quizOptions.appendChild(correctButton);
-
-            const options = Array.from(quizOptions.children);
-            for (let i = options.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [options[i], options[j]] = [options[j], options[i]];
-            }
-            quizOptions.innerHTML = '';
-            options.forEach(option => quizOptions.appendChild(option));
-        }
-
-        function setText(id, text) {
-            const el = document.getElementById(id);
-            if (el) {
-                el.textContent = text || '';
-            }
-        }
-
-        function getBiasDifficulty(bias) {
-            const advancedIds = [7, 8, 15, 18, 19, 24, 25, 33, 55, 56, 58, 75, 76, 91, 92, 94, 97, 98, 99];
-            const beginnerIds = [1, 2, 4, 6, 10, 13, 22];
-            if (advancedIds.includes(bias.id)) return 'Advanced';
-            if (beginnerIds.includes(bias.id)) return 'Beginner';
-            return 'Intermediate';
-        }
-
-        function getBiasCategory(bias) {
-            const title = bias.title.toLowerCase();
-            const id = bias.id;
-
-            if (title.includes('probability') || title.includes('base rate') || title.includes('gambler') ||
-                title.includes('regression') || title.includes('clustering') || title.includes('coincidence') ||
-                title.includes('survivorship') || title.includes('swimmer') ||
-                [1, 2, 3, 19, 24, 26, 27, 28, 33, 55, 58, 61, 75, 95, 96, 97].includes(id)) {
-                return 'probability';
-            }
-
-            if (title.includes('social') || title.includes('group') || title.includes('authority') ||
-                title.includes('reciprocity') || title.includes('in-group') ||
-                [4, 6, 9, 18, 22, 25, 32, 35, 36, 37, 38, 65, 66, 72, 77, 79, 86, 87, 89].includes(id)) {
-                return 'social';
-            }
-
-            if (title.includes('memory') || title.includes('hindsight') || title.includes('story') ||
-                title.includes('primacy') || title.includes('recency') ||
-                [13, 14, 43, 46, 62, 64, 70, 73, 78, 88, 93].includes(id)) {
-                return 'memory';
-            }
-
-            return 'decision-making';
-        }
-
-        function formatCategoryLabel(category) {
-            const labels = {
-                'decision-making': 'Decision Making',
-                'social': 'Social Dynamics',
-                'memory': 'Memory & Recall',
-                'probability': 'Probability & Logic'
-            };
-            return labels[category] || 'Decision Making';
-        }
-
-        function getProgressLabel() {
-            const progressData = JSON.parse(localStorage.getItem('biasProgress') || '{}');
-            const status = progressData[BIAS_ID];
-            if (status === 'completed') return 'Mastered';
-            if (status === 'in-progress') return 'In progress';
-            return 'Not started';
-        }
-
-        function scrollToSection(sectionId) {
-            const target = document.getElementById(sectionId);
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        function updateProgress() {
-            const scrollPosition = window.scrollY;
-            const windowHeight = window.innerHeight;
-            const documentHeight = document.documentElement.scrollHeight;
-            const progress = (scrollPosition / (documentHeight - windowHeight)) * 100;
-            document.getElementById('progressFill').style.width = Math.min(progress, 100) + '%';
-        }
-
-        function selectAnswer(button, isCorrect) {
-            document.querySelectorAll('.quiz-option').forEach(option => {
-                option.disabled = true;
-                option.style.cursor = 'default';
-            });
-
-            if (isCorrect) {
-                button.style.background = 'rgba(34, 197, 94, 0.8)';
-                button.style.borderColor = 'rgb(34, 197, 94)';
-            } else {
-                button.style.background = 'rgba(239, 68, 68, 0.8)';
-                button.style.borderColor = 'rgb(239, 68, 68)';
-                document.querySelectorAll('.quiz-option').forEach(option => {
-                    if (option.onclick && option.onclick.toString().includes('true')) {
-                        option.style.background = 'rgba(34, 197, 94, 0.8)';
-                        option.style.borderColor = 'rgb(34, 197, 94)';
-                    }
-                });
-            }
-
-            const resultDiv = document.getElementById('quizResult');
-            const resultText = document.getElementById('resultText');
-
-            if (isCorrect) {
-                resultText.innerHTML = '<h4 class="font-bold text-green-300 mb-2 text-lg">Nice work!</h4><p class="text-slate-200">You recognized the core of ' + currentBias.title + '.</p>';
-            } else {
-                resultText.innerHTML = '<h4 class="font-bold text-red-300 mb-2 text-lg">Almost.</h4><p class="text-slate-200">Review the sections above and try again.</p>';
-            }
-
-            resultDiv.classList.remove('hidden');
-
-            const score = isCorrect ? 100 : 0;
-            let quizScores = JSON.parse(localStorage.getItem('quizScores') || '{}');
-            quizScores[BIAS_ID] = score;
-            localStorage.setItem('quizScores', JSON.stringify(quizScores));
-        }
-
-        function completeLesson() {
-            let progressData = JSON.parse(localStorage.getItem('biasProgress') || '{}');
-            progressData[BIAS_ID] = 'completed';
-            localStorage.setItem('biasProgress', JSON.stringify(progressData));
-
-            alert('Great work! ' + currentBias.title + ' is now marked as complete.');
-            const nextId = BIAS_ID === 99 ? 1 : BIAS_ID + 1;
-            if (confirm('Continue to the next bias?')) {
-                window.location.href = 'bias-' + nextId + '.html';
-            } else {
-                window.location.href = 'index.html';
-            }
-        }
-
-        function loadSuggestedQuestions() {
-            if (!currentBias) return;
-            const questions = veniceAPI.getSuggestedQuestions(currentBias.title);
-            const container = document.getElementById('suggestedQuestions');
-            if (!container) return;
-            container.innerHTML = '';
-            questions.forEach(question => {
-                const button = document.createElement('button');
-                button.className = 'exploration-button text-sm';
-                button.textContent = question;
-                button.onclick = () => exploreQuestion(question);
-                container.appendChild(button);
-            });
-        }
-
-        function clearFocusButtons() {
-            document.querySelectorAll('[data-explore-focus="true"]').forEach(btn => btn.classList.remove('active'));
-        }
-
-        async function exploreCategory(category, trigger) {
-            showLoading();
-            clearFocusButtons();
-            if (trigger) trigger.classList.add('active');
-
-            try {
-                const response = await veniceAPI.generateDeepExploration(
-                    currentBias.title,
-                    currentBias.summary,
-                    category
-                );
-                showAIResponse(response);
-            } catch (error) {
-                showAIResponse("I'm having trouble reaching the AI service right now. Please try again shortly.");
-            }
-        }
-
-        async function exploreCustom() {
-            const customPrompt = document.getElementById('customPrompt').value.trim();
-            if (!customPrompt) {
-                alert('Please enter a question or topic you would like to explore.');
-                return;
-            }
-
-            showLoading();
-
-            try {
-                const response = await veniceAPI.generateCustomPrompt(
-                    currentBias.title,
-                    currentBias.summary,
-                    customPrompt
-                );
-                showAIResponse(response);
-            } catch (error) {
-                showAIResponse("I'm having trouble reaching the AI service right now. Please try again shortly.");
-            }
-        }
-
-        async function exploreQuestion(question) {
-            showLoading();
-            try {
-                const response = await veniceAPI.generateCustomPrompt(
-                    currentBias.title,
-                    currentBias.summary,
-                    question
-                );
-                showAIResponse(response);
-            } catch (error) {
-                showAIResponse("I'm having trouble reaching the AI service right now. Please try again shortly.");
-            }
-        }
-
-        function showLoading() {
-            document.getElementById('loadingState').classList.remove('hidden');
-            document.getElementById('aiResponse').classList.add('hidden');
-        }
-
-        function showAIResponse(content) {
-            document.getElementById('loadingState').classList.add('hidden');
-            document.getElementById('responseContent').innerHTML = formatAIResponse(content);
-            document.getElementById('aiResponse').classList.remove('hidden');
-            document.getElementById('aiResponse').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function formatAIResponse(content) {
-            let formatted = content
-                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
-                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
-                .replace(/^# (.*$)/gim, '<h1>$1</h1>')
-                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                .replace(/\*(.*?)\*/g, '<em>$1</em>')
-                .replace(/^[0-9]+\.\s+(.*$)/gim, '<li>$1</li>')
-                .replace(/^[-*]\s+(.*$)/gim, '<li>$1</li>')
-                .replace(/\n\n/g, '</p><p>')
-                .replace(/\n/g, '<br>');
-
-            formatted = '<p>' + formatted + '</p>';
-            formatted = formatted.replace(/(<li>.*?<\/li>)/gs, match => {
-                const listItems = match.match(/<li>.*?<\/li>/g);
-                return '<ul>' + listItems.join('') + '</ul>';
-            });
-
-            formatted = formatted.replace(/<p><\/p>/g, '');
-            formatted = formatted.replace(/<p>(<h[1-6]>)/g, '$1');
-            formatted = formatted.replace(/(<\/h[1-6]>)<\/p>/g, '$1');
-            formatted = formatted.replace(/<p>(<ul>)/g, '$1');
-            formatted = formatted.replace(/(<\/ul>)<\/p>/g, '$1');
-
-            return formatted;
-        }
-
-        window.addEventListener('scroll', () => {
-            updateProgress();
-        });
-    </script>
+<footer class="foot">
+    <div class="wrap">
+        <span>Cognitive Bias Hub · concepts from Rolf Dobelli’s <em>The Art of Thinking Clearly</em></span>
+        <span>AI mentor &amp; visuals by <a href="https://venice.ai/chat?ref=yN8qqI" target="_blank" rel="noopener">Venice AI</a> · progress stays on your device</span>
+    </div>
+</footer>
+<script src="all-99-biases.js?v=6a04c063"></script>
+<script src="assets/js/core.js?v=6a04c063"></script>
+<script>
+    (function () {
+        var b = CBH.getBias(28), n = CBH.getBias(29);
+        document.getElementById('heroFrame').insertAdjacentHTML('afterbegin', CBH.sigil(b.id, b.category, { animate: true }));
+        var m = document.querySelector('.next .card-media');
+        if (m && !m.firstChild) m.innerHTML = CBH.sigil(n.id, n.category);
+    })();
+</script>
+<script src="assets/js/bias-page.js?v=6a04c063"></script>
 </body>
 </html>

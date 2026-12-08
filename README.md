@@ -1,119 +1,79 @@
-# Cognitive Bias Learning Hub
+# Cognitive Bias Hub · Neural Atlas
 
-A comprehensive interactive learning platform for exploring all 99 cognitive biases from "The Art of Thinking Clearly" by Rolf Dobelli.
+An interactive atlas of the 99 thinking errors from Rolf Dobelli's *The Art of Thinking Clearly*, with a 23rd-century interface, an AI mentor and generated visuals, both powered by [Venice AI](https://venice.ai/chat?ref=yN8qqI).
 
 ## Features
 
-- 📚 **99 Complete Cognitive Biases** - All biases with detailed explanations, examples, and quizzes
-- 🤖 **AI-Powered Exploration** - Deep dive into each bias using Venice AI (Llama 3.1 405B)
-- 📊 **Progress Tracking** - Track your learning progress with local storage
-- 🔍 **Search & Filter** - Find biases by category (Decision-Making, Social, Memory, Probability) or keyword
-- 🎯 **Interactive Quizzes** - Test your understanding of each bias
-- 💡 **Real-World Examples** - Practical case studies for each bias
+- **Atlas**: all 99 biases with search (press `/`), category filters, progress filter and 3D-tilt cards. Each card gets a deterministic generative emblem, replaced by its Venice render once one exists.
+- **Bias pages**: signal, mechanism and countermeasures, a field case, and a shuffled quiz you can answer with A–D. Use ← / → to move between biases.
+- **AI mentor**: a multi-turn chat that streams over SSE, with lenses (business, everyday life, mind & brain, history, 5-minute drill) and a Stop button.
+- **Venice visuals**: each bias has a canonical hero image (generated once, then cached). **Holo-render** turns a learner's own scenario into an image.
+- **Telemetry**: a mastery gauge, per-domain bars, a 99-node matrix and a real streak. All progress stays in the browser's localStorage.
+- No front-end framework and no npm dependencies. The server uses only Node's standard library.
 
-## 🚀 Live Deployment
+## Run locally
 
-**Deployed on Railway**: [View Live Site](https://your-app-name.up.railway.app)
-
-The site is ready for deployment. See [RAILWAY-DEPLOY.md](./RAILWAY-DEPLOY.md) for deployment instructions.
-
-**Alternative**: Also supports Netlify deployment. See [NETLIFY-DEPLOY.md](./NETLIFY-DEPLOY.md) for Netlify instructions.
-
-## Quick Start
-
-### Option 1: Simple File Opening
-1. Open `bias-learning-hub.html` in your web browser
-2. Note: Some features may require a local server due to CORS
-
-### Option 2: Local Web Server (Recommended)
-
-#### Using the Batch File (Easiest):
-- Double-click `start-server.bat`
-- Open: `http://localhost:8000/bias-learning-hub.html`
-
-#### Using Python:
 ```bash
-python -m http.server 8000
-```
-Then open: `http://localhost:8000/bias-learning-hub.html`
-
-#### Using Node.js:
-```bash
-npm install -g http-server
-http-server -p 8000
+node server.js                      # http://localhost:3000
+VENICE_API_KEY=xxxx node server.js  # optional shared key for all visitors
+npm test                            # API tests against a mock Venice (no key or network needed)
 ```
 
-#### Using VS Code:
-Install "Live Server" extension and right-click `bias-learning-hub.html` → "Open with Live Server"
+With no server key, learners can still click **AI key** in the header and use their own Venice key. The key stays in their browser and is sent per request through the proxy.
 
-## AI Integration
+## Venice images
 
-The platform uses Venice AI for deep exploration of cognitive biases. Each bias page includes:
+| Where | How visuals are produced |
+|---|---|
+| Committed files | `VENICE_API_KEY=xxxx npm run images` pre-renders all 99 into `images/biases/` and writes `manifest.json`. Commit them, and every host serves them for free. |
+| Node server (Railway) | The first visit to a bias page renders its image with the server key, caches it to disk and serves it to everyone after that. |
+| Any host + learner key | **Render with Venice** on a bias page generates the image and caches it in that browser. |
 
-- 🏢 **Business Impact** - How biases affect business decisions
-- 👤 **Personal Life** - Daily life applications
-- 🔬 **Scientific Research** - Evidence-based insights
-- 📚 **Historical Examples** - Real-world case studies
-- 🧠 **Deep Psychology** - Advanced psychological mechanisms
-- 💬 **Custom Questions** - Ask anything about any bias
+`npm run images -- 5 12` renders only specific ids. `npm run images -- --force 7` re-renders one.
 
-## File Structure
+## Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `VENICE_API_KEY` | – | Optional shared key. A learner's own key (sent as the `x-venice-key` header) takes precedence. |
+| `VENICE_TEXT_MODEL` | `zai-org-glm-5-1,venice-uncensored,llama-3.3-70b` | Fallback chain. The next model is tried if Venice rejects one. |
+| `VENICE_IMAGE_MODEL` | `nano-banana-2,z-image-turbo` | Same, for images. |
+| `IMAGE_DAILY_LIMIT` | `150` | Cap on images per day paid for by the server key. |
+| `PORT` | `3000` | |
+
+When the server's key pays, per-IP rate limits apply: 40 chats and 8 images per 10 minutes.
+
+## API
+
+| Route | |
+|---|---|
+| `GET /api/health` | Liveness (Railway health check) |
+| `GET /api/status` | Whether a server key is set, which visuals are cached, and the model chains |
+| `POST /api/venice` | Chat: `{ messages, stream?, max_tokens?, venice_parameters: { enable_web_search } }`. Streams SSE when `stream: true`. |
+| `POST /api/venice/image` | `{ biasId }` for the canonical visual (cached), or `{ biasId, scenario }` for a custom render |
+| `GET /api/bias-image/:id` | Cached image, or a one-time render with the server key |
+
+## Deploy
+
+- **Railway**: `railway.json` is ready (`npm start`, health check `/api/health`). Set `VENICE_API_KEY` if you want a shared key. Railway's disk is ephemeral, so commit pre-rendered images if you want them to survive redeploys.
+- **Netlify**: `netlify.toml` routes `/api/*` to the functions in `netlify/functions/`. Chat there is not streamed, and images are not cached server-side.
+
+## Project layout
 
 ```
-├── bias-learning-hub.html      # Main hub page
-├── bias-1.html to bias-99.html # Individual bias pages
-├── all-99-biases.js            # Complete bias data (all 99 biases)
-├── venice-api.js               # Venice AI integration
-├── styles.css                  # Styling
-├── test-venice-api.html         # API test page
-├── netlify.toml                # Netlify configuration
-├── _redirects                   # Netlify redirects
-├── index.html                   # Landing page (redirects to hub)
-├── generate-all-bias-pages.js  # Script to generate bias pages
-└── update-existing-pages.js   # Script to update existing pages
+index.html, dashboard.html, 404.html, bias-1…99.html   generated by scripts/build-pages.js
+assets/css/nexus.css                                    design system
+assets/js/core.js                                       data, progress, Venice client, markdown, sigils, chrome
+assets/js/{library,bias-page,dashboard}.js              page logic
+all-99-biases.js                                        bias content (single source of truth)
+server.js, lib/                                         zero-dependency server + shared Venice logic
+netlify/functions/                                      Netlify equivalents of the API
+scripts/generate-images.js                              batch Venice renders
+images/biases/                                          rendered visuals + manifest.json
 ```
 
-## Testing Venice AI
-
-1. Open `test-venice-api.html` in your browser
-2. Click the test buttons to verify API connectivity
-3. Check browser console (F12) for any errors
-
-## Technologies Used
-
-- **HTML5/CSS3** - Structure and styling
-- **JavaScript** - Interactivity and data management
-- **Tailwind CSS** - Utility-first CSS framework
-- **Venice AI** - AI-powered deep exploration (Llama 3.1 405B)
-- **Local Storage** - Progress tracking
-
-## Features Breakdown
-
-### Learning Hub
-- Grid view of all 99 biases
-- Search functionality
-- Category filtering
-- Progress statistics
-- Completion tracking
-
-### Individual Bias Pages
-- Overview with summary and explanation
-- Detailed mechanism explanation
-- Detection methods
-- Countermeasures
-- Real-world examples
-- Interactive quiz
-- AI-powered exploration
-
-## Contributing
-
-This is a personal learning project based on "The Art of Thinking Clearly" by Rolf Dobelli.
-
-## License
-
-Educational use only. Based on concepts from "The Art of Thinking Clearly" by Rolf Dobelli.
+After editing `all-99-biases.js` or any asset, run `npm run build:pages`. It regenerates the HTML and bumps the cache-busting `?v=` hashes.
 
 ## Acknowledgments
 
-- Rolf Dobelli for "The Art of Thinking Clearly"
-- Venice AI for providing the AI exploration capabilities
+Concepts from Rolf Dobelli's *The Art of Thinking Clearly*. AI by Venice.

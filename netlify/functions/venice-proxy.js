@@ -1,92 +1,19 @@
-// Netlify Function to proxy Venice AI API requests
-// This keeps the API key secure server-side and avoids CORS issues
+// Netlify Function: Venice chat proxy (POST /api/venice).
+// Mirrors server.js but without streaming (Netlify buffers function responses).
+const venice = require('../../lib/venice');
+const { json, preflight, headersOf } = require('../../lib/netlify-http');
 
-exports.handler = async (event, context) => {
-    // Handle CORS preflight requests
-    if (event.httpMethod === 'OPTIONS') {
-        return {
-            statusCode: 200,
-            headers: {
-                'Access-Control-Allow-Origin': '*',
-                'Access-Control-Allow-Headers': 'Content-Type, x-venice-key',
-                'Access-Control-Allow-Methods': 'POST, OPTIONS'
-            },
-            body: ''
-        };
-    }
-
-    // Only allow POST requests
-    if (event.httpMethod !== 'POST') {
-        return {
-            statusCode: 405,
-            headers: {
-                'Access-Control-Allow-Origin': '*'
-            },
-            body: JSON.stringify({ error: 'Method Not Allowed' })
-        };
-    }
-
-    // Get API key from environment variable
-    const apiKey = (event.headers && (event.headers['x-venice-key'] || event.headers['X-Venice-Key'])) || process.env.VENICE_API_KEY;
-    
-    if (!apiKey) {
-        return {
-            statusCode: 500,
-            body: JSON.stringify({ 
-                error: 'Venice API key not configured. Set VENICE_API_KEY environment variable in Netlify.' 
-            })
-        };
-    }
-
+exports.handler = async (event) => {
+    if (event.httpMethod === 'OPTIONS') return preflight();
+    if (event.httpMethod !== 'POST') return json(405, { error: 'Use POST' });
     try {
-        // Parse request body
-        const requestBody = JSON.parse(event.body);
-        
-        // Ensure venice_parameters are included if not present
-        if (!requestBody.venice_parameters) {
-            requestBody.venice_parameters = {
-                enable_web_search: "auto",
-                enable_web_citations: true,
-                include_venice_system_prompt: true
-            };
-        }
-
-        // Forward request to Venice AI API
-        const response = await fetch('https://api.venice.ai/api/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${apiKey}`,
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(requestBody)
-        });
-
-        const data = await response.json();
-
-        // Forward the status code and data
-        return {
-            statusCode: response.status,
-            headers: {
-                'Content-Type': 'application/json',
-                'Access-Control-Allow-Origin': '*',
-                'Access-Control-Allow-Headers': 'Content-Type, x-venice-key',
-                'Access-Control-Allow-Methods': 'POST, OPTIONS'
-            },
-            body: JSON.stringify(data)
-        };
-    } catch (error) {
-        console.error('Venice API proxy error:', error);
-        return {
-            statusCode: 500,
-            headers: {
-                'Content-Type': 'application/json',
-                'Access-Control-Allow-Origin': '*'
-            },
-            body: JSON.stringify({ 
-                error: 'Failed to connect to Venice AI API',
-                message: error.message 
-            })
-        };
+        const body = JSON.parse(event.body || '{}');
+        body.stream = false;
+        const { key } = venice.resolveKey(headersOf(event));
+        const { res, model } = await venice.chat(key, body);
+        const data = await res.json();
+        return json(200, data, { 'X-Venice-Model': model });
+    } catch (err) {
+        return json(err.status || 502, { error: err.message || 'Venice request failed', code: err.code || 'ERROR' });
     }
 };
-

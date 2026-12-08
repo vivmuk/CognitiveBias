@@ -1,76 +1,392 @@
-const express = require('express');
+// Cognitive Bias Hub — zero-dependency Node server (Node 18+).
+// Serves the static site and proxies Venice AI (chat + images) so keys stay server-side.
+//
+//   VENICE_API_KEY       optional server key (learners can also bring their own via the UI)
+//   VENICE_TEXT_MODEL    comma-separated fallback list (default: zai-org-glm-5-1,venice-uncensored,…)
+//   VENICE_IMAGE_MODEL   comma-separated fallback list (default: nano-banana-2,z-image-turbo)
+//   IMAGE_DAILY_LIMIT    max images generated per day with the *server* key (default 150)
+//   PORT                 default 3000
+
+const http = require('http');
+const fs = require('fs');
+const fsp = require('fs/promises');
 const path = require('path');
+const zlib = require('zlib');
+const { Readable } = require('stream');
+const venice = require('./lib/venice');
 
-const app = express();
-const PORT = process.env.PORT || 3000;
+const ROOT = __dirname;
+const IMAGE_DIR = process.env.IMAGE_CACHE_DIR ? path.resolve(process.env.IMAGE_CACHE_DIR) : path.join(ROOT, 'images', 'biases');
+const MANIFEST = path.join(IMAGE_DIR, 'manifest.json');
+const PORT = Number(process.env.PORT) || 3000;
+const MAX_BODY = 256 * 1024;
 
-// Middleware to parse JSON bodies
-app.use(express.json());
+const MIME = {
+    '.html': 'text/html; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.js': 'text/javascript; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.svg': 'image/svg+xml',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.ico': 'image/x-icon',
+    '.xml': 'application/xml; charset=utf-8',
+    '.txt': 'text/plain; charset=utf-8',
+    '.woff2': 'font/woff2',
+    '.webmanifest': 'application/manifest+json'
+};
+const COMPRESSIBLE = /^(text\/|application\/(json|xml|manifest)|image\/svg)/;
 
-// Serve static files from the current directory
-app.use(express.static(path.join(__dirname)));
+// Never serve server-side source, config or VCS data.
+const DENY = [
+    /^\/\./, /\/\./, /^\/node_modules\//, /^\/lib\//, /^\/scripts\//, /^\/test\//, /^\/netlify\//,
+    /^\/server\.js$/, /^\/package(-lock)?\.json$/, /^\/railway\.json$/, /^\/netlify\.toml$/
+];
 
-// Route for root - redirect to bias-learning-hub.html
-app.get('/', (req, res) => {
-    res.redirect('/bias-learning-hub.html');
-});
+// ---------------------------------------------------------------------------
+// Image cache (images/biases/bias-<id>.<ext> + manifest.json)
+// ---------------------------------------------------------------------------
+const imageCache = new Map(); // id -> filename
+const inflight = new Map();   // id -> Promise
+let dailyImages = { day: '', count: 0 };
 
-// Route for index.html - redirect to bias-learning-hub.html
-app.get('/index.html', (req, res) => {
-    res.redirect('/bias-learning-hub.html');
-});
+function scanImageCache() {
+    imageCache.clear();
+    try {
+        for (const f of fs.readdirSync(IMAGE_DIR)) {
+            const m = /^bias-(\d+)\.(webp|png|jpg)$/.exec(f);
+            if (m) imageCache.set(Number(m[1]), f);
+        }
+    } catch (_) { /* dir may not exist yet */ }
+}
 
-// Health check endpoint for Railway
-app.get('/health', (req, res) => {
-    res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
-});
-
-// Proxy endpoint for Venice AI API (keeps API key secure server-side)
-app.post('/api/venice', async (req, res) => {
-    const apiKey = (req.headers && (req.headers['x-venice-key'] || req.headers['X-Venice-Key'])) || process.env.VENICE_API_KEY;
-    
-    if (!apiKey) {
-        return res.status(500).json({ 
-            error: 'Venice API key not configured. Set VENICE_API_KEY environment variable in Railway.' 
-        });
+async function writeManifest() {
+    const images = {};
+    [...imageCache.keys()].sort((a, b) => a - b).forEach(id => { images[id] = imageCache.get(id); });
+    try {
+        await fsp.writeFile(MANIFEST, JSON.stringify({ version: 1, images }, null, 2) + '\n');
+    } catch (e) {
+        console.warn('Could not write image manifest:', e.message);
     }
+}
+
+async function cacheBiasImage(id, buffer, mime) {
+    const file = `bias-${id}.${venice.extFor(mime)}`;
+    try {
+        await fsp.mkdir(IMAGE_DIR, { recursive: true });
+        await fsp.writeFile(path.join(IMAGE_DIR, file), buffer);
+        imageCache.set(id, file);
+        await writeManifest();
+    } catch (e) {
+        console.warn('Could not cache image', id, e.message);
+    }
+    return file;
+}
+
+function consumeDailyImage() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (dailyImages.day !== today) dailyImages = { day: today, count: 0 };
+    const limit = Number(process.env.IMAGE_DAILY_LIMIT) || 150;
+    if (dailyImages.count >= limit) return false;
+    dailyImages.count += 1;
+    return true;
+}
+
+// Generate (once) the canonical visual for a bias, de-duplicating concurrent requests.
+function renderBiasImage(id, key) {
+    if (inflight.has(id)) return inflight.get(id);
+    const job = (async () => {
+        const { prompt } = venice.imagePromptFor({ biasId: id });
+        const img = await venice.generateImage(key, prompt);
+        await cacheBiasImage(id, img.buffer, img.mime);
+        return img;
+    })().finally(() => inflight.delete(id));
+    inflight.set(id, job);
+    return job;
+}
+
+// ---------------------------------------------------------------------------
+// Tiny per-IP rate limiter (only applies when the *server's* key pays)
+// ---------------------------------------------------------------------------
+const buckets = new Map();
+function rateLimited(ip, bucket, max, windowMs) {
+    const k = bucket + ':' + ip;
+    const now = Date.now();
+    const hits = (buckets.get(k) || []).filter(t => now - t < windowMs);
+    if (hits.length >= max) { buckets.set(k, hits); return true; }
+    hits.push(now);
+    buckets.set(k, hits);
+    return false;
+}
+setInterval(() => {
+    const now = Date.now();
+    for (const [k, hits] of buckets) if (!hits.some(t => now - t < 3600e3)) buckets.delete(k);
+}, 600e3).unref();
+
+function clientIp(req) {
+    const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    return fwd || req.socket.remoteAddress || 'unknown';
+}
+
+// ---------------------------------------------------------------------------
+// HTTP helpers
+// ---------------------------------------------------------------------------
+function securityHeaders(res) {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+}
+
+function sendJson(res, status, data) {
+    if (res.headersSent) return res.end();
+    const body = JSON.stringify(data);
+    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(body);
+}
+
+function sendError(res, err) {
+    const status = err && err.status && err.status >= 400 && err.status < 600 ? err.status : 502;
+    if (!(err instanceof venice.VeniceError)) console.error('API error:', err);
+    sendJson(res, status, {
+        error: err && err.message ? err.message : 'Unexpected error',
+        code: (err && err.code) || 'ERROR'
+    });
+}
+
+function readJson(req) {
+    return new Promise((resolve, reject) => {
+        let size = 0;
+        const chunks = [];
+        req.on('data', c => {
+            size += c.length;
+            if (size > MAX_BODY) {
+                reject(new venice.VeniceError(413, 'Request body too large.', 'TOO_LARGE'));
+                req.destroy();
+                return;
+            }
+            chunks.push(c);
+        });
+        req.on('end', () => {
+            try { resolve(chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}); }
+            catch (_) { reject(new venice.VeniceError(400, 'Body must be valid JSON.', 'BAD_REQUEST')); }
+        });
+        req.on('error', reject);
+    });
+}
+
+const gzipCache = new Map();
+async function serveStatic(req, res, pathname) {
+    let rel;
+    try { rel = decodeURIComponent(pathname); } catch (_) { return notFound(res); }
+    if (rel.includes('\0') || DENY.some(r => r.test(rel))) return notFound(res);
+    if (rel.endsWith('/')) rel += 'index.html';
+
+    const file = path.join(ROOT, path.normalize(rel));
+    if (!file.startsWith(ROOT + path.sep)) return notFound(res);
+    return serveFile(req, res, file, rel, pathname);
+}
+
+async function serveFile(req, res, file, rel, pathname = rel) {
+    let stat;
+    try { stat = await fsp.stat(file); } catch (_) { return notFound(res); }
+    if (stat.isDirectory()) return redirect(res, pathname.replace(/\/?$/, '/'));
+
+    const ext = path.extname(file).toLowerCase();
+    const type = MIME[ext];
+    if (!type) return notFound(res);
+
+    const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+    const cache = ext === '.html' || file === MANIFEST
+        ? 'no-cache'
+        : /\/images\/biases\//.test(rel) ? 'public, max-age=604800'
+            : /\.(css|js)$/.test(ext) ? 'public, max-age=3600, must-revalidate'
+                : 'public, max-age=86400';
+
+    res.setHeader('ETag', etag);
+    res.setHeader('Cache-Control', cache);
+    res.setHeader('Content-Type', type);
+    if (req.headers['if-none-match'] === etag) { res.writeHead(304); return res.end(); }
+
+    const wantsGzip = /\bgzip\b/.test(req.headers['accept-encoding'] || '') && COMPRESSIBLE.test(type) && stat.size > 1024;
+    if (wantsGzip) {
+        const key = file + etag;
+        let buf = gzipCache.get(key);
+        if (!buf) {
+            buf = zlib.gzipSync(await fsp.readFile(file));
+            gzipCache.set(key, buf);
+        }
+        res.setHeader('Content-Encoding', 'gzip');
+        res.setHeader('Vary', 'Accept-Encoding');
+        res.setHeader('Content-Length', buf.length);
+        res.writeHead(200);
+        return req.method === 'HEAD' ? res.end() : res.end(buf);
+    }
+    res.setHeader('Content-Length', stat.size);
+    res.writeHead(200);
+    if (req.method === 'HEAD') return res.end();
+    fs.createReadStream(file).pipe(res);
+}
+
+function notFound(res) {
+    const page = path.join(ROOT, '404.html');
+    if (fs.existsSync(page)) {
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+        return fs.createReadStream(page).pipe(res);
+    }
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not found');
+}
+
+function redirect(res, location, code = 301) {
+    res.writeHead(code, { Location: location });
+    res.end();
+}
+
+// ---------------------------------------------------------------------------
+// API handlers
+// ---------------------------------------------------------------------------
+async function handleChat(req, res) {
+    const body = await readJson(req);
+    const { key, source } = venice.resolveKey(req.headers);
+    if (source === 'server' && rateLimited(clientIp(req), 'chat', 40, 600e3)) {
+        throw new venice.VeniceError(429, 'The shared AI quota is busy — wait a few minutes or add your own Venice key.', 'RATE_LIMITED');
+    }
+
+    const abort = new AbortController();
+    res.on('close', () => { if (!res.writableEnded) abort.abort(); });
+
+    const { res: up, model, stream } = await venice.chat(key, body, abort.signal);
+    if (stream && up.body) {
+        res.writeHead(200, {
+            'Content-Type': 'text/event-stream; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'X-Accel-Buffering': 'no',
+            'X-Venice-Model': model
+        });
+        Readable.fromWeb(up.body).on('error', () => res.end()).pipe(res);
+        return;
+    }
+    const data = await up.json();
+    res.setHeader('X-Venice-Model', model);
+    sendJson(res, 200, data);
+}
+
+async function handleImage(req, res) {
+    const body = await readJson(req);
+    const { key, source } = venice.resolveKey(req.headers);
+    const { prompt, cacheable, bias } = venice.imagePromptFor(body);
+
+    // Canonical bias visuals are cached: serve them without spending anything.
+    if (cacheable && imageCache.has(bias.id) && !body.regenerate) {
+        return sendJson(res, 200, { url: `images/biases/${imageCache.get(bias.id)}`, cached: true, biasId: bias.id });
+    }
+    if (source === 'server') {
+        if (rateLimited(clientIp(req), 'image', 8, 600e3) || !consumeDailyImage()) {
+            throw new venice.VeniceError(429, 'The shared image quota is used up for now — add your own Venice key to keep rendering.', 'RATE_LIMITED');
+        }
+    } else if (!key) {
+        throw new venice.VeniceError(401, 'Add your Venice API key (⚙ Key) to render visuals.', 'NO_KEY');
+    }
+
+    let img, url = null;
+    if (cacheable) {
+        // regenerate=true replaces the cached file; otherwise de-duplicate concurrent renders.
+        img = body.regenerate ? await venice.generateImage(key, prompt) : await renderBiasImage(bias.id, key);
+        if (body.regenerate) await cacheBiasImage(bias.id, img.buffer, img.mime);
+        url = `images/biases/${imageCache.get(bias.id)}?v=${Date.now().toString(36)}`;
+    } else {
+        img = await venice.generateImage(key, prompt);
+    }
+    sendJson(res, 200, {
+        image: `data:${img.mime};base64,${img.buffer.toString('base64')}`,
+        url,
+        model: img.model,
+        cached: false,
+        biasId: bias ? bias.id : null
+    });
+}
+
+// GET /api/bias-image/:id — cached image, or generate once with the server key.
+async function handleBiasImage(req, res, id) {
+    const bias = venice.findBias(id);
+    if (!bias) throw new venice.VeniceError(404, 'Unknown bias id.', 'NOT_FOUND');
+    if (imageCache.has(bias.id)) return redirect(res, `/images/biases/${imageCache.get(bias.id)}`, 302);
+
+    const { key, source } = venice.resolveKey({});
+    if (source !== 'server') throw new venice.VeniceError(404, 'No cached image and no server key configured.', 'NO_KEY');
+    if (!inflight.has(bias.id) && !consumeDailyImage()) {
+        throw new venice.VeniceError(429, 'Daily image budget reached.', 'RATE_LIMITED');
+    }
+    const img = await renderBiasImage(bias.id, key);
+    res.writeHead(200, { 'Content-Type': img.mime, 'Cache-Control': 'public, max-age=604800', 'Content-Length': img.buffer.length });
+    res.end(img.buffer);
+}
+
+function status() {
+    return {
+        ok: true,
+        serverKey: venice.resolveKey({}).source === 'server',
+        streaming: true,
+        imageCache: true,
+        cached: [...imageCache.keys()].sort((a, b) => a - b),
+        models: { text: venice.TEXT_MODELS(), image: venice.IMAGE_MODELS() },
+        time: new Date().toISOString()
+    };
+}
+
+// ---------------------------------------------------------------------------
+// Router
+// ---------------------------------------------------------------------------
+async function handler(req, res) {
+    securityHeaders(res);
+    const url = new URL(req.url, 'http://localhost');
+    const p = url.pathname;
 
     try {
-        // Ensure venice_parameters are included if not present
-        const requestBody = { ...req.body };
-        if (!requestBody.venice_parameters) {
-            requestBody.venice_parameters = {
-                enable_web_search: "auto",
-                enable_web_citations: true,
-                include_venice_system_prompt: true
-            };
+        if (p === '/health' || p === '/api/health') {
+            return sendJson(res, 200, { status: 'ok', timestamp: new Date().toISOString() });
         }
+        if (p === '/api/status' && req.method === 'GET') return sendJson(res, 200, status());
 
-        const response = await fetch('https://api.venice.ai/api/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${apiKey}`,
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(requestBody)
-        });
+        if (p === '/api/venice' || p === '/api/chat') {
+            if (req.method !== 'POST') return sendJson(res, 405, { error: 'Use POST' });
+            return await handleChat(req, res);
+        }
+        if (p === '/api/venice/image' || p === '/api/image') {
+            if (req.method !== 'POST') return sendJson(res, 405, { error: 'Use POST' });
+            return await handleImage(req, res);
+        }
+        const m = /^\/api\/bias-image\/(\d{1,3})$/.exec(p);
+        if (m && (req.method === 'GET' || req.method === 'HEAD')) return await handleBiasImage(req, res, Number(m[1]));
+        if (p.startsWith('/api/')) return sendJson(res, 404, { error: 'Unknown API route' });
 
-        const data = await response.json();
-
-        // Forward the status code and data
-        res.status(response.status).json(data);
-    } catch (error) {
-        console.error('Venice API proxy error:', error);
-        res.status(500).json({ 
-            error: 'Failed to connect to Venice AI API',
-            message: error.message 
-        });
+        if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, { error: 'Method not allowed' });
+        if (p === '/index.html' || p === '/bias-learning-hub.html') return redirect(res, '/' + url.search);
+        if (IMAGE_DIR !== path.join(ROOT, 'images', 'biases') && p.startsWith('/images/biases/')) {
+            return await serveFile(req, res, path.join(IMAGE_DIR, path.basename(p)), p);
+        }
+        return await serveStatic(req, res, p);
+    } catch (err) {
+        if (err && err.name === 'AbortError') return res.end();
+        return sendError(res, err);
     }
-});
+}
 
-// Start server
-app.listen(PORT, '0.0.0.0', () => {
-    console.log(`🚀 Cognitive Bias Learning Hub is running on port ${PORT}`);
-    console.log(`📚 Access the hub at: http://localhost:${PORT}/bias-learning-hub.html`);
-});
+function start(port = PORT) {
+    scanImageCache();
+    const server = http.createServer(handler);
+    server.listen(port, '0.0.0.0', () => {
+        const s = status();
+        console.log(`◈ Cognitive Bias Hub online → http://localhost:${server.address().port}`);
+        console.log(`  Venice server key: ${s.serverKey ? 'configured' : 'not set (learners can bring their own)'}`);
+        console.log(`  Cached bias visuals: ${s.cached.length}/99`);
+    });
+    return server;
+}
 
+if (require.main === module) start();
+
+module.exports = { start, handler };

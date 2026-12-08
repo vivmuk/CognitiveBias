@@ -4,8 +4,8 @@
  "description": "Learn all 99 cognitive biases from The Art of Thinking Clearly",
  "start_url": "/",
  "display": "standalone",
- "background_color": "#1a1a2e",
- "theme_color": "#0f3460",
+ "background_color": "#04050d",
+ "theme_color": "#04050d",
  "icons": [
   {
    "src": "/Cog/android-icon-36x36.png",
