@@ -2,7 +2,7 @@
 // Serves the static site and proxies Venice AI (chat + images) so keys stay server-side.
 //
 //   VENICE_API_KEY       optional server key (learners can also bring their own via the UI)
-//   VENICE_TEXT_MODEL    comma-separated fallback list (default: zai-org-glm-5-1,venice-uncensored,…)
+//   VENICE_TEXT_MODEL    comma-separated fallback list (default: claude-haiku-5-5,qwen-3-7-plus,default)
 //   VENICE_IMAGE_MODEL   comma-separated fallback list (default: nano-banana-2,z-image-turbo)
 //   IMAGE_DAILY_LIMIT    max images generated per day with the *server* key (default 150)
 //   PORT                 default 3000

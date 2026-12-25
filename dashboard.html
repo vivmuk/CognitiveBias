@@ -1,109 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Your progress · Errata</title>
-    <meta name="description" content="Your mastery across all ninety-nine chapters, kept on this device.">
-    <meta name="theme-color" content="#f3efe6">
-    <meta property="og:title" content="Your progress · Errata">
-    <meta property="og:description" content="Your mastery across all ninety-nine chapters, kept on this device.">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
-    <script>try{var t=localStorage.getItem('cbh-theme');if(t){document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#11100e'}}catch(e){}</script>
-    <link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="Cog/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
-    <link rel="manifest" href="Cog/manifest.json">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/errata.css?v=e65b8b13">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your progress · Errata</title>
+<meta name="description" content="Your progress across all ninety-nine biases, kept on this device.">
+<meta name="theme-color" content="#ffc21f">
+<meta property="og:title" content="Your progress · Errata">
+<meta property="og:description" content="Your progress across all ninety-nine biases, kept on this device.">
+<meta property="og:type" content="website">
+<script>try{var t=localStorage.getItem('cbh-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
+<link rel="manifest" href="Cog/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
 </head>
 <body>
-
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead">
-    <div class="wrap">
-        <a class="wordmark" href="./" aria-label="Errata, home"><span class="name">Errata<i>.</i></span><span class="tag label">A field guide to 99 errors of thought</span></a>
-        <nav class="nav" aria-label="Primary">
-            <a href="./#index">Index</a>
-            <a href="dashboard.html" aria-current="page">Progress</a>
-            <a href="bias-1.html" data-random class="hide-sm">Random</a>
-            <button type="button" data-jump aria-label="Search chapters">Search <kbd class="hide-sm">⌘K</kbd></button>
-        </nav>
-        <div class="tools">
-            <button class="pill ai-pill" type="button" data-open-key><span class="dot"></span><span class="lbl">AI</span></button>
-            <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch light or dark theme"></button>
-        </div>
-    </div>
+<header class="top ">
+    <a class="name" href="./">Errata</a>
+    <a class="nr" href="./#all">All 99</a>
+    <a class="nr far" href="./#try">Experiments</a>
+    <a class="nr far" href="dashboard.html">Progress</a>
+    <button class="nr" type="button" data-jump>Search</button>
+    <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
-<main id="main" class="wrap">
-    <section class="prog-hero">
-        <div>
-            <span class="label">Your progress</span>
-            <div class="pct" id="pct" aria-live="polite">0<em>%</em></div>
-        </div>
-        <div>
-            <h1 class="display d3" style="margin-bottom:18px">A ledger of the errors <em>you can now see.</em></h1>
-            <p class="lead" style="margin:0 0 28px">Progress lives only in this browser. A chapter counts as mastered when you mark it, or score three out of three on its questions.</p>
-            <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap">
-                <a class="btn" id="next-up" href="bias-1.html">Continue reading <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-                <a class="btn btn-line" href="./#index">The index</a>
-            </div>
-        </div>
+<main id="main">
+    <section class="prog"><h1 id="pct">0 of 99</h1><div><p id="line"></p><div class="acts"><a class="btn" id="next-up" href="bias-1.html">Start with the first</a></div></div></section>
+    <div class="mini" id="mini"></div>
+    <section class="band cols">
+        <div><h2>By kind of mistake</h2><div class="bars" id="bars"></div></div>
+        <div><h2>Try again</h2><div class="again" id="again"></div></div>
     </section>
-
-    <section class="tally" aria-label="Summary">
-        <div><span class="label">Mastered</span><b class="num" id="t-done">0</b><p>of ninety-nine chapters</p></div>
-        <div><span class="label">In progress</span><b class="num" id="t-active">0</b><p>opened, not yet mastered</p></div>
-        <div><span class="label">Quiz accuracy</span><b class="num" id="t-quiz">—</b><p id="t-quiz-n">no questions answered yet</p></div>
-        <div><span class="label">Streak</span><b class="num" id="t-streak">0</b><p>consecutive days</p></div>
-    </section>
-
-    <div class="two section">
-        <section aria-labelledby="dom-h">
-            <div class="block-head"><h2 id="dom-h" class="display d4">By domain</h2></div>
-            <table class="ledger"><thead><tr><th>Domain</th><th>Mastery</th><th style="text-align:right">Done</th></tr></thead><tbody id="ledger"></tbody></table>
-        </section>
-        <section aria-labelledby="mat-h">
-            <div class="block-head"><h2 id="mat-h" class="display d4">All ninety-nine</h2></div>
-            <div class="matrix" id="matrix"></div>
-            <div class="legend">
-                <span><i style="background:var(--ink);border-color:var(--ink)"></i>Mastered</span>
-                <span><i style="border-color:var(--ink)"></i>In progress</span>
-                <span><i></i>Unread</span>
-            </div>
-        </section>
-    </div>
-
-    <section class="section" aria-labelledby="rev-h">
-        <div class="block-head"><h2 id="rev-h" class="display d4">Worth another look</h2><span class="label" id="rev-n"></span></div>
-        <ul class="review-list" id="review"></ul>
-    </section>
-
-    <div style="text-align:center;padding:72px 0 0"><button class="link" type="button" id="reset">Reset progress on this device</button></div>
+    <section class="band" style="padding-top:0"><p style="margin-bottom:16px">Progress is stored in this browser only.</p><button class="btn line" type="button" id="reset">Reset my progress</button></section>
 </main>
-
-<footer class="colophon">
-    <div class="wrap">
-        <div class="grid">
-            <div>
-                <p class="big">Think <em>slower</em>,<br>where it matters.</p>
-                <p>Ninety-nine chapters on the systematic errors of the mind, after Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original cases, quizzes and a mentor for each.</p>
-            </div>
-            <div><span class="label">Domains</span><ul><li><a href="./?domain=decision#index">Decision &amp; Judgment</a></li><li><a href="./?domain=social#index">Social Forces</a></li><li><a href="./?domain=memory#index">Memory &amp; Perception</a></li><li><a href="./?domain=probability#index">Probability &amp; Evidence</a></li></ul></div>
-            <div><span class="label">Elsewhere</span><ul>
-                <li><a href="dashboard.html">Your progress</a></li>
-                <li><a href="bias-1.html" data-random>A random chapter</a></li>
-                <li><a href="https://venice.ai" target="_blank" rel="noopener">Venice AI ↗</a></li>
-            </ul></div>
-        </div>
-        <div class="base label"><span>Errata · A field guide to 99 errors of thought</span><span>Progress stays on this device</span></div>
-    </div>
+<footer class="foot">
+    <div><h2>You’ll fall for them again tomorrow.</h2>
+    <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
+    <ul>
+        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
+        <li><a href="dashboard.html">Your progress</a></li>
+        <li><button type="button" data-open-key>AI key</button></li>
+        <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
+    </ul>
 </footer>
-<script src="assets/data/index.js?v=e65b8b13"></script>
-<script src="assets/js/core.js?v=e65b8b13"></script>
-<script src="assets/js/progress.js?v=e65b8b13"></script>
+<script src="assets/data/index.js?v=506131f0"></script>
+<script src="assets/js/core.js?v=506131f0"></script>
+<script src="assets/js/progress.js?v=506131f0"></script>
 </body>
 </html>

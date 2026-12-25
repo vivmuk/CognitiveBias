@@ -1,11 +1,11 @@
 {
- "name": "Errata: a field guide to 99 errors of thought",
+ "name": "Errata: 99 ways your mind fools you",
  "short_name": "Errata",
  "description": "Learn all 99 cognitive biases from The Art of Thinking Clearly",
  "start_url": "/",
  "display": "standalone",
- "background_color": "#f3efe6",
- "theme_color": "#f3efe6",
+ "background_color": "#ffc21f",
+ "theme_color": "#ffc21f",
  "icons": [
   {
    "src": "/Cog/android-icon-36x36.png",

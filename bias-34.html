@@ -1,183 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Exponential Growth · Errata</title>
-    <meta name="description" content="We grasp linear growth instinctively but systematically underestimate anything that grows by a percentage — doubling surprises us every time.">
-    <meta name="theme-color" content="#f3efe6">
-    <meta property="og:title" content="Exponential Growth · Errata">
-    <meta property="og:description" content="We grasp linear growth instinctively but systematically underestimate anything that grows by a percentage — doubling surprises us every time.">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
-    <script>try{var t=localStorage.getItem('cbh-theme');if(t){document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#11100e'}}catch(e){}</script>
-    <link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="Cog/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
-    <link rel="manifest" href="Cog/manifest.json">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/errata.css?v=e65b8b13">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exponential Growth · Errata</title>
+<meta name="description" content="We grasp linear growth instinctively but systematically underestimate anything that grows by a percentage — doubling surprises us every time.">
+<meta name="theme-color" content="#82c184">
+<meta property="og:title" content="Exponential Growth · Errata">
+<meta property="og:description" content="We grasp linear growth instinctively but systematically underestimate anything that grows by a percentage — doubling surprises us every time.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/biases/bias-34.webp">
+<script>try{var t=localStorage.getItem('cbh-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
+<link rel="manifest" href="Cog/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
 </head>
-<body class="chapter cat-probability" data-bias-id="34">
-
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead">
-    <div class="wrap">
-        <a class="wordmark" href="./" aria-label="Errata, home"><span class="name">Errata<i>.</i></span><span class="tag label">A field guide to 99 errors of thought</span></a>
-        <nav class="nav" aria-label="Primary">
-            <a href="./#index">Index</a>
-            <a href="dashboard.html">Progress</a>
-            <a href="bias-1.html" data-random class="hide-sm">Random</a>
-            <button type="button" data-jump aria-label="Search chapters">Search <kbd class="hide-sm">⌘K</kbd></button>
-        </nav>
-        <div class="tools">
-            <button class="pill ai-pill" type="button" data-open-key><span class="dot"></span><span class="lbl">AI</span></button>
-            <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch light or dark theme"></button>
-        </div>
-    </div>
+<body class="g-probability" data-bias-id="34">
+<a class="skip" href="#read">Skip to content</a>
+<main>
+<div class="ch" style="--len:11;--hero:#82c184">
+    <header class="top on-colour">
+    <a class="name" href="./">Errata</a>
+    <a class="nr" href="./#all">All 99</a>
+    <a class="nr far" href="./#try">Experiments</a>
+    <a class="nr far" href="dashboard.html">Progress</a>
+    <button class="nr" type="button" data-jump>Search</button>
+    <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
-<main id="main">
-    <div class="wrap">
-        <div class="crumbs">
-            <nav aria-label="Breadcrumb" class="label">
-                <a href="./#index">Index</a><span class="sep">/</span>
-                <a href="./?domain=probability#index">Probability &amp; Evidence</a><span class="sep">/</span>
-                <span aria-current="page">Nº 034</span>
-            </nav>
-            <div class="pager">
-                <a class="icon-btn" href="bias-33.html" data-prev aria-label="Previous: Social Loafing" title="Previous (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
-                <a class="icon-btn" href="bias-35.html" data-next aria-label="Next: Winner’s Curse" title="Next (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
-            </div>
-        </div>
-
-        <header class="ch-head">
-            <div>
-                <div class="ch-no"><span class="big">34</span><span class="label">Chapter 34 of 99<br><b>Probability &amp; Evidence</b></span></div>
-                <div>
-                <h1 class="display d2 ch-title">Exponential Growth</h1>
-                <p class="ch-sub">Why our intuition is linear</p>
-                <div class="ch-meta">
-                    <span class="pill"><span class="cat-dot"></span>Evidence</span>
-                    <span class="pill">3 min read</span>
-                    <span class="pill">3 questions</span>
-                    <button class="pill mark-btn" type="button" data-mark aria-pressed="false">Mark as mastered</button>
-                </div>
-                </div>
-            </div>
-            <figure class="ch-plate">
-                <div class="plate" id="plate"><div class="loading" hidden><div class="spinner"></div></div></div>
-                <figcaption><span class="label" id="plate-cap">Plate 34 · Emblem</span><button class="link" type="button" id="render">Render with Venice</button></figcaption>
-            </figure>
-        </header>
-
-        <div class="ch-body">
-            <nav class="toc" aria-label="In this chapter">
-                <span class="label">In this chapter</span>
-                <ol><li><a href="#summary">In brief</a></li><li><a href="#mechanism">How it works</a></li><li><a href="#case">The classic case</a></li><li><a href="#spot">How to spot it</a></li><li><a href="#countermoves">Countermoves</a></li><li><a href="#test">Test yourself</a></li><li><a href="#mentor">Ask the mentor</a></li><li><a href="#yourcase">Your own case</a></li></ol>
-                <div class="meter"><i id="meter"></i></div>
-            </nav>
-
-            <article>
-                <section class="block" id="summary">
-                    <p class="standfirst dropcap">We grasp linear growth instinctively but systematically underestimate anything that grows by a percentage — doubling surprises us every time.</p>
-                </section>
-                <section class="block" id="mechanism">
-                    <div class="block-head"><h2>How it works</h2></div>
-                    <div class="prose"><p>Our intuition evolved in a world of linear change. When something grows by a constant percentage, the early phase looks harmless and the late phase explodes. We underestimate compound interest, inflation, viral spread and technology adoption, and we react far too late to exponential threats.</p></div>
-                </section>
-                <section class="block" id="case">
-                    <div class="block-head"><h2>The classic case</h2></div>
-                    <blockquote class="case"><p>Fold a sheet of paper 0.1 mm thick 50 times and its thickness would exceed the distance from the Earth to the Sun. A pond where water lilies double daily, covering it fully on day 48, is only half covered on day 47.</p></blockquote>
-                </section>
-                <section class="block" id="spot">
-                    <div class="block-head"><h2>How to spot it</h2></div>
-                    <div class="spot"><span class="label">The tell</span><p>Ask whether the quantity grows by adding or by multiplying. If by a percentage, calculate the doubling time.</p></div>
-                </section>
-                <section class="block" id="countermoves">
-                    <div class="block-head"><h2>Countermoves</h2></div>
-                    <ol class="moves"><li>Use the rule of 70: doubling time ≈ 70 ÷ growth rate (%).</li><li>Plot growth on a logarithmic scale to see the trend.</li><li>Act early on exponential risks — waiting until it looks big is too late.</li></ol>
-                </section>
-                <section class="block" id="test">
-                    <div class="block-head"><h2>Test yourself</h2><span class="label" id="best"></span></div>
-                    <div class="quiz" id="quiz">
-                        <noscript><div class="quiz-body"><ol><li><p>With 7% annual growth, roughly how long does it take for a quantity to double?</p><p class="muted">Answer: About 10 years. Rule of 70: 70 ÷ 7 = 10 years.</p></li><li><p>Lily pads double every day and cover a pond on day 48. On which day did they cover half of it?</p><p class="muted">Answer: Day 47. Doubling means the pond was half covered just one day before it was full.</p></li><li><p>Cases of an infection double every three days and are currently at 100. Approximately how many in 30 days if nothing changes?</p><p class="muted">Answer: About 100,000. Thirty days is ten doublings: 100 × 2¹⁰ ≈ 102,400. Linear intuition suggests far smaller numbers.</p></li></ol></div></noscript>
-                    </div>
-                </section>
-                <section class="block" id="mentor">
-                    <div class="block-head"><h2>Ask the mentor</h2></div>
-                    <p class="muted" style="margin:-8px 0 20px;font-size:15px">An AI tutor that has read this chapter. Bring it a decision you’re facing, or argue with the research.</p>
-                    <div class="mentor" id="mentor-box">
-                        <div class="mentor-top">
-                            <div class="who"><span class="avatar">E</span><div><div style="font-weight:500;font-size:14px">The mentor</div><div class="label" id="mentor-state">On Exponential Growth</div></div></div>
-                            <div style="display:flex;gap:16px;align-items:center">
-                                <label class="switch" title="Let the mentor search the web for recent sources"><input type="checkbox" id="web"> Web</label>
-                                <button class="link" type="button" id="new-thread">New conversation</button>
-                            </div>
-                        </div>
-                        <div class="thread" id="thread" aria-live="polite">
-                            <div class="intro"><p class="display d4">What would you like to know about Exponential Growth?</p><p>Try one of these, or ask your own.</p></div>
-                        </div>
-                        <div class="probes" id="probes"><button class="probe" type="button">Where in my life is compounding working for or against me?</button><button class="probe" type="button">Explain the rule of 70.</button><button class="probe" type="button">How did exponential growth bias affect pandemic responses?</button></div>
-                        <div class="nokey" id="nokey" hidden>
-                            <p><b>The mentor needs a Venice API key.</b> This site has no shared key configured, so paste your own. It stays in this browser.</p>
-                            <div class="inline"><input class="field" id="nokey-input" type="password" placeholder="Venice API key" autocomplete="off" aria-label="Venice API key"><button class="btn btn-sm" type="button" id="nokey-save">Save</button></div>
-                        </div>
-                        <form class="composer" id="composer">
-                            <label class="sr-only" for="ask">Your question</label>
-                            <textarea class="field" id="ask" rows="1" placeholder="Ask about Exponential Growth…"></textarea>
-                            <button class="btn" type="submit" id="send">Send</button>
-                        </form>
-                    </div>
-                </section>
-                <section class="block" id="yourcase">
-                    <div class="block-head"><h2>Your own case</h2></div>
-                    <div class="yourcase">
-                        <div>
-                            <p class="muted" style="margin:0 0 14px;font-size:15px">Describe a moment when this bias caught you. Venice will turn it into a plate to remember it by.</p>
-                            <label class="sr-only" for="scenario">Your scenario</label>
-                            <textarea class="field" id="scenario" maxlength="600" placeholder="e.g. After three wins in a row I doubled my bet, sure the streak would continue…"></textarea>
-                            <div class="actions"><button class="btn btn-sm" type="button" id="scenario-go">Render my case</button><a class="link" id="scenario-dl" hidden download="exponential-growth-my-case.webp">Download</a></div>
-                        </div>
-                        <figure class="plate" id="scenario-plate" style="margin:0"><div class="loading" hidden><div class="spinner"></div></div></figure>
-                    </div>
-                </section>
-            </article>
-
-            <aside class="aside">
-                <div class="note"><span class="label">Research note</span><p>Studies of ‘exponential growth bias’ show that people underestimate compound interest and, during the COVID-19 pandemic, underestimated the speed of infection growth — which predicted weaker support for early interventions.</p></div>
-                <div class="note"><span class="label">Domain</span><p><a class="link" href="./?domain=probability#index">Probability &amp; Evidence</a>: How we misread chance and data.</p></div>
-            </aside>
-        </div>
-
-        <nav class="next-ch" aria-label="More chapters">
-            <a href="bias-33.html"><span class="label">← Chapter 33</span><span class="t">Social Loafing</span></a>
-            <a href="bias-35.html"><span class="label">Chapter 35 →</span><span class="t">Winner’s Curse</span></a>
-        </nav>
+    <div class="in">
+        <div class="copy on-colour"><h1>Exponential Growth</h1><p>We grasp linear growth instinctively but systematically underestimate anything that grows by a percentage — doubling surprises us every time.</p>
+            <div class="acts"><a class="btn" href="#try">Try it on yourself</a><button class="btn line" type="button" data-mark aria-pressed="false">Mark as learned</button></div></div>
+        <div class="pic"><img src="images/biases/bias-34.webp" alt="" fetchpriority="high"></div>
     </div>
+</div>
+<section id="try"><div class="intro"><h2>Fold a sheet of paper to the Moon</h2></div><div id="lab"></div></section>
+<section class="band cols how" id="read">
+    <div><h2>Why our intuition is linear</h2><p>Our intuition evolved in a world of linear change. When something grows by a constant percentage, the early phase looks harmless and the late phase explodes. We underestimate compound interest, inflation, viral spread and technology adoption, and we react far too late to exponential threats.</p></div>
+    <aside><h3>From the research</h3><p>Studies of ‘exponential growth bias’ show that people underestimate compound interest and, during the COVID-19 pandemic, underestimated the speed of infection growth — which predicted weaker support for early interventions.</p></aside>
+</section>
+<section class="band case"><h2>The classic case</h2><p>Fold a sheet of paper 0.1 mm thick 50 times and its thickness would exceed the distance from the Earth to the Sun. A pond where water lilies double daily, covering it fully on day 48, is only half covered on day 47.</p></section>
+<section class="band cols">
+    <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Use the rule of 70: doubling time ≈ 70 ÷ growth rate (%).</li><li>Plot growth on a logarithmic scale to see the trend.</li><li>Act early on exponential risks — waiting until it looks big is too late.</li></ul></div>
+    <div class="tell"><h2>How to catch it</h2><p>Ask whether the quantity grows by adding or by multiplying. If by a percentage, calculate the doubling time.</p></div>
+</section>
+<section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
+    <noscript><ol><li><p><b>With 7% annual growth, roughly how long does it take for a quantity to double?</b></p><p>About 10 years. Rule of 70: 70 ÷ 7 = 10 years.</p></li><li><p><b>Lily pads double every day and cover a pond on day 48. On which day did they cover half of it?</b></p><p>Day 47. Doubling means the pond was half covered just one day before it was full.</p></li><li><p><b>Cases of an infection double every three days and are currently at 100. Approximately how many in 30 days if nothing changes?</b></p><p>About 100,000. Thirty days is ten doublings: 100 × 2¹⁰ ≈ 102,400. Linear intuition suggests far smaller numbers.</p></li></ol></noscript>
+</div></section>
+<section class="band own"><div class="cols">
+    <div><h2>When did it get you?</h2>
+        <p style="margin-top:18px">Describe a time this bias caught you. Venice turns it into a picture you can keep.</p>
+        <label class="sr-only" for="scenario">Your story</label><textarea id="scenario" maxlength="600" placeholder="After three wins in a row I doubled my bet, sure the streak would continue."></textarea>
+        <div class="acts"><button class="btn" type="button" id="render">Make the picture</button><a class="btn line" id="save" hidden download="exponential-growth-my-case.webp">Download</a></div></div>
+    <figure id="out"><span>Your picture will appear here.</span></figure>
+</div></section>
+<form class="dock" id="dock"><label class="sr-only" for="dock-in">Ask the mentor</label><input type="text" id="dock-in" placeholder="Ask the mentor about this" autocomplete="off"><button class="btn">Ask</button></form>
+<nav class="next" aria-label="More biases"><a class="tile g-social" style="--hero:#fd875d" href="bias-33.html"><img src="images/biases/thumbs/33.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Social Loafing</b></a><a class="tile g-decision" style="--hero:#fbb928" href="bias-35.html"><img src="images/biases/thumbs/35.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Winner’s Curse</b></a></nav>
 </main>
-
-<footer class="colophon">
-    <div class="wrap">
-        <div class="grid">
-            <div>
-                <p class="big">Think <em>slower</em>,<br>where it matters.</p>
-                <p>Ninety-nine chapters on the systematic errors of the mind, after Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original cases, quizzes and a mentor for each.</p>
-            </div>
-            <div><span class="label">Domains</span><ul><li><a href="./?domain=decision#index">Decision &amp; Judgment</a></li><li><a href="./?domain=social#index">Social Forces</a></li><li><a href="./?domain=memory#index">Memory &amp; Perception</a></li><li><a href="./?domain=probability#index">Probability &amp; Evidence</a></li></ul></div>
-            <div><span class="label">Elsewhere</span><ul>
-                <li><a href="dashboard.html">Your progress</a></li>
-                <li><a href="bias-1.html" data-random>A random chapter</a></li>
-                <li><a href="https://venice.ai" target="_blank" rel="noopener">Venice AI ↗</a></li>
-            </ul></div>
-        </div>
-        <div class="base label"><span>Errata · A field guide to 99 errors of thought</span><span>Progress stays on this device</span></div>
-    </div>
+<aside class="mentor" id="mentor" hidden aria-label="Mentor">
+    <header><b>Exponential Growth</b><button type="button" id="fresh">Start over</button><button type="button" id="shut">Close</button></header>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <form id="composer"><textarea id="ask" rows="1" aria-label="Your question" placeholder="Ask, or describe a decision you’re facing"></textarea><button class="btn" id="send">Send</button><label><input type="checkbox" id="web">Let it search the web</label></form>
+</aside>
+<footer class="foot">
+    <div><h2>You’ll fall for them again tomorrow.</h2>
+    <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
+    <ul>
+        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
+        <li><a href="dashboard.html">Your progress</a></li>
+        <li><button type="button" data-open-key>AI key</button></li>
+        <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
+    </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":34,"title":"Exponential Growth","subtitle":"Why our intuition is linear","category":"probability","quiz":[{"q":"With 7% annual growth, roughly how long does it take for a quantity to double?","options":["About 70 years","About 7 years","About 10 years","About 14 years"],"answer":2,"why":"Rule of 70: 70 ÷ 7 = 10 years."},{"q":"Lily pads double every day and cover a pond on day 48. On which day did they cover half of it?","options":["Day 46","Day 24","Day 47","Day 36"],"answer":2,"why":"Doubling means the pond was half covered just one day before it was full."},{"q":"Cases of an infection double every three days and are currently at 100. Approximately how many in 30 days if nothing changes?","options":["About 1,000,000","About 1,000","About 10,000","About 100,000"],"answer":3,"why":"Thirty days is ten doublings: 100 × 2¹⁰ ≈ 102,400. Linear intuition suggests far smaller numbers."}],"probes":["Where in my life is compounding working for or against me?","Explain the rule of 70.","How did exponential growth bias affect pandemic responses?"]}</script>
-<script src="assets/data/index.js?v=e65b8b13"></script>
-<script src="assets/js/core.js?v=e65b8b13"></script>
-<script src="assets/js/chapter.js?v=e65b8b13"></script>
+<script type="application/json" id="chapter-data">{"id":34,"title":"Exponential Growth","category":"probability","quiz":[{"q":"With 7% annual growth, roughly how long does it take for a quantity to double?","options":["About 70 years","About 7 years","About 10 years","About 14 years"],"answer":2,"why":"Rule of 70: 70 ÷ 7 = 10 years."},{"q":"Lily pads double every day and cover a pond on day 48. On which day did they cover half of it?","options":["Day 46","Day 24","Day 47","Day 36"],"answer":2,"why":"Doubling means the pond was half covered just one day before it was full."},{"q":"Cases of an infection double every three days and are currently at 100. Approximately how many in 30 days if nothing changes?","options":["About 1,000,000","About 1,000","About 10,000","About 100,000"],"answer":3,"why":"Thirty days is ten doublings: 100 × 2¹⁰ ≈ 102,400. Linear intuition suggests far smaller numbers."}],"probes":["Where in my life is compounding working for or against me?","Explain the rule of 70.","How did exponential growth bias affect pandemic responses?"]}</script>
+<script src="assets/data/index.js?v=506131f0"></script>
+<script src="assets/js/core.js?v=506131f0"></script>
+<script src="assets/js/lab.js?v=506131f0"></script>
+<script src="assets/js/chapter.js?v=506131f0"></script>
 </body>
 </html>

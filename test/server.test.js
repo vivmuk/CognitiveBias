@@ -54,7 +54,7 @@ before(async () => {
                 res.writeHead(200, { 'Content-Type': 'application/json' });
                 return res.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content: '<think>x</think>Hello mind' } }] }));
             }
-            if (req.url === '/image/generate' && json.aspect_ratio === '4:5' && /Clustering/.test(json.prompt)) {
+            if (req.url === '/image/generate' && json.aspect_ratio === '4:5' && /white pebbles/.test(json.prompt)) {
                 res.writeHead(400, { 'Content-Type': 'application/json' });
                 return res.end(JSON.stringify({ error: 'Invalid aspect_ratio for this model' }));
             }
@@ -89,7 +89,7 @@ const post = (p, body, headers = {}) => fetch(base + p, {
 test('serves the home page and redirects legacy URLs', async () => {
     const res = await fetch(base + '/');
     assert.equal(res.status, 200);
-    assert.match(await res.text(), /Ninety-nine ways to be wrong/);
+    assert.match(await res.text(), /These two squares are the same colour/);
     for (const p of ['/bias-learning-hub.html', '/enhanced-index.html', '/index.html']) {
         const legacy = await fetch(base + p, { redirect: 'manual' });
         assert.equal(legacy.status, 301, p);
@@ -196,7 +196,7 @@ test('bias image renders once, is cached to disk, then served free', async () =>
     const gen = seen.filter(s => s.url === '/image/generate').pop();
     assert.equal(gen.body.model, 'nano-banana-2');
     assert.equal(gen.body.aspect_ratio, '4:5');
-    assert.match(gen.body.prompt, /Sunk Cost/);
+    assert.match(gen.body.prompt, /rowing boat/);
 
     const before = seen.length;
     const second = await (await post('/api/venice/image', { biasId: 5 })).json();

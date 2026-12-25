@@ -68,3 +68,19 @@ test('generated browser index and pages match the content (run npm run build:pag
         assert.deepEqual(JSON.parse(m[1]).quiz, b.quiz);
     }
 });
+
+test('every chapter has art direction, every experiment has code, and pictures come with thumbnails', () => {
+    const { PLATES, biasImagePrompt } = require('../lib/image-prompts');
+    for (const b of biases) assert.ok(PLATES[b.id] && biasImagePrompt(b).includes(PLATES[b.id]), `${b.id} plate`);
+    assert.equal(new Set(Object.values(PLATES)).size, 99);
+    const lab = fs.readFileSync(path.join(ROOT, 'assets/js/lab.js'), 'utf8');
+    for (const id of Object.keys(require('../content/experiments.js'))) assert.ok(lab.includes(`LAB[${id}] = `), `experiment ${id}`);
+    const { images } = JSON.parse(fs.readFileSync(path.join(ROOT, 'images/biases/manifest.json'), 'utf8'));
+    const grounds = JSON.parse(fs.readFileSync(path.join(ROOT, 'images/biases/grounds.json'), 'utf8'));
+    for (const id of Object.keys(images)) {
+        assert.ok(fs.existsSync(path.join(ROOT, 'images/biases/thumbs', `${id}.webp`)), `thumb ${id}`);
+        // black text must stay readable on the picture's own backdrop colour
+        const [r, g, b] = [1, 3, 5].map(i => parseInt(grounds[id].slice(i, i + 2), 16) / 255).map(v => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4));
+        assert.ok((0.2126 * r + 0.7152 * g + 0.0722 * b + .05) / .056 > 4.5, `ground ${id} contrast`);
+    }
+});

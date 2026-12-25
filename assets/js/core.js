@@ -1,13 +1,13 @@
 /* ==========================================================================
    Errata — shared client runtime
    Data · progress · Venice client (chat + images) · key sheet · markdown ·
-   generative emblems · theme · quick-jump palette
+   theme · quick jump
    ========================================================================== */
 (function (global) {
     'use strict';
 
     const API = (global.CBH_API_BASE || '').replace(/\/+$/, '');
-    const LS = { key: 'venice_user_api_key', progress: 'biasProgress', quiz: 'quizScores', activity: 'biasActivity', theme: 'cbh-theme', view: 'cbh-view' };
+    const LS = { key: 'venice_user_api_key', progress: 'biasProgress', quiz: 'quizScores', activity: 'biasActivity', theme: 'cbh-theme' };
 
     // ---------------------------------------------------------------- storage
     function readJson(k, dflt) {
@@ -30,6 +30,7 @@
     const entry = id => index().find(b => b.id === Number(id)) || null;
     const pad = n => String(n).padStart(3, '0');
     const href = id => `bias-${id}.html`;
+    const thumb = id => `images/biases/thumbs/${id}.webp`;
 
     // Same chapter for everyone on a given day.
     function chapterOfTheDay(date = new Date()) {
@@ -124,66 +125,12 @@
     }
 
     // ---------------------------------------------------------------- images
-    let manifestPromise = null;
-    function manifest() {
-        if (!manifestPromise) {
-            manifestPromise = fetch('images/biases/manifest.json', { cache: 'no-cache' })
-                .then(r => (r.ok ? r.json() : { images: {} }))
-                .catch(() => ({ images: {} }));
-        }
-        return manifestPromise;
-    }
-    const LOCAL_CACHE = 'errata-plates-v1';
-    async function localVisual(id) {
-        try {
-            if (!global.caches) return null;
-            const c = await caches.open(LOCAL_CACHE);
-            const hit = await c.match(`/local-plate/${id}`);
-            return hit ? URL.createObjectURL(await hit.blob()) : null;
-        } catch (_) { return null; }
-    }
-    async function storeLocalVisual(id, dataUrl) {
-        try {
-            if (!global.caches) return;
-            const blob = await (await fetch(dataUrl)).blob();
-            const c = await caches.open(LOCAL_CACHE);
-            await c.put(`/local-plate/${id}`, new Response(blob, { headers: { 'Content-Type': blob.type } }));
-        } catch (_) { /* storage blocked */ }
-    }
-
-    // Best available plate for a bias without spending anything (or null).
-    async function visualFor(id) {
-        const m = await manifest();
-        if (m.images && m.images[id]) return 'images/biases/' + m.images[id];
-        const s = await status();
-        if (s.cached && s.cached.includes(Number(id))) return API + '/api/bias-image/' + id;
-        return localVisual(id);
-    }
-
-    // Generate with Venice. opts: { biasId, scenario, regenerate }
+    // Generate with Venice. opts: { biasId, scenario }
     async function generateVisual(opts) {
         const res = await fetch(API + '/api/venice/image', { method: 'POST', headers: headers(), body: JSON.stringify(opts || {}) });
         if (!res.ok) throw await apiError(res);
         const data = await res.json();
-        const src = data.url ? (API ? API + '/' + data.url : data.url) : data.image;
-        if (opts.biasId && !opts.scenario && data.image) storeLocalVisual(opts.biasId, data.image);
-        return { src, ...data };
-    }
-
-    // Fill a .plate element with the emblem, then fade in a cached render if one exists.
-    function plate(el, id, category, { fetchCached = true } = {}) {
-        if (!el) return;
-        el.classList.add('cat-' + category);
-        if (!el.querySelector('svg.emblem')) el.insertAdjacentHTML('afterbegin', emblem(id, category));
-        if (fetchCached) visualFor(id).then(src => { if (src) showImage(el, src); });
-    }
-    function showImage(el, src, alt = '') {
-        let img = el.querySelector('img');
-        if (!img) { img = document.createElement('img'); img.alt = alt; img.decoding = 'async'; el.appendChild(img); }
-        img.classList.remove('in');
-        img.onload = () => img.classList.add('in');
-        img.onerror = () => img.remove();
-        img.src = src;
+        return { ...data, src: data.image || (API ? API + '/' + data.url : data.url) };
     }
 
     // ---------------------------------------------------------------- chat
@@ -303,184 +250,54 @@
         return html;
     }
 
-    // ---------------------------------------------------------------- emblems
-    function rng(seed) {
-        let a = seed >>> 0;
-        return () => {
-            a = (a + 0x6D2B79F5) | 0;
-            let t = Math.imul(a ^ (a >>> 15), 1 | a);
-            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-        };
-    }
-    const f = n => Math.round(n * 10) / 10;
-
-    // Deterministic Swiss-style composition, 4:5. Colours come from CSS classes so the
-    // emblem follows the light / dark theme and the chapter's domain.
-    function emblem(id, category) {
-        const r = rng(id * 7919 + 101);
-        const W = 400, H = 500;
-        const pick = (a, b) => a + r() * (b - a);
-        let g = '';
-        // faint construction grid
-        let grid = '<g class="grid">';
-        for (let x = 100; x < W; x += 100) grid += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke-width="1"/>`;
-        for (let y = 100; y < H; y += 100) grid += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke-width="1"/>`;
-        grid += '</g>';
-
-        switch (id % 6) {
-            case 0: { // orb and horizon
-                const cx = pick(140, 260), cy = pick(190, 260), rad = pick(105, 140);
-                const hy = f(cy + rad * pick(.2, .6));
-                g += `<circle class="cat" cx="${f(cx)}" cy="${f(cy)}" r="${f(rad)}"/>`;
-                g += `<rect class="bg" x="0" y="${hy}" width="${W}" height="${H - hy}"/>`;
-                g += `<line class="ink-s" x1="40" y1="${hy}" x2="${W - 40}" y2="${hy}" stroke-width="2"/>`;
-                g += `<circle class="ink-s" cx="${f(cx + pick(-30, 30))}" cy="${f(hy + pick(60, 110))}" r="${f(rad * .38)}" stroke-width="1.5"/>`;
-                g += `<circle class="acc" cx="${f(pick(70, 330))}" cy="${f(pick(60, 110))}" r="9"/>`;
-                break;
-            }
-            case 1: { // offset halves
-                const cx = 200 + pick(-30, 30), cy = pick(220, 270), rad = pick(110, 140), d = pick(28, 64);
-                g += `<path class="cat" d="M ${f(cx - rad - d / 2)} ${f(cy)} A ${f(rad)} ${f(rad)} 0 0 1 ${f(cx + rad - d / 2)} ${f(cy)} Z"/>`;
-                g += `<path class="ink" d="M ${f(cx - rad + d / 2)} ${f(cy + 14)} A ${f(rad)} ${f(rad)} 0 0 0 ${f(cx + rad + d / 2)} ${f(cy + 14)} Z"/>`;
-                g += `<rect class="acc" x="${f(pick(50, 300))}" y="${f(pick(50, 90))}" width="26" height="26"/>`;
-                break;
-            }
-            case 2: { // bars
-                const n = 6 + Math.floor(r() * 3), bw = 22, gap = (W - 80 - n * bw) / (n - 1), base = 420;
-                const hot = Math.floor(r() * n);
-                for (let i = 0; i < n; i++) {
-                    const h = f(pick(50, 270));
-                    g += `<rect class="${i === hot ? 'acc' : 'ink'}" x="${f(40 + i * (bw + gap))}" y="${f(base - h)}" width="${bw}" height="${h}"/>`;
-                }
-                g += `<line class="ink-s" x1="40" y1="${base}" x2="${W - 40}" y2="${base}" stroke-width="2"/>`;
-                g += `<circle class="cat" cx="${f(pick(110, 290))}" cy="${f(pick(85, 120))}" r="${f(pick(34, 52))}"/>`;
-                break;
-            }
-            case 3: { // field of dots, one out of place
-                const cols = 6, rows = 8, sx = 56, sy = 52, ox = 60, oy = 70;
-                const oc = Math.floor(r() * cols), orow = Math.floor(r() * rows);
-                g += `<circle class="cat" cx="${f(pick(150, 250))}" cy="${f(pick(200, 300))}" r="${f(pick(110, 150))}" opacity=".9"/>`;
-                for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-                    if (i === oc && j === orow) continue;
-                    g += `<circle class="ink" cx="${ox + i * sx}" cy="${oy + j * sy}" r="4.5"/>`;
-                }
-                g += `<circle class="acc" cx="${f(ox + oc * sx + pick(18, 30))}" cy="${f(oy + orow * sy + pick(14, 24))}" r="10"/>`;
-                break;
-            }
-            case 4: { // quarter arcs from a corner
-                const corner = Math.floor(r() * 4);
-                const cx = corner % 2 ? W - 40 : 40, cy = corner > 1 ? H - 40 : 40;
-                const n = 5 + Math.floor(r() * 3);
-                for (let i = 1; i <= n; i++) {
-                    const rad = i * 52;
-                    g += `<circle class="${i === n ? 'cat-s' : 'ink-s'}" cx="${cx}" cy="${cy}" r="${rad}" stroke-width="${i === n ? 14 : 1.5}"/>`;
-                }
-                g += `<rect class="bg" x="-1" y="-1" width="${W + 2}" height="40"/><rect class="bg" x="-1" y="${H - 40}" width="${W + 2}" height="41"/>`;
-                g += `<rect class="bg" x="-1" y="-1" width="40" height="${H + 2}"/><rect class="bg" x="${W - 40}" y="-1" width="41" height="${H + 2}"/>`;
-                const a = pick(.2, 1.3), rad = n * 52;
-                const ax = corner % 2 ? cx - Math.cos(a) * rad : cx + Math.cos(a) * rad;
-                const ay = corner > 1 ? cy - Math.sin(a) * rad : cy + Math.sin(a) * rad;
-                if (ax > 50 && ax < W - 50 && ay > 50 && ay < H - 50) g += `<circle class="acc" cx="${f(ax)}" cy="${f(ay)}" r="12"/>`;
-                else g += `<circle class="acc" cx="${W / 2}" cy="${H / 2}" r="12"/>`;
-                break;
-            }
-            default: { // stacked sheets
-                const n = 3 + Math.floor(r() * 3), w = pick(170, 220), h = pick(220, 270);
-                const x0 = pick(60, 110), y0 = pick(70, 110), dx = pick(14, 26), dy = pick(14, 26);
-                for (let i = 0; i < n; i++) {
-                    const last = i === n - 1;
-                    g += `<rect class="${last ? 'cat' : 'bg'}" x="${f(x0 + i * dx)}" y="${f(y0 + i * dy)}" width="${f(w)}" height="${f(h)}"/>`;
-                    g += `<rect class="ink-s" x="${f(x0 + i * dx)}" y="${f(y0 + i * dy)}" width="${f(w)}" height="${f(h)}" stroke-width="1.5"/>`;
-                }
-                const lx = f(x0 + (n - 1) * dx), ly = f(y0 + (n - 1) * dy + h + 40);
-                g += `<line class="ink-s" x1="${lx}" y1="${ly}" x2="${f(Math.min(W - 40, lx + w))}" y2="${ly}" stroke-width="2"/>`;
-                g += `<rect class="acc" x="${f(Math.min(W - 60, lx + w - 20))}" y="${f(ly - 9)}" width="18" height="18" transform="rotate(45 ${f(Math.min(W - 51, lx + w - 11))} ${ly})"/>`;
-            }
-        }
-        return `<svg class="emblem cat-${category}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="bg" width="${W}" height="${H}"/>${grid}${g}</svg>`;
-    }
-
-    // ---------------------------------------------------------------- UI chrome
-    const ICON = {
-        sun: '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>',
-        moon: '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>'
-    };
-
+    // ---------------------------------------------------------------- UI
     const UI = {
         toast(text, ms = 3800) {
             let zone = document.querySelector('.toasts');
             if (!zone) { zone = document.createElement('div'); zone.className = 'toasts'; zone.setAttribute('role', 'status'); document.body.appendChild(zone); }
             const t = document.createElement('div');
-            t.className = 'toast';
-            t.textContent = text;
-            zone.appendChild(t);
-            setTimeout(() => { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, ms);
+            t.className = 'toast'; t.textContent = text; zone.appendChild(t);
+            setTimeout(() => t.remove(), ms);
         },
 
         async refreshAI() {
-            const pill = document.querySelector('.ai-pill');
-            if (!pill) return;
+            const b = document.querySelector('[data-open-key]');
+            if (!b) return;
             const s = await aiState();
-            pill.dataset.state = s;
-            const lbl = pill.querySelector('.lbl');
-            const text = { user: 'Your key', server: 'Mentor online', none: 'Add AI key', offline: 'Offline' }[s];
-            if (lbl) lbl.textContent = text;
-            pill.title = {
-                user: 'The mentor and plates use your Venice key.',
-                server: 'The mentor and plates are powered by this site’s Venice key.',
-                none: 'Add a Venice API key to enable the mentor and image plates.',
-                offline: 'The AI proxy is unreachable. Reading and quizzes still work.'
-            }[s];
+            b.textContent = { user: 'Your AI key', server: 'AI key', none: 'Add AI key', offline: 'AI offline' }[s];
+            b.classList.toggle('attn', s === 'none');
+        },
+
+        dialog(id, html, cls = '') {
+            let d = document.getElementById(id);
+            if (d) return d;
+            d = document.createElement('dialog');
+            d.id = id; d.className = cls; d.innerHTML = html;
+            document.body.appendChild(d);
+            d.addEventListener('click', e => { if (e.target === d || (e.target.closest && e.target.closest('[data-close]'))) d.close(); });
+            return d;
         },
 
         openKey(reason) {
-            let m = document.getElementById('key-sheet');
-            if (!m) {
-                m = document.createElement('div');
-                m.id = 'key-sheet';
-                m.className = 'modal';
-                m.setAttribute('role', 'dialog');
-                m.setAttribute('aria-modal', 'true');
-                m.setAttribute('aria-labelledby', 'key-title');
-                m.innerHTML = `
-                    <div class="sheet">
-                        <span class="label">AI access</span>
-                        <h3 id="key-title">Your Venice key</h3>
-                        <p>The mentor and image plates run on Venice AI. Your key stays in this browser and is forwarded to Venice only with your own requests; the server never stores it.</p>
-                        <p class="reason" hidden></p>
-                        <p class="server-note" hidden>This site already provides a shared key, so yours is optional. Add one for higher limits.</p>
-                        <label class="sr-only" for="key-input">Venice API key</label>
-                        <input id="key-input" class="field" type="password" placeholder="Paste your Venice API key" autocomplete="off" spellcheck="false">
-                        <div class="row-actions">
-                            <button class="btn btn-sm" type="button" data-act="save">Save key</button>
-                            <button class="link" type="button" data-act="clear">Remove</button>
-                            <button class="link" type="button" data-act="close" style="margin-left:auto">Close</button>
-                        </div>
-                        <p style="margin:18px 0 0"><a class="link" href="https://venice.ai/settings/api" target="_blank" rel="noopener">Get a key at venice.ai ↗</a></p>
-                    </div>`;
-                document.body.appendChild(m);
-                const input = m.querySelector('input');
-                const close = () => { m.classList.remove('open'); if (UI._lastFocus) UI._lastFocus.focus(); };
-                m.addEventListener('click', e => {
-                    const act = e.target.dataset && e.target.dataset.act;
-                    if (e.target === m || act === 'close') close();
-                    if (act === 'save' && input.value.trim()) { Key.set(input.value); close(); UI.toast('Key saved. The mentor is ready.'); }
-                    if (act === 'clear') { Key.clear(); input.value = ''; UI.toast('Key removed from this browser.'); }
-                });
-                m.addEventListener('keydown', e => {
-                    if (e.key === 'Escape') close();
-                    if (e.key === 'Enter' && e.target === input) m.querySelector('[data-act=save]').click();
-                });
-            }
-            UI._lastFocus = document.activeElement;
-            const r = m.querySelector('.reason');
-            r.textContent = reason || '';
-            r.hidden = !reason;
-            status().then(s => { m.querySelector('.server-note').hidden = !s.serverKey; });
-            m.querySelector('input').value = Key.get();
-            m.classList.add('open');
-            setTimeout(() => m.querySelector('input').focus(), 30);
+            const d = UI.dialog('key-sheet', `
+                <form method="dialog"><h2>Your Venice key</h2>
+                <p class="reason"></p>
+                <p>The mentor and the pictures of your own cases run on Venice AI. A key you add here stays in this browser and is sent only with your own requests. The server never stores it.</p>
+                <p class="note" hidden>This site already has a shared key, so yours is optional.</p>
+                <label for="key-input">Venice API key</label>
+                <input id="key-input" type="password" autocomplete="off" spellcheck="false">
+                <div class="acts"><button class="btn" value="save">Save key</button><button class="btn line" value="clear">Remove</button><button class="btn line" value="">Close</button></div>
+                <p><a href="https://venice.ai/settings/api" target="_blank" rel="noopener">Get a key at venice.ai</a></p></form>`);
+            const input = d.querySelector('input');
+            d.querySelector('.reason').textContent = reason || '';
+            input.value = Key.get();
+            status().then(s => { d.querySelector('.note').hidden = !s.serverKey; });
+            d.returnValue = '';
+            d.onclose = () => {
+                if (d.returnValue === 'save' && input.value.trim()) { Key.set(input.value); UI.toast('Key saved.'); }
+                if (d.returnValue === 'clear') { Key.clear(); UI.toast('Key removed from this browser.'); }
+            };
+            d.showModal(); input.focus();
         },
 
         // Translate API failures into the next step for the learner.
@@ -494,97 +311,47 @@
             return { text: (err && err.message) || 'Something went wrong.' };
         },
 
-        theme() {
-            const cur = document.documentElement.dataset.theme
-                || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            const next = cur === 'dark' ? 'light' : 'dark';
-            document.documentElement.dataset.theme = next;
-            writeStr(LS.theme, next);
-            const meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.content = next === 'dark' ? '#11100e' : '#f3efe6';
-        },
-
-        // ⌘K / "/" quick jump to any chapter.
+        // ⌘K or "/" jumps to any chapter.
         openJump() {
-            let m = document.getElementById('jump');
-            if (!m) {
-                m = document.createElement('div');
-                m.id = 'jump';
-                m.className = 'modal';
-                m.setAttribute('role', 'dialog');
-                m.setAttribute('aria-modal', 'true');
-                m.setAttribute('aria-label', 'Jump to a chapter');
-                m.innerHTML = `<div class="sheet jump">
-                    <input type="search" placeholder="Jump to a bias…" aria-label="Search chapters" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="jump-list">
-                    <ul id="jump-list" role="listbox"></ul>
-                    <div class="hint label"><span>↑↓ to move</span><span>↵ to open</span><span>esc to close</span></div>
-                </div>`;
-                document.body.appendChild(m);
-                const input = m.querySelector('input');
-                const ul = m.querySelector('ul');
-                let sel = 0, items = [];
-                const draw = () => {
-                    const q = input.value.trim().toLowerCase();
-                    items = index().filter(b => !q || b.title.toLowerCase().includes(q) || b.subtitle.toLowerCase().includes(q) || String(b.id) === q).slice(0, 40);
-                    sel = Math.min(sel, Math.max(0, items.length - 1));
-                    ul.innerHTML = items.map((b, i) => `<li><a role="option" href="${href(b.id)}" aria-selected="${i === sel}"><span class="label">${pad(b.id)}</span><span class="t">${esc(b.title)}</span><span class="cat-dot cat-${b.category}"></span></a></li>`).join('')
-                        || '<li class="muted" style="padding:16px">No chapter matches.</li>';
-                    const a = ul.querySelector('[aria-selected="true"]');
-                    if (a) a.scrollIntoView({ block: 'nearest' });
-                };
-                input.addEventListener('input', () => { sel = 0; draw(); });
-                m.addEventListener('keydown', e => {
-                    if (e.key === 'Escape') m.classList.remove('open');
-                    if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); draw(); }
-                    if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); draw(); }
-                    if (e.key === 'Enter' && items[sel]) location.href = href(items[sel].id);
-                });
-                m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
-                m._draw = draw;
-            }
-            m.classList.add('open');
-            const input = m.querySelector('input');
-            input.value = '';
-            m._draw();
+            const d = UI.dialog('jump', '<input type="search" placeholder="Find a bias" aria-label="Find a bias" autocomplete="off"><ul></ul>', 'jump');
+            const input = d.querySelector('input'), ul = d.querySelector('ul');
+            let sel = 0, items = [];
+            const draw = () => {
+                const q = input.value.trim().toLowerCase();
+                items = index().filter(b => !q || (b.title + ' ' + b.subtitle).toLowerCase().includes(q) || String(b.id) === q);
+                sel = Math.max(0, Math.min(sel, items.length - 1));
+                ul.innerHTML = items.map((b, i) => `<li><a href="${href(b.id)}" class="g-${b.category}${i === sel ? ' on' : ''}"><img src="${thumb(b.id)}" alt="" loading="lazy" width="40" height="50" onerror="this.style.visibility='hidden'"><b>${esc(b.title)}</b><span>${esc(b.subtitle)}</span></a></li>`).join('') || '<li class="none">No bias matches that.</li>';
+                const on = ul.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+            };
+            input.oninput = () => { sel = 0; draw(); };
+            d.onkeydown = e => {
+                if (e.key === 'ArrowDown') { e.preventDefault(); sel++; draw(); }
+                if (e.key === 'ArrowUp') { e.preventDefault(); sel--; draw(); }
+                if (e.key === 'Enter' && items[sel]) { e.preventDefault(); location.href = href(items[sel].id); }
+            };
+            input.value = ''; draw();
+            if (!d.open) d.showModal();
             input.focus();
-        },
-
-        reveal() {
-            const els = document.querySelectorAll('.rise');
-            if (!('IntersectionObserver' in global)) { els.forEach(e => e.classList.add('in')); return; }
-            const io = new IntersectionObserver(entries => entries.forEach(en => {
-                if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-            }), { rootMargin: '0px 0px -6% 0px' });
-            els.forEach(e => io.observe(e));
         },
 
         initChrome() {
             document.querySelectorAll('[data-open-key]').forEach(b => b.addEventListener('click', () => UI.openKey()));
-            document.querySelectorAll('[data-theme-toggle]').forEach(b => {
-                if (!b.innerHTML.trim()) b.innerHTML = ICON.sun + ICON.moon;
-                b.addEventListener('click', UI.theme);
-            });
             document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', UI.openJump));
-            document.querySelectorAll('[data-random]').forEach(a => a.addEventListener('click', e => {
-                const list = index();
-                if (!list.length) return;
-                e.preventDefault();
-                location.href = href(list[Math.floor(Math.random() * list.length)].id);
+            document.querySelectorAll('[data-random]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); location.href = href(1 + Math.floor(Math.random() * 99)); }));
+            document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => {
+                const v = b.dataset.themeSet;
+                if (v) document.documentElement.dataset.theme = v; else delete document.documentElement.dataset.theme;
+                writeStr(LS.theme, v); marks();
             }));
+            const marks = () => document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === (document.documentElement.dataset.theme || ''))));
+            marks();
             document.addEventListener('keydown', e => {
-                const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
-                if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !document.querySelector('[data-search]'))) {
-                    e.preventDefault(); UI.openJump();
-                }
+                const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+                if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); UI.openJump(); }
             });
             UI.refreshAI();
-            UI.reveal();
         }
     };
 
-    global.CBH = {
-        API, CATEGORIES, index, entry, pad, href, chapterOfTheDay,
-        Progress, Key, status, aiState, manifest, visualFor, generateVisual, plate, showImage,
-        chat, markdown, esc, emblem, rng, UI, store: { readStr, writeStr, LS }
-    };
+    global.CBH = { API, CATEGORIES, index, entry, pad, href, thumb, chapterOfTheDay, Progress, Key, status, aiState, generateVisual, chat, markdown, esc, UI };
 })(window);
