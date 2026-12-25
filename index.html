@@ -1,281 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cognitive Bias Learning Hub</title>
-    
-    <!-- Favicon and App Icons -->
-    <link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
-    <link rel="icon" type="image/png" sizes="16x16" href="Cog/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="Cog/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="Cog/favicon-96x96.png">
-    
-    <!-- Apple Touch Icons -->
-    <link rel="apple-touch-icon" sizes="57x57" href="Cog/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="Cog/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="Cog/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="Cog/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="Cog/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="Cog/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="Cog/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="Cog/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
-    <link rel="apple-touch-icon" href="Cog/apple-icon.png">
-    
-    <!-- Android Icons -->
-    <link rel="manifest" href="Cog/manifest.json">
-    
-    <!-- Microsoft Tiles -->
-    <meta name="msapplication-TileColor" content="#0f3460">
-    <meta name="msapplication-TileImage" content="Cog/ms-icon-144x144.png">
-    <meta name="msapplication-config" content="Cog/browserconfig.xml">
-    
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#0f3460">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Data -->
-    <script src="all-99-biases.js"></script>
-  <script src="byok.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Errata: 99 ways your mind fools you</title>
+<meta name="description" content="All ninety-nine cognitive biases, with what each one looks like in your own life, what to do about it, and an AI mentor in every chapter.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Errata: 99 ways your mind fools you">
+<meta property="og:description" content="All ninety-nine cognitive biases, with what each one looks like in your own life, what to do about it, and an AI mentor in every chapter.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/biases/bias-30.webp">
+<script>try{var t=localStorage.getItem('cbh-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
+<link rel="manifest" href="Cog/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
-
 <body>
-
-    <!-- Navigation -->
-    <nav class="nav-glass sticky top-0 z-50">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div
-                    class="w-8 h-8 rounded-sm flex items-center justify-center text-white font-bold shadow-lg"
-                    style="background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);">
-                    C</div>
-                <span class="text-xl font-bold tracking-tight" style="color: #ffffff;">Cognitive Bias Hub</span>
-            </div>
-            <div class="flex gap-8 text-sm font-medium" style="color: #b3b3b3;">
-                <a href="#" class="pb-1 transition-colors" style="color: #22d3ee; border-bottom: 2px solid #22d3ee;">Library</a>
-                <a href="dashboard.html" class="transition-colors hover:opacity-80" style="color: #22d3ee;">Dashboard</a>
-                <a href="#" class="transition-colors opacity-50 cursor-not-allowed" style="color: #22d3ee;">Tools</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <header class="hero-gradient py-20 px-6 mb-12 relative">
-        <div class="hero-pattern"></div>
-        <div class="container mx-auto text-center relative z-10">
-            <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                Master the Art of <br />
-                <span style="color: #fbbf24; text-shadow: 0 2px 10px rgba(251, 191, 36, 0.3);">Clear Thinking</span>
-            </h1>
-            <p class="text-xl max-w-2xl mx-auto mb-10 font-light" style="color: rgba(255, 255, 255, 0.95);">
-                A comprehensive library of 99 cognitive biases to sharpen your decision-making skills.
-            </p>
-
-            <!-- Search Box -->
-            <div class="search-container">
-                <input type="text" id="searchBox" class="search-input"
-                    placeholder="Search for a bias (e.g., 'Anchoring', 'Sunk Cost')..." onkeyup="filterBiases()">
-                <div class="absolute right-4 top-1/2 transform -translate-y-1/2" style="color: rgba(255, 255, 255, 0.6);">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <main class="container mx-auto px-6 pb-20">
-
-        <!-- Filters -->
-        <div class="flex flex-wrap justify-center gap-3 mb-12" id="categoryFilters">
-            <button class="filter-chip active" onclick="filterByCategory('all')">All Biases</button>
-            <button class="filter-chip" onclick="filterByCategory('decision-making')">Decision Making</button>
-            <button class="filter-chip" onclick="filterByCategory('social')">Social Dynamics</button>
-            <button class="filter-chip" onclick="filterByCategory('memory')">Memory & Recall</button>
-            <button class="filter-chip" onclick="filterByCategory('probability')">Probability & Logic</button>
-        </div>
-
-        <!-- Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 bias-grid" id="biasGrid">
-            <!-- Cards populated by JS -->
-        </div>
-
-    </main>
-
-    <script>
-        // --- Logic ---
-        let allBiases = [];
-        const progressData = JSON.parse(localStorage.getItem('biasProgress') || '{}');
-
-        // Category mapping with proper categorization
-        const categoryMap = {
-            'decision-making': [5, 7, 8, 10, 11, 12, 15, 16, 17, 18, 20, 21, 23, 24, 26, 27, 28, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 55, 56, 57, 58, 59, 60, 61, 63, 66, 67, 68, 69, 70, 71, 72, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99],
-            'probability': [1, 2, 3, 19, 24, 26, 27, 28, 33, 55, 61, 75, 95],
-            'social': [4, 6, 9, 18, 22, 25, 32, 35, 36, 54, 65, 72, 77, 79, 87],
-            'memory': [13, 14, 43, 46, 62, 64, 70, 73, 88, 93]
-        };
-
-        // Category colors for distinct Material Design cards
-        const categoryColors = {
-            'decision-making': '#22d3ee',
-            'social': '#a78bfa',
-            'memory': '#fb923c',
-            'probability': '#34d399'
-        };
-
-        // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
-            if (typeof all99CognitiveBiases !== 'undefined') {
-                allBiases = all99CognitiveBiases.map(enhanceBiasData);
-                renderBiasCards(allBiases);
-            } else {
-                console.error("Data not loaded");
-            }
-        });
-
-        function enhanceBiasData(bias) {
-            // Determine category based on ID mapping
-            let category = 'decision-making'; // default
-            
-            for (const [cat, ids] of Object.entries(categoryMap)) {
-                if (ids.includes(bias.id)) {
-                    category = cat;
-                    break;
-                }
-            }
-            
-            // Fallback to title-based detection if not in map
-            if (category === 'decision-making') {
-                const t = bias.title.toLowerCase();
-                if (t.includes('probability') || t.includes('base rate') || t.includes('gambler')) {
-                    category = 'probability';
-                } else if (t.includes('social') || t.includes('group') || t.includes('reciprocity') || t.includes('authority') || t.includes('liking')) {
-                    category = 'social';
-                } else if (t.includes('memory') || t.includes('hindsight') || t.includes('story') || t.includes('recency') || t.includes('primacy')) {
-                    category = 'memory';
-                }
-            }
-
-            return { ...bias, category };
-        }
-
-        function getCardAccentColor(category) {
-            return categoryColors[category] || categoryColors['decision-making'];
-        }
-
-        function getCardGlowColor(category) {
-            const colors = {
-                'decision-making': 'rgba(34, 211, 238, 0.3)',
-                'social': 'rgba(167, 139, 250, 0.3)',
-                'memory': 'rgba(251, 146, 60, 0.3)',
-                'probability': 'rgba(52, 211, 153, 0.3)'
-            };
-            return colors[category] || colors['decision-making'];
-        }
-
-        function renderBiasCards(biases) {
-            const grid = document.getElementById('biasGrid');
-            grid.innerHTML = '';
-
-            if (biases.length === 0) {
-                grid.innerHTML = '<div class="col-span-full text-center py-12"><p class="text-lg" style="color: #b3b3b3;">No biases found matching your search.</p></div>';
-                return;
-            }
-
-            biases.forEach((bias, index) => {
-                const status = progressData[bias.id] || 'not-started';
-                const card = document.createElement('div');
-
-                // Add animation class with stagger
-                card.className = 'bias-card animate-fade-in';
-                card.style.animationDelay = `${index * 0.05}s`;
-
-                // Make each card distinct with Material Design styling
-                const accentColor = getCardAccentColor(bias.category);
-                const glowColor = getCardGlowColor(bias.category);
-                
-                // Unique elevation and glow per card based on ID
-                const elevation = 2 + (bias.id % 3);
-                const glowIntensity = 0.2 + (bias.id % 5) * 0.05;
-                
-                card.style.setProperty('--card-accent', accentColor);
-                card.style.borderLeft = `4px solid ${accentColor}`;
-                card.style.boxShadow = `0 ${elevation * 2}px ${elevation * 4}px rgba(0, 0, 0, 0.4), 0 0 ${elevation * 8}px ${glowColor}`;
-
-                card.onclick = () => {
-                    card.style.transform = "scale(0.95)";
-                    setTimeout(() => {
-                        window.location.href = `bias-${bias.id}.html`;
-                    }, 150);
-                };
-
-                // Status badge
-                let statusBadge = '';
-                if (status === 'completed') {
-                    statusBadge = '<span class="status-badge status-completed">Mastered</span>';
-                } else if (status === 'in-progress') {
-                    statusBadge = '<span class="status-badge status-progress">In Progress</span>';
-                }
-
-                // Category tag with proper styling
-                const categoryLabel = bias.category.replace('-', ' ').split(' ').map(word => 
-                    word.charAt(0).toUpperCase() + word.slice(1)
-                ).join(' ');
-
-                // Unique card pattern based on ID for Material Design texture
-                const patternSize = 30 + (bias.id % 4) * 10;
-                const patternOpacity = 0.08 + (bias.id % 3) * 0.02;
-                const hexOpacity = Math.floor(patternOpacity * 255).toString(16).padStart(2, '0');
-
-                card.innerHTML = `
-                    <div class="bias-card-pattern" style="background-image: radial-gradient(circle, ${accentColor}${hexOpacity} 1px, transparent 1px); background-size: ${patternSize}px ${patternSize}px;"></div>
-                    <div class="bias-card-header">
-                        <span class="bias-id" style="background: rgba(34, 211, 238, 0.15); border-color: ${accentColor}; color: ${accentColor};">#${bias.id.toString().padStart(2, '0')}</span>
-                        ${statusBadge}
-                    </div>
-                    <h3 class="bias-title">${bias.title}</h3>
-                    ${bias.subtitle ? `<p class="text-sm mb-2" style="color: ${accentColor}; font-weight: 500; font-style: italic; font-family: 'Montserrat', sans-serif;">${bias.subtitle}</p>` : ''}
-                    <p class="bias-summary">${bias.summary}</p>
-                    <div class="bias-card-footer">
-                        <span class="category-tag ${bias.category}">${categoryLabel}</span>
-                        <span class="explore-link" style="color: ${accentColor};">Explore <span>→</span></span>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function filterByCategory(cat) {
-            document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
-            event.target.classList.add('active');
-
-            const filtered = allBiases.filter(b => cat === 'all' || b.category === cat);
-            renderBiasCards(filtered);
-        }
-
-        function filterBiases() {
-            const term = document.getElementById('searchBox').value.toLowerCase();
-            const filtered = allBiases.filter(b =>
-                b.title.toLowerCase().includes(term) ||
-                (b.subtitle && b.subtitle.toLowerCase().includes(term)) ||
-                b.summary.toLowerCase().includes(term) ||
-                b.category.toLowerCase().includes(term)
-            );
-            renderBiasCards(filtered);
-        }
-    </script>
+<a class="skip" href="#wall">Skip to the biases</a>
+<header class="top ">
+    <a class="name" href="./">Errata</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
+    <button class="nr" type="button" data-jump>Search</button>
+    <button class="nr far" type="button" data-open-key>AI key</button>
+</header>
+<main>
+<section class="lead"><h1>99 ways your mind fools you</h1>
+    <form id="find"><label for="situation">What’s going on in your life? AI will find the biases at work.</label><div><input type="text" id="situation" maxlength="1500" placeholder="I’m thinking of selling my flat, but the offers feel too low" autocomplete="off"><button class="btn">Find my biases</button></div></form>
+</section>
+<div id="found" class="found" aria-live="polite"></div>
+<div class="tools">
+    <label class="sr-only" for="q">Search biases</label><input type="search" id="q" placeholder="Search" autocomplete="off">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" class="g-decision" data-f="decision" aria-pressed="false">Decision &amp; Judgment, 36</button><button type="button" class="g-social" data-f="social" aria-pressed="false">Social Forces, 20</button><button type="button" class="g-memory" data-f="memory" aria-pressed="false">Memory &amp; Perception, 18</button><button type="button" class="g-probability" data-f="probability" aria-pressed="false">Probability &amp; Evidence, 25</button>
+    <output id="count" aria-live="polite"></output>
+</div>
+<div class="wall" id="wall"><a class="tile g-probability" href="bias-1.html" data-id="1"><img src="images/biases/thumbs/1.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Survivorship Bias</b><small>The invisible graveyard</small></a><a class="tile g-probability" href="bias-2.html" data-id="2"><img src="images/biases/thumbs/2.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Swimmer’s Body Illusion</b><small>Selection mistaken for effect</small></a><a class="tile g-probability" href="bias-3.html" data-id="3"><img src="images/biases/thumbs/3.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Clustering Illusion</b><small>Faces in the noise</small></a><a class="tile g-social" href="bias-4.html" data-id="4"><img src="images/biases/thumbs/4.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Social Proof</b><small>The pull of the crowd</small></a><a class="tile g-decision" href="bias-5.html" data-id="5"><img src="images/biases/thumbs/5.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Sunk Cost Fallacy</b><small>Throwing good money after bad</small></a><a class="tile g-social" href="bias-6.html" data-id="6"><img src="images/biases/thumbs/6.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Reciprocity</b><small>The debt you never agreed to</small></a><a class="tile g-decision" href="bias-7.html" data-id="7"><img src="images/biases/thumbs/7.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Confirmation Bias I</b><small>Seeing what we already believe</small></a><a class="tile g-decision" href="bias-8.html" data-id="8"><img src="images/biases/drawn/8.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Confirmation Bias II</b><small>The comfort of vague predictions</small></a><a class="tile g-social" href="bias-9.html" data-id="9"><img src="images/biases/thumbs/9.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Authority Bias</b><small>Deference to the uniform</small></a><a class="tile g-memory" href="bias-10.html" data-id="10"><img src="images/biases/thumbs/10.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Contrast Effect</b><small>Everything is relative</small></a><a class="tile g-memory" href="bias-11.html" data-id="11"><img src="images/biases/thumbs/11.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Availability Bias</b><small>What comes to mind, comes to count</small></a><a class="tile g-probability" href="bias-12.html" data-id="12"><img src="images/biases/thumbs/12.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>The It’ll-Get-Worse-Before-It-Gets-Better Fallacy</b><small>A prediction that cannot lose</small></a><a class="tile g-memory" href="bias-13.html" data-id="13"><img src="images/biases/thumbs/13.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Story Bias</b><small>Why narrative beats truth</small></a><a class="tile g-memory" href="bias-14.html" data-id="14"><img src="images/biases/thumbs/14.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Hindsight Bias</b><small>“I knew it all along”</small></a><a class="tile g-decision" href="bias-15.html" data-id="15"><img src="images/biases/thumbs/15.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Overconfidence Effect</b><small>Knowing less than we think</small></a><a class="tile g-decision" href="bias-16.html" data-id="16"><img src="images/biases/thumbs/16.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Chauffeur Knowledge</b><small>Performing understanding</small></a><a class="tile g-decision" href="bias-17.html" data-id="17"><img src="images/biases/thumbs/17.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Illusion of Control</b><small>Pressing buttons that do nothing</small></a><a class="tile g-social" href="bias-18.html" data-id="18"><img src="images/biases/thumbs/18.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Incentive Super-Response Tendency</b><small>People do what you pay for</small></a><a class="tile g-probability" href="bias-19.html" data-id="19"><img src="images/biases/thumbs/19.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Regression to the Mean</b><small>Extremes don’t last</small></a><a class="tile g-decision" href="bias-20.html" data-id="20"><img src="images/biases/thumbs/20.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Outcome Bias</b><small>Judging decisions by their results</small></a><a class="tile g-decision" href="bias-21.html" data-id="21"><img src="images/biases/thumbs/21.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>The Paradox of Choice</b><small>When more is less</small></a><a class="tile g-social" href="bias-22.html" data-id="22"><img src="images/biases/thumbs/22.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Liking Bias</b><small>We buy from people we like</small></a><a class="tile g-decision" href="bias-23.html" data-id="23"><img src="images/biases/thumbs/23.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Endowment Effect</b><small>Why mine is worth more</small></a><a class="tile g-probability" href="bias-24.html" data-id="24"><img src="images/biases/thumbs/24.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Coincidence</b><small>The improbable is inevitable</small></a><a class="tile g-social" href="bias-25.html" data-id="25"><img src="images/biases/thumbs/25.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Groupthink</b><small>When smart teams decide stupidly</small></a><a class="tile g-probability" href="bias-26.html" data-id="26"><img src="images/biases/thumbs/26.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Neglect of Probability</b><small>Feeling the size, ignoring the odds</small></a><a class="tile g-decision" href="bias-27.html" data-id="27"><img src="images/biases/thumbs/27.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Scarcity Error</b><small>Rare feels valuable</small></a><a class="tile g-probability" href="bias-28.html" data-id="28"><img src="images/biases/thumbs/28.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Base-Rate Neglect</b><small>Ignoring how common things are</small></a><a class="tile g-probability" href="bias-29.html" data-id="29"><img src="images/biases/thumbs/29.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Gambler’s Fallacy</b><small>Chance has no memory</small></a><a class="tile g-decision" href="bias-30.html" data-id="30"><img src="images/biases/thumbs/30.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>The Anchor</b><small>The first number wins</small></a><a class="tile g-probability" href="bias-31.html" data-id="31"><img src="images/biases/thumbs/31.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Induction</b><small>The goose that trusted the farmer</small></a><a class="tile g-decision" href="bias-32.html" data-id="32"><img src="images/biases/thumbs/32.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Loss Aversion</b><small>Losses hurt twice as much</small></a><a class="tile g-social" href="bias-33.html" data-id="33"><img src="images/biases/thumbs/33.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Social Loafing</b><small>Hiding in the team</small></a><a class="tile g-probability" href="bias-34.html" data-id="34"><img src="images/biases/thumbs/34.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Exponential Growth</b><small>Why our intuition is linear</small></a><a class="tile g-decision" href="bias-35.html" data-id="35"><img src="images/biases/thumbs/35.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Winner’s Curse</b><small>Winning by overpaying</small></a><a class="tile g-social" href="bias-36.html" data-id="36"><img src="images/biases/thumbs/36.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Fundamental Attribution Error</b><small>Blaming people, ignoring situations</small></a><a class="tile g-probability" href="bias-37.html" data-id="37"><img src="images/biases/drawn/37.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>False Causality</b><small>Correlation is not causation</small></a><a class="tile g-memory" href="bias-38.html" data-id="38"><img src="images/biases/thumbs/38.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Halo Effect</b><small>One trait colours everything</small></a><a class="tile g-probability" href="bias-39.html" data-id="39"><img src="images/biases/thumbs/39.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Alternative Paths</b><small>The outcomes that didn’t happen</small></a><a class="tile g-decision" href="bias-40.html" data-id="40"><img src="images/biases/thumbs/40.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Forecast Illusion</b><small>Experts who can’t see the future</small></a><a class="tile g-probability" href="bias-41.html" data-id="41"><img src="images/biases/thumbs/41.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Conjunction Fallacy</b><small>Why more detail feels more likely</small></a><a class="tile g-memory" href="bias-42.html" data-id="42"><img src="images/biases/thumbs/42.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Framing</b><small>The same facts, different choices</small></a><a class="tile g-decision" href="bias-43.html" data-id="43"><img src="images/biases/thumbs/43.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Action Bias</b><small>Doing something for the sake of it</small></a><a class="tile g-decision" href="bias-44.html" data-id="44"><img src="images/biases/thumbs/44.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Omission Bias</b><small>Harm by inaction feels innocent</small></a><a class="tile g-social" href="bias-45.html" data-id="45"><img src="images/biases/thumbs/45.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Self-Serving Bias</b><small>Credit for wins, excuses for losses</small></a><a class="tile g-decision" href="bias-46.html" data-id="46"><img src="images/biases/thumbs/46.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Hedonic Treadmill</b><small>Why gains don’t keep us happy</small></a><a class="tile g-probability" href="bias-47.html" data-id="47"><img src="images/biases/drawn/47.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Self-Selection Bias</b><small>When you are the skewed sample</small></a><a class="tile g-memory" href="bias-48.html" data-id="48"><img src="images/biases/thumbs/48.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Association Bias</b><small>Shooting the messenger</small></a><a class="tile g-probability" href="bias-49.html" data-id="49"><img src="images/biases/thumbs/49.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Beginner’s Luck</b><small>The dangerous early win</small></a><a class="tile g-decision" href="bias-50.html" data-id="50"><img src="images/biases/thumbs/50.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Cognitive Dissonance</b><small>The sour grapes reflex</small></a><a class="tile g-decision" href="bias-51.html" data-id="51"><img src="images/biases/thumbs/51.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Hyperbolic Discounting</b><small>Why ‘now’ beats ‘later’ — inconsistently</small></a><a class="tile g-social" href="bias-52.html" data-id="52"><img src="images/biases/thumbs/52.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>The ‘Because’ Justification</b><small>Any reason is better than none</small></a><a class="tile g-decision" href="bias-53.html" data-id="53"><img src="images/biases/thumbs/53.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Decision Fatigue</b><small>Why late decisions are lazy</small></a><a class="tile g-memory" href="bias-54.html" data-id="54"><img src="images/biases/thumbs/54.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Contagion Bias</b><small>Objects carry no curse</small></a><a class="tile g-probability" href="bias-55.html" data-id="55"><img src="images/biases/thumbs/55.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>The Problem with Averages</b><small>Bill Gates walks into a bar</small></a><a class="tile g-social" href="bias-56.html" data-id="56"><img src="images/biases/thumbs/56.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Motivation Crowding</b><small>When money kills good will</small></a><a class="tile g-social" href="bias-57.html" data-id="57"><img src="images/biases/thumbs/57.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Twaddle Tendency</b><small>Big words hiding empty thought</small></a><a class="tile g-probability" href="bias-58.html" data-id="58"><img src="images/biases/thumbs/58.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Will Rogers Phenomenon</b><small>Raise two averages by moving one item</small></a><a class="tile g-decision" href="bias-59.html" data-id="59"><img src="images/biases/thumbs/59.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Information Bias</b><small>More data, worse decisions</small></a><a class="tile g-decision" href="bias-60.html" data-id="60"><img src="images/biases/thumbs/60.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Effort Justification</b><small>Why we overvalue what we toiled for</small></a><a class="tile g-probability" href="bias-61.html" data-id="61"><img src="images/biases/thumbs/61.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>The Law of Small Numbers</b><small>Small samples produce extreme results</small></a><a class="tile g-social" href="bias-62.html" data-id="62"><img src="images/biases/thumbs/62.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Handle Your Expectations</b><small>Beliefs that fulfil themselves</small></a><a class="tile g-probability" href="bias-63.html" data-id="63"><img src="images/biases/thumbs/63.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Simple Logic</b><small>The bat, the ball and the quick wrong answer</small></a><a class="tile g-memory" href="bias-64.html" data-id="64"><img src="images/biases/thumbs/64.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Forer Effect</b><small>Why horoscopes feel personal</small></a><a class="tile g-decision" href="bias-65.html" data-id="65"><img src="images/biases/thumbs/65.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Volunteer’s Folly</b><small>Do good by doing what you do best</small></a><a class="tile g-decision" href="bias-66.html" data-id="66"><img src="images/biases/thumbs/66.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Affect Heuristic</b><small>Feelings as shortcuts</small></a><a class="tile g-memory" href="bias-67.html" data-id="67"><img src="images/biases/drawn/67.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Introspection Illusion</b><small>Looking inward isn’t seeing clearly</small></a><a class="tile g-decision" href="bias-68.html" data-id="68"><img src="images/biases/thumbs/68.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Inability to Close Doors</b><small>Keeping options open at a cost</small></a><a class="tile g-decision" href="bias-69.html" data-id="69"><img src="images/biases/drawn/69.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Neomania</b><small>The lure of the shiny and new</small></a><a class="tile g-memory" href="bias-70.html" data-id="70"><img src="images/biases/thumbs/70.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Sleeper Effect</b><small>Propaganda that grows stronger</small></a><a class="tile g-decision" href="bias-71.html" data-id="71"><img src="images/biases/thumbs/71.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Alternative Blindness</b><small>Compared with what?</small></a><a class="tile g-social" href="bias-72.html" data-id="72"><img src="images/biases/thumbs/72.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Social Comparison Bias</b><small>Why we don’t hire people better than us</small></a><a class="tile g-memory" href="bias-73.html" data-id="73"><img src="images/biases/thumbs/73.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Primacy and Recency Effects</b><small>First and last impressions win</small></a><a class="tile g-social" href="bias-74.html" data-id="74"><img src="images/biases/thumbs/74.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Not-Invented-Here Syndrome</b><small>If we didn’t think of it, it’s no good</small></a><a class="tile g-probability" href="bias-75.html" data-id="75"><img src="images/biases/thumbs/75.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>The Black Swan</b><small>Planning for the unthinkable</small></a><a class="tile g-decision" href="bias-76.html" data-id="76"><img src="images/biases/thumbs/76.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Domain Dependence</b><small>Smart here, foolish there</small></a><a class="tile g-social" href="bias-77.html" data-id="77"><img src="images/biases/thumbs/77.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>False-Consensus Effect</b><small>Everyone thinks like me, surely</small></a><a class="tile g-memory" href="bias-78.html" data-id="78"><img src="images/biases/thumbs/78.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Falsification of History</b><small>Memory rewrites itself</small></a><a class="tile g-social" href="bias-79.html" data-id="79"><img src="images/biases/thumbs/79.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>In-Group Out-Group Bias</b><small>Us versus them, instantly</small></a><a class="tile g-decision" href="bias-80.html" data-id="80"><img src="images/biases/thumbs/80.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Ambiguity Aversion</b><small>Known risks beat unknown ones</small></a><a class="tile g-decision" href="bias-81.html" data-id="81"><img src="images/biases/thumbs/81.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Default Effect</b><small>The power of the pre-ticked box</small></a><a class="tile g-decision" href="bias-82.html" data-id="82"><img src="images/biases/thumbs/82.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Fear of Regret</b><small>The last-chance trap</small></a><a class="tile g-memory" href="bias-83.html" data-id="83"><img src="images/biases/thumbs/83.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Salience Effect</b><small>The loud detail wins</small></a><a class="tile g-decision" href="bias-84.html" data-id="84"><img src="images/biases/thumbs/84.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>House-Money Effect</b><small>Easy come, easy go</small></a><a class="tile g-decision" href="bias-85.html" data-id="85"><img src="images/biases/thumbs/85.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Procrastination</b><small>Why we put off what matters</small></a><a class="tile g-social" href="bias-86.html" data-id="86"><img src="images/biases/thumbs/86.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Envy</b><small>Comparing ourselves to the wrong people</small></a><a class="tile g-social" href="bias-87.html" data-id="87"><img src="images/biases/thumbs/87.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Personification</b><small>Faces move us, numbers don’t</small></a><a class="tile g-memory" href="bias-88.html" data-id="88"><img src="images/biases/thumbs/88.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Illusion of Attention</b><small>The gorilla you didn’t see</small></a><a class="tile g-social" href="bias-89.html" data-id="89"><img src="images/biases/thumbs/89.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Strategic Misrepresentation</b><small>Lying to win the deal</small></a><a class="tile g-decision" href="bias-90.html" data-id="90"><img src="images/biases/thumbs/90.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Overthinking</b><small>The centipede that forgot how to walk</small></a><a class="tile g-decision" href="bias-91.html" data-id="91"><img src="images/biases/thumbs/91.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Planning Fallacy</b><small>Everything takes longer than you think</small></a><a class="tile g-decision" href="bias-92.html" data-id="92"><img src="images/biases/drawn/92.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Déformation Professionnelle</b><small>If all you have is a hammer</small></a><a class="tile g-memory" href="bias-93.html" data-id="93"><img src="images/biases/drawn/93.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Zeigarnik Effect</b><small>Unfinished tasks nag the mind</small></a><a class="tile g-probability" href="bias-94.html" data-id="94"><img src="images/biases/drawn/94.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Illusion of Skill</b><small>When luck wears a suit</small></a><a class="tile g-memory" href="bias-95.html" data-id="95"><img src="images/biases/drawn/95.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Feature-Positive Effect</b><small>Absence is invisible</small></a><a class="tile g-probability" href="bias-96.html" data-id="96"><img src="images/biases/drawn/96.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Cherry Picking</b><small>Showcasing the best, hiding the rest</small></a><a class="tile g-probability" href="bias-97.html" data-id="97"><img src="images/biases/drawn/97.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Fallacy of the Single Cause</b><small>There is rarely just one reason</small></a><a class="tile g-probability" href="bias-98.html" data-id="98"><img src="images/biases/drawn/98.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Intention-to-Treat Error</b><small>When dropouts make treatments look good</small></a><a class="tile g-memory" href="bias-99.html" data-id="99"><img src="images/biases/drawn/99.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>News Illusion</b><small>Why the news makes us less informed</small></a></div>
+<p class="none" id="none" hidden>No bias matches that. Try a plainer word, such as “money” or “group”.</p>
+</main>
+<footer class="foot">
+    <div><h2>You’ll fall for them again tomorrow.</h2>
+    <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
+    <ul>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
+        <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
+        <li><button type="button" data-open-key>AI key</button></li>
+        <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
+    </ul>
+</footer>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/home.js?v=78521051"></script>
 </body>
-
 </html>

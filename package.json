@@ -1,24 +1,25 @@
 {
   "name": "cognitive-bias-learning-hub",
-  "version": "1.0.0",
-  "description": "Interactive learning platform for 99 cognitive biases with AI-powered exploration",
+  "version": "2.0.0",
+  "description": "Interactive learning platform for 99 cognitive biases with Venice AI mentoring and generated visuals",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node --watch server.js",
+    "build:pages": "node scripts/build-pages.js",
+    "images": "node scripts/generate-images.js",
+    "test": "node --test test/*.test.js"
   },
   "keywords": [
     "cognitive-biases",
     "education",
     "psychology",
-    "learning"
+    "learning",
+    "venice-ai"
   ],
   "author": "",
   "license": "MIT",
-  "dependencies": {
-    "express": "^4.21.2"
-  },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=18.17.0"
   }
 }

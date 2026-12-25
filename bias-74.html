@@ -1,649 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">Loading Bias #74... - Cognitive Bias Learning Hub</title>
-
-    <!-- Icons -->
-    <link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
-    <link rel="icon" type="image/png" sizes="16x16" href="Cog/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="Cog/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="Cog/favicon-96x96.png">
-    <link rel="apple-touch-icon" sizes="57x57" href="Cog/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="Cog/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="Cog/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="Cog/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="Cog/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="Cog/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="Cog/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="Cog/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
-    <link rel="apple-touch-icon" href="Cog/apple-icon.png">
-    <link rel="manifest" href="Cog/manifest.json">
-    <meta name="msapplication-TileColor" content="#0f3460">
-    <meta name="msapplication-TileImage" content="Cog/ms-icon-144x144.png">
-    <meta name="msapplication-config" content="Cog/browserconfig.xml">
-    <meta name="theme-color" content="#0f3460">
-
-    <!-- Fonts & Styles -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Data & Logic -->
-    <script src="all-99-biases.js"></script>
-    <script src="venice-api.js"></script>
-  <script src="byok.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Not-Invented-Here Syndrome · Errata</title>
+<meta name="description" content="We overvalue our own ideas and undervalue ideas from outside — rejecting good solutions simply because others came up with them.">
+<meta name="theme-color" content="#fc885b">
+<meta property="og:title" content="Not-Invented-Here Syndrome · Errata">
+<meta property="og:description" content="We overvalue our own ideas and undervalue ideas from outside — rejecting good solutions simply because others came up with them.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/biases/bias-74.webp">
+<script>try{var t=localStorage.getItem('cbh-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
+<link rel="manifest" href="Cog/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
-
-<body class="bias-detail-body">
-    <div class="progress-indicator">
-        <div class="progress-fill" id="progressFill"></div>
+<body class="g-social" data-bias-id="74">
+<a class="skip" href="#read">Skip to content</a>
+<main>
+<div class="ch" style="--len:8;--hero:#fc885b">
+    <header class="top on-colour">
+    <a class="name" href="./">Errata</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
+    <button class="nr" type="button" data-jump>Search</button>
+    <button class="nr far" type="button" data-open-key>AI key</button>
+</header>
+    <div class="in">
+        <div class="copy on-colour"><h1>Not-Invented-Here Syndrome</h1><p>We overvalue our own ideas and undervalue ideas from outside — rejecting good solutions simply because others came up with them.</p>
+            <div class="acts"><a class="btn" href="#test">Test yourself</a><button class="btn line" type="button" data-mark aria-pressed="false">Mark as learned</button></div></div>
+        <div class="pic"><img src="images/biases/bias-74.webp" alt="" fetchpriority="high"></div>
     </div>
-
-    <div class="bias-page-shell">
-        <div class="navigation-bar">
-            <a href="index.html" class="back-link">
-                <svg fill="none" viewBox="0 0 24 24">
-                    <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span>Back to Bias Library</span>
-            </a>
-            <div class="nav-right">
-                <span class="nav-pill" id="biasCounter">Bias #74 / 99</span>
-                <div class="nav-controls">
-                    <a href="bias-73.html" class="ghost-button">Previous</a>
-                    <a href="bias-75.html" class="ghost-button">Next</a>
-                </div>
-            </div>
-        </div>
-
-        <header id="overview" class="bias-hero">
-            <div>
-                <p class="eyebrow" id="categoryEyebrow">Category Focus</p>
-                <h1 class="text-4xl md:text-5xl font-extrabold mb-4" id="biasTitle">Loading...</h1>
-                <p class="text-xl text-slate-300 italic mb-4" id="biasSubtitle">Subtitle</p>
-                <p class="lead" id="heroSummary">Summary</p>
-                <div class="hero-meta">
-                    <span class="meta-chip accent" id="metaCategory">Category</span>
-                    <span class="meta-chip" id="metaDifficulty">Difficulty</span>
-                    <span class="meta-chip" id="metaChapter">Chapter #</span>
-                </div>
-                <div class="hero-cta">
-                    <button type="button" class="primary-btn" onclick="completeLesson()">Mark Lesson Complete</button>
-                    <button type="button" class="secondary-btn" onclick="scrollToSection('quiz')">Jump to Quiz</button>
-                </div>
-            </div>
-            <div class="hero-grid">
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg class="w-6 h-6 text-cyan-300" xmlns="http://www.w3.org/2000/svg" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                d="M3 16l6-6 4 4 8-8" />
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="stat-label">Essential Theme</p>
-                        <p class="stat-value" id="statTheme">...</p>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg class="w-6 h-6 text-purple-300" xmlns="http://www.w3.org/2000/svg" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                d="M12 6v6l4 2" />
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="stat-label">Difficulty</p>
-                        <p class="stat-value" id="statDifficulty">...</p>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg class="w-6 h-6 text-emerald-300" xmlns="http://www.w3.org/2000/svg" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="stat-label">Progress Status</p>
-                        <p class="stat-value" id="statProgress">Not started</p>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <section id="signals" class="content-card layered-panel mt-10">
-            <div class="section-heading">
-                <div>
-                    <h2 class="text-3xl font-bold mb-2">Spot the Signal</h2>
-                    <p id="spotIntro">Identify the cues before the bias takes over.</p>
-                </div>
-                <span class="badge-pill">Field Notes</span>
-            </div>
-            <div class="insight-grid">
-                <article class="insight-card">
-                    <h3>Where it shows up</h3>
-                    <p id="spotSummary">...</p>
-                </article>
-                <article class="insight-card">
-                    <h3>What to watch</h3>
-                    <p id="spotDetect">...</p>
-                </article>
-                <article class="insight-card">
-                    <h3>Why it fools us</h3>
-                    <p id="spotPsychology">...</p>
-                </article>
-            </div>
-            <div class="callout mt-6">
-                <strong>Key reminder:</strong>
-                <p class="mt-2" id="calloutText">...</p>
-            </div>
-        </section>
-
-        <section id="details" class="content-card layered-panel mt-10">
-            <div class="section-heading">
-                <div>
-                    <h2 class="text-3xl font-bold mb-2">Build a Better Lens</h2>
-                    <p>Translate awareness into applied judgment.</p>
-                </div>
-                <span class="badge-pill">Practice</span>
-            </div>
-            <div class="detail-layout">
-                <div>
-                    <h3 class="text-2xl font-semibold mb-3">Deep Explanation</h3>
-                    <p class="text-slate-200" id="deepExplanation">...</p>
-                    <ul class="detail-list" id="countermeasureList"></ul>
-                </div>
-                <div class="callout">
-                    <strong>Detection cue</strong>
-                    <p class="mt-2" id="detectionCallout">...</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="examples" class="content-card case-study mt-10">
-            <div class="section-heading">
-                <div>
-                    <h2 class="text-3xl font-bold mb-2">Real-world Pattern Watch</h2>
-                    <p>Ground the concept with a concrete scenario.</p>
-                </div>
-                <span class="badge-pill">Case Study</span>
-            </div>
-            <div class="case-grid">
-                <div>
-                    <div class="case-label" id="caseLabel">Case Study</div>
-                    <p id="exampleText">...</p>
-                </div>
-                <div class="case-metrics">
-                    <div class="case-metric">
-                        <p class="uppercase tracking-wide text-xs text-slate-300 mb-1">Category</p>
-                        <span id="caseCategory">...</span>
-                        <p class="text-slate-400 text-sm">Primary arena</p>
-                    </div>
-                    <div class="case-metric">
-                        <p class="uppercase tracking-wide text-xs text-slate-300 mb-1">Difficulty</p>
-                        <span id="caseDifficulty">...</span>
-                        <p class="text-slate-400 text-sm">Relative mastery effort</p>
-                    </div>
-                    <div class="case-metric">
-                        <p class="uppercase tracking-wide text-xs text-slate-300 mb-1">Theme</p>
-                        <span id="caseTheme">...</span>
-                        <p class="text-slate-400 text-sm">Pattern headline</p>
-                    </div>
-                </div>
-            </div>
-            <div class="timeline mt-8">
-                <div class="timeline-item">
-                    <span class="timeline-marker"></span>
-                    <h4>Spot it</h4>
-                    <p id="timelineSpot">...</p>
-                </div>
-                <div class="timeline-item">
-                    <span class="timeline-marker"></span>
-                    <h4>Evaluate</h4>
-                    <p id="timelineEvaluate">...</p>
-                </div>
-                <div class="timeline-item">
-                    <span class="timeline-marker"></span>
-                    <h4>Respond</h4>
-                    <p id="timelineRespond">...</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="quiz" class="quiz-container mt-10">
-            <div class="section-heading">
-                <div>
-                    <h2 class="text-3xl font-bold mb-2">Test Your Intuition</h2>
-                    <p>Quick pulse-check to lock in the concept.</p>
-                </div>
-                <span class="badge-pill">3 min</span>
-            </div>
-            <div id="quizContent">
-                <div class="mb-6">
-                    <h3 class="text-xl font-bold mb-4" id="quizQuestion">Loading question...</h3>
-                    <div class="space-y-3" id="quizOptions"></div>
-                </div>
-                <div id="quizResult" class="hidden mt-6">
-                    <div id="resultText"></div>
-                    <button onclick="completeLesson()" 
-                        class="mt-4 px-6 py-3 bg-indigo-600 text-white rounded-lg font-bold hover:bg-indigo-700 transition-colors">
-                        Mark as Complete & Continue
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <section id="explore" class="deep-dive-section mt-10">
-            <div class="section-heading">
-                <div>
-                    <h2 class="text-3xl font-bold mb-2">Explore with the AI Mentor</h2>
-                    <p>Unlock industry-specific examples, mitigation scripts, or custom prompts.</p>
-                </div>
-                <span class="badge-pill">Interactive</span>
-            </div>
-
-            <div class="mb-6">
-                <h3 class="text-xl font-bold mb-3">Choose an exploration focus:</h3>
-                <div class="flex flex-wrap gap-3">
-                    <button class="exploration-button" data-explore-focus="true" onclick="exploreCategory('business', this)">Business Impact</button>
-                    <button class="exploration-button" data-explore-focus="true" onclick="exploreCategory('personal', this)">Personal Life</button>
-                    <button class="exploration-button" data-explore-focus="true" onclick="exploreCategory('scientific', this)">Scientific Research</button>
-                    <button class="exploration-button" data-explore-focus="true" onclick="exploreCategory('historical', this)">Historical Lens</button>
-                    <button class="exploration-button" data-explore-focus="true" onclick="exploreCategory('general', this)">Deep Psychology</button>
-                </div>
-            </div>
-
-            <div class="mb-6">
-                <h3 class="text-xl font-bold mb-3">Or ask your own question:</h3>
-                <textarea class="custom-prompt-area" placeholder="Ask anything about this bias..." id="customPrompt"></textarea>
-                <button onclick="exploreCustom()" class="exploration-button mt-3">Get AI Insights</button>
-            </div>
-
-            <div class="mb-6">
-                <h3 class="text-xl font-bold mb-3">Quick questions to explore:</h3>
-                <div class="space-y-2" id="suggestedQuestions"></div>
-            </div>
-
-            <div id="aiResponse" class="hidden">
-                <h3 class="text-xl font-bold mb-4 text-indigo-300">AI Insights</h3>
-                <div id="responseContent" class="ai-response-viewer"></div>
-            </div>
-
-            <div id="loadingState" class="hidden text-center py-8">
-                <div class="loading-spinner mx-auto mb-4"></div>
-                <p class="text-lg">Generating deep insights...</p>
-            </div>
-        </section>
-    </div>
-
-    <script>
-        const veniceAPI = new VeniceAPIService();
-        const BIAS_ID = 74;
-        let currentBias = null;
-
-        document.addEventListener('DOMContentLoaded', () => {
-            loadBiasData();
-            updateProgress();
-        });
-
-        function loadBiasData() {
-            if (typeof all99CognitiveBiases === "undefined") {
-                setTimeout(loadBiasData, 60);
-                return;
-            }
-
-            const bias = all99CognitiveBiases.find(b => b.id === BIAS_ID);
-            if (!bias) {
-                document.body.innerHTML = '<div class="bias-page-shell"><h1 class="text-4xl font-bold mb-4">Bias #' + BIAS_ID + ' not found</h1><p class="text-slate-300">Please verify the data source.</p></div>';
-                return;
-            }
-
-            currentBias = bias;
-            populatePage(bias);
-        }
-
-        function populatePage(bias) {
-            const difficulty = getBiasDifficulty(bias);
-            const category = getBiasCategory(bias);
-            const categoryLabel = formatCategoryLabel(category);
-
-            document.title = bias.title + " - Cognitive Bias Learning Hub";
-            setText('biasCounter', 'Bias #' + bias.id + ' / 99');
-            setText('categoryEyebrow', categoryLabel + ' Focus');
-            setText('biasTitle', bias.title);
-            setText('biasSubtitle', bias.subtitle);
-            setText('heroSummary', bias.summary);
-            setText('metaCategory', categoryLabel);
-            setText('metaDifficulty', difficulty);
-            setText('metaChapter', 'Chapter ' + bias.id);
-            setText('statTheme', bias.subtitle || bias.title);
-            setText('statDifficulty', difficulty);
-            setText('statProgress', getProgressLabel());
-            setText('spotIntro', 'Use these cues when the conversation starts leaning on this bias.');
-            setText('spotSummary', bias.summary);
-            setText('spotDetect', bias.howToDetect);
-            setText('spotPsychology', bias.psychologyInsight);
-            setText('calloutText', bias.howToDetect);
-            setText('deepExplanation', bias.detailedExplanation);
-            setText('detectionCallout', bias.psychologyInsight);
-
-            renderCountermeasures(bias.countermeasures || []);
-
-            setText('caseLabel', bias.title + ' in the wild');
-            setText('exampleText', bias.realWorldExample);
-            setText('caseCategory', categoryLabel);
-            setText('caseDifficulty', difficulty);
-            setText('caseTheme', bias.subtitle || bias.title);
-            setText('timelineSpot', bias.summary);
-            setText('timelineEvaluate', bias.howToDetect);
-            setText('timelineRespond', (bias.countermeasures && bias.countermeasures[0]) || 'Translate awareness into concrete actions.');
-
-            renderQuiz(bias);
-
-            const promptArea = document.getElementById('customPrompt');
-            if (promptArea) {
-                promptArea.placeholder = 'Ask anything about ' + bias.title + '...';
-            }
-
-            loadSuggestedQuestions();
-        }
-
-        function renderCountermeasures(list) {
-            const container = document.getElementById('countermeasureList');
-            if (!container) return;
-            container.innerHTML = '';
-            if (!list.length) {
-                const li = document.createElement('li');
-                li.textContent = 'Document at least one countermeasure for this bias.';
-                container.appendChild(li);
-                return;
-            }
-            list.forEach(item => {
-                const li = document.createElement('li');
-                li.textContent = item;
-                container.appendChild(li);
-            });
-        }
-
-        function renderQuiz(bias) {
-            const quizQuestion = document.getElementById('quizQuestion');
-            const quizOptions = document.getElementById('quizOptions');
-            if (!quizQuestion || !quizOptions) return;
-
-            quizQuestion.textContent = bias.quiz?.question || 'What best describes this bias?';
-            quizOptions.innerHTML = '';
-
-            const incorrect = bias.quiz?.incorrect || [];
-            incorrect.forEach(option => {
-                const button = document.createElement('button');
-                button.className = 'quiz-option w-full text-left';
-                button.textContent = option;
-                button.onclick = () => selectAnswer(button, false);
-                quizOptions.appendChild(button);
-            });
-
-            const correctButton = document.createElement('button');
-            correctButton.className = 'quiz-option w-full text-left';
-            correctButton.textContent = bias.quiz?.correct || 'Seek more data before deciding.';
-            correctButton.onclick = () => selectAnswer(correctButton, true);
-            quizOptions.appendChild(correctButton);
-
-            const options = Array.from(quizOptions.children);
-            for (let i = options.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [options[i], options[j]] = [options[j], options[i]];
-            }
-            quizOptions.innerHTML = '';
-            options.forEach(option => quizOptions.appendChild(option));
-        }
-
-        function setText(id, text) {
-            const el = document.getElementById(id);
-            if (el) {
-                el.textContent = text || '';
-            }
-        }
-
-        function getBiasDifficulty(bias) {
-            const advancedIds = [7, 8, 15, 18, 19, 24, 25, 33, 55, 56, 58, 75, 76, 91, 92, 94, 97, 98, 99];
-            const beginnerIds = [1, 2, 4, 6, 10, 13, 22];
-            if (advancedIds.includes(bias.id)) return 'Advanced';
-            if (beginnerIds.includes(bias.id)) return 'Beginner';
-            return 'Intermediate';
-        }
-
-        function getBiasCategory(bias) {
-            const title = bias.title.toLowerCase();
-            const id = bias.id;
-
-            if (title.includes('probability') || title.includes('base rate') || title.includes('gambler') ||
-                title.includes('regression') || title.includes('clustering') || title.includes('coincidence') ||
-                title.includes('survivorship') || title.includes('swimmer') ||
-                [1, 2, 3, 19, 24, 26, 27, 28, 33, 55, 58, 61, 75, 95, 96, 97].includes(id)) {
-                return 'probability';
-            }
-
-            if (title.includes('social') || title.includes('group') || title.includes('authority') ||
-                title.includes('reciprocity') || title.includes('in-group') ||
-                [4, 6, 9, 18, 22, 25, 32, 35, 36, 37, 38, 65, 66, 72, 77, 79, 86, 87, 89].includes(id)) {
-                return 'social';
-            }
-
-            if (title.includes('memory') || title.includes('hindsight') || title.includes('story') ||
-                title.includes('primacy') || title.includes('recency') ||
-                [13, 14, 43, 46, 62, 64, 70, 73, 78, 88, 93].includes(id)) {
-                return 'memory';
-            }
-
-            return 'decision-making';
-        }
-
-        function formatCategoryLabel(category) {
-            const labels = {
-                'decision-making': 'Decision Making',
-                'social': 'Social Dynamics',
-                'memory': 'Memory & Recall',
-                'probability': 'Probability & Logic'
-            };
-            return labels[category] || 'Decision Making';
-        }
-
-        function getProgressLabel() {
-            const progressData = JSON.parse(localStorage.getItem('biasProgress') || '{}');
-            const status = progressData[BIAS_ID];
-            if (status === 'completed') return 'Mastered';
-            if (status === 'in-progress') return 'In progress';
-            return 'Not started';
-        }
-
-        function scrollToSection(sectionId) {
-            const target = document.getElementById(sectionId);
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        function updateProgress() {
-            const scrollPosition = window.scrollY;
-            const windowHeight = window.innerHeight;
-            const documentHeight = document.documentElement.scrollHeight;
-            const progress = (scrollPosition / (documentHeight - windowHeight)) * 100;
-            document.getElementById('progressFill').style.width = Math.min(progress, 100) + '%';
-        }
-
-        function selectAnswer(button, isCorrect) {
-            document.querySelectorAll('.quiz-option').forEach(option => {
-                option.disabled = true;
-                option.style.cursor = 'default';
-            });
-
-            if (isCorrect) {
-                button.style.background = 'rgba(34, 197, 94, 0.8)';
-                button.style.borderColor = 'rgb(34, 197, 94)';
-            } else {
-                button.style.background = 'rgba(239, 68, 68, 0.8)';
-                button.style.borderColor = 'rgb(239, 68, 68)';
-                document.querySelectorAll('.quiz-option').forEach(option => {
-                    if (option.onclick && option.onclick.toString().includes('true')) {
-                        option.style.background = 'rgba(34, 197, 94, 0.8)';
-                        option.style.borderColor = 'rgb(34, 197, 94)';
-                    }
-                });
-            }
-
-            const resultDiv = document.getElementById('quizResult');
-            const resultText = document.getElementById('resultText');
-
-            if (isCorrect) {
-                resultText.innerHTML = '<h4 class="font-bold text-green-300 mb-2 text-lg">Nice work!</h4><p class="text-slate-200">You recognized the core of ' + currentBias.title + '.</p>';
-            } else {
-                resultText.innerHTML = '<h4 class="font-bold text-red-300 mb-2 text-lg">Almost.</h4><p class="text-slate-200">Review the sections above and try again.</p>';
-            }
-
-            resultDiv.classList.remove('hidden');
-
-            const score = isCorrect ? 100 : 0;
-            let quizScores = JSON.parse(localStorage.getItem('quizScores') || '{}');
-            quizScores[BIAS_ID] = score;
-            localStorage.setItem('quizScores', JSON.stringify(quizScores));
-        }
-
-        function completeLesson() {
-            let progressData = JSON.parse(localStorage.getItem('biasProgress') || '{}');
-            progressData[BIAS_ID] = 'completed';
-            localStorage.setItem('biasProgress', JSON.stringify(progressData));
-
-            alert('Great work! ' + currentBias.title + ' is now marked as complete.');
-            const nextId = BIAS_ID === 99 ? 1 : BIAS_ID + 1;
-            if (confirm('Continue to the next bias?')) {
-                window.location.href = 'bias-' + nextId + '.html';
-            } else {
-                window.location.href = 'index.html';
-            }
-        }
-
-        function loadSuggestedQuestions() {
-            if (!currentBias) return;
-            const questions = veniceAPI.getSuggestedQuestions(currentBias.title);
-            const container = document.getElementById('suggestedQuestions');
-            if (!container) return;
-            container.innerHTML = '';
-            questions.forEach(question => {
-                const button = document.createElement('button');
-                button.className = 'exploration-button text-sm';
-                button.textContent = question;
-                button.onclick = () => exploreQuestion(question);
-                container.appendChild(button);
-            });
-        }
-
-        function clearFocusButtons() {
-            document.querySelectorAll('[data-explore-focus="true"]').forEach(btn => btn.classList.remove('active'));
-        }
-
-        async function exploreCategory(category, trigger) {
-            showLoading();
-            clearFocusButtons();
-            if (trigger) trigger.classList.add('active');
-
-            try {
-                const response = await veniceAPI.generateDeepExploration(
-                    currentBias.title,
-                    currentBias.summary,
-                    category
-                );
-                showAIResponse(response);
-            } catch (error) {
-                showAIResponse("I'm having trouble reaching the AI service right now. Please try again shortly.");
-            }
-        }
-
-        async function exploreCustom() {
-            const customPrompt = document.getElementById('customPrompt').value.trim();
-            if (!customPrompt) {
-                alert('Please enter a question or topic you would like to explore.');
-                return;
-            }
-
-            showLoading();
-
-            try {
-                const response = await veniceAPI.generateCustomPrompt(
-                    currentBias.title,
-                    currentBias.summary,
-                    customPrompt
-                );
-                showAIResponse(response);
-            } catch (error) {
-                showAIResponse("I'm having trouble reaching the AI service right now. Please try again shortly.");
-            }
-        }
-
-        async function exploreQuestion(question) {
-            showLoading();
-            try {
-                const response = await veniceAPI.generateCustomPrompt(
-                    currentBias.title,
-                    currentBias.summary,
-                    question
-                );
-                showAIResponse(response);
-            } catch (error) {
-                showAIResponse("I'm having trouble reaching the AI service right now. Please try again shortly.");
-            }
-        }
-
-        function showLoading() {
-            document.getElementById('loadingState').classList.remove('hidden');
-            document.getElementById('aiResponse').classList.add('hidden');
-        }
-
-        function showAIResponse(content) {
-            document.getElementById('loadingState').classList.add('hidden');
-            document.getElementById('responseContent').innerHTML = formatAIResponse(content);
-            document.getElementById('aiResponse').classList.remove('hidden');
-            document.getElementById('aiResponse').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function formatAIResponse(content) {
-            let formatted = content
-                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
-                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
-                .replace(/^# (.*$)/gim, '<h1>$1</h1>')
-                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                .replace(/\*(.*?)\*/g, '<em>$1</em>')
-                .replace(/^[0-9]+\.\s+(.*$)/gim, '<li>$1</li>')
-                .replace(/^[-*]\s+(.*$)/gim, '<li>$1</li>')
-                .replace(/\n\n/g, '</p><p>')
-                .replace(/\n/g, '<br>');
-
-            formatted = '<p>' + formatted + '</p>';
-            formatted = formatted.replace(/(<li>.*?<\/li>)/gs, match => {
-                const listItems = match.match(/<li>.*?<\/li>/g);
-                return '<ul>' + listItems.join('') + '</ul>';
-            });
-
-            formatted = formatted.replace(/<p><\/p>/g, '');
-            formatted = formatted.replace(/<p>(<h[1-6]>)/g, '$1');
-            formatted = formatted.replace(/(<\/h[1-6]>)<\/p>/g, '$1');
-            formatted = formatted.replace(/<p>(<ul>)/g, '$1');
-            formatted = formatted.replace(/(<\/ul>)<\/p>/g, '$1');
-
-            return formatted;
-        }
-
-        window.addEventListener('scroll', () => {
-            updateProgress();
-        });
-    </script>
+</div>
+
+<section class="band key" id="read"><h2>Would you like the idea if it were yours? Then use it.</h2></section>
+<section class="band cols how">
+    <div><h2>If we didn’t think of it, it’s no good</h2><p>Ideas we create feel more valuable, fit our thinking, and serve our status. External ideas seem foreign and threatening. Organisations reinvent solutions, ignore competitors’ innovations and reject acquisitions’ practices, wasting resources and missing opportunities.</p></div>
+    <aside><h3>From the research</h3><p>Research on the IKEA effect and on effort justification suggests NIH is partly ownership: we value what we build. Open innovation strategies try to counter it.</p></aside>
+</section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Home</h3><p>Your partner’s way of loading the dishwasher is wrong.</p><p class="move"><b>Do this</b>Try it for a week. If the dishes come out clean, it’s a way.</p></div><div><h3>At work</h3><p>“We’ve never done it like that here.”</p><p class="move"><b>Do this</b>Ask what would have to be true for it to work. Try it small.</p></div><div><h3>Advice</h3><p>Your mother told you months ago, and now a podcast says the same.</p><p class="move"><b>Do this</b>Call her and say she was right.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I want to reject someone’s idea, <b>I’ll first say what’s good about it.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I defend this if I’d thought of it?</p></div><div><h3>Try this week</h3><p>Use one idea from someone else exactly as they suggested it. Give them the credit.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
+<section class="band case"><h2>The classic case</h2><p>Katz and Allen (1982) found that R&amp;D teams that had worked together for a long time communicated less with outside colleagues — and their performance declined. In one widely cited case, Xerox PARC developed the graphical user interface, but Xerox leadership failed to exploit it; Apple did.</p></section>
+<section class="band cols">
+    <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Evaluate ideas blind to their source when possible.</li><li>Reward teams for adopting good external solutions.</li><li>Rotate team members and bring in outside perspectives.</li></ul></div>
+    <div class="tell"><h2>How to catch it</h2><p>When rejecting an external idea, ask whether you would judge it the same if your team had invented it.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Your own situation really can be different. Say how, specifically, and it’s an argument and not a reflex.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>There, you overrate what you made. Here, you underrate what others made.</p><a class="near g-decision" href="bias-60.html"><img src="images/biases/thumbs/60.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Effort Justification</b></a></div>
+</section>
+<section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
+    <noscript><ol><li><p><b>What did Katz and Allen find about long-tenured R&amp;D teams?</b></p><p>They communicated less with outsiders and performed worse. Insularity grew over time, reducing external input and performance.</p></li><li><p><b>A team rejects a superior open-source library and builds its own. Which bias is most likely?</b></p><p>Not-invented-here syndrome. Valuing internal creation over better external solutions is the hallmark of NIH.</p></li><li><p><b>Which practice best counters NIH?</b></p><p>Evaluating proposals without revealing whether they are internal or external. Blind evaluation removes the source as a factor in judgement.</p></li></ol></noscript>
+</div></section>
+<section class="band own"><div class="cols">
+    <div><h2>When did it get you?</h2>
+        <p style="margin-top:18px">Describe a time this bias caught you. Venice turns it into a picture you can keep.</p>
+        <label class="sr-only" for="scenario">Your story</label><textarea id="scenario" maxlength="600" placeholder="Everyone in the meeting agreed with the director, so I kept my doubts to myself."></textarea>
+        <div class="acts"><button class="btn" type="button" id="render">Make the picture</button><a class="btn line" id="save" hidden download="not-invented-here-syndrome-my-case.webp">Download</a></div></div>
+    <figure id="out"><span>Your picture will appear here.</span></figure>
+</div></section>
+<form class="dock" id="dock"><label class="sr-only" for="dock-in">Ask the mentor</label><input type="text" id="dock-in" placeholder="Ask the mentor about this" autocomplete="off"><button class="btn">Ask</button></form>
+<nav class="next" aria-label="More biases"><a class="tile g-memory" style="--hero:#91d1ee" href="bias-73.html"><img src="images/biases/thumbs/73.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Primacy and Recency Effects</b></a><a class="tile g-probability" style="--hero:#93d593" href="bias-75.html"><img src="images/biases/thumbs/75.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>The Black Swan</b></a></nav>
+</main>
+<aside class="mentor" id="mentor" hidden aria-label="Mentor">
+    <header><b>Not-Invented-Here Syndrome</b><button type="button" id="fresh">Start over</button><button type="button" id="shut">Close</button></header>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <form id="composer"><textarea id="ask" rows="1" aria-label="Your question" placeholder="Ask, or describe a decision you’re facing"></textarea><button class="btn" id="send">Send</button><label><input type="checkbox" id="web">Let it search the web</label></form>
+</aside>
+<footer class="foot">
+    <div><h2>You’ll fall for them again tomorrow.</h2>
+    <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
+    <ul>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
+        <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
+        <li><button type="button" data-open-key>AI key</button></li>
+        <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
+    </ul>
+</footer>
+<script type="application/json" id="chapter-data">{"id":74,"title":"Not-Invented-Here Syndrome","category":"social","quiz":[{"q":"What did Katz and Allen find about long-tenured R&D teams?","options":["They communicated less with outsiders and performed worse","They had higher morale","They were more innovative","They became more open to external ideas"],"answer":0,"why":"Insularity grew over time, reducing external input and performance."},{"q":"A team rejects a superior open-source library and builds its own. Which bias is most likely?","options":["Hindsight bias","Base-rate neglect","Social loafing","Not-invented-here syndrome"],"answer":3,"why":"Valuing internal creation over better external solutions is the hallmark of NIH."},{"q":"Which practice best counters NIH?","options":["Stronger team identity","More internal brainstorming","Evaluating proposals without revealing whether they are internal or external","Longer tenure"],"answer":2,"why":"Blind evaluation removes the source as a factor in judgement."}],"probes":["Which external ideas has my team dismissed?","How do companies build open innovation?","What is the Xerox PARC story really about?"],"when":"I want to reject someone’s idea","then":"I’ll first say what’s good about it."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

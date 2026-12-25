@@ -1,307 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Executive Dashboard - Cognitive Bias Learning</title>
-    
-    <!-- Favicon and App Icons -->
-    <link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="styles.css">
-    
-    <style>
-        :root {
-            --midnight: #0b1021;
-            --ink: #121730;
-            --frost: rgba(255, 255, 255, 0.06);
-            --glow: rgba(255, 255, 255, 0.12);
-            --accent: #7ce7cf;
-            --amber: #f0c86e;
-            --rose: #f28f8f;
-            --azure: #7cb7ff;
-        }
-
-        body {
-            background: var(--midnight);
-            color: #e8ebf7;
-            font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        .dashboard-shell {
-            backdrop-filter: blur(16px);
-            background: linear-gradient(135deg, var(--frost), transparent);
-            border: 1px solid var(--glow);
-            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-            transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
-        }
-
-        .dashboard-shell:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255, 255, 255, 0.18);
-            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        }
-
-        .surface-ring {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: radial-gradient(circle at 10% 20%, rgba(124, 231, 207, 0.18), transparent 25%),
-                        radial-gradient(circle at 90% 30%, rgba(124, 183, 255, 0.12), transparent 30%),
-                        radial-gradient(circle at 50% 80%, rgba(240, 200, 110, 0.12), transparent 25%);
-            filter: blur(60px);
-            opacity: 0.75;
-        }
-
-        .divider-glow {
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-        }
-    </style>
-  <script src="byok.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My plan · Errata</title>
+<meta name="description" content="The habits you’re practising, and your progress across all ninety-nine biases.">
+<meta name="theme-color" content="#ffc21f">
+<meta property="og:title" content="My plan · Errata">
+<meta property="og:description" content="The habits you’re practising, and your progress across all ninety-nine biases.">
+<meta property="og:type" content="website">
+<script>try{var t=localStorage.getItem('cbh-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" type="image/x-icon" href="Cog/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="Cog/apple-icon-180x180.png">
+<link rel="manifest" href="Cog/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
-<body class="text-slate-100 min-h-screen">
-    <div class="surface-ring"></div>
-
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-[rgba(12,18,36,0.9)] backdrop-blur-xl border-b border-white/10">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 bg-white/10 border border-white/15 rounded-xl flex items-center justify-center text-sm font-semibold text-white tracking-tight">CB</div>
-                <span class="text-lg font-semibold text-white tracking-tight">Cognitive Bias Hub</span>
-            </div>
-            <div class="flex gap-6 text-sm font-medium text-slate-200">
-                <a href="bias-learning-hub.html" class="hover:text-white transition-colors">Library</a>
-                <a href="dashboard.html" class="text-white border-b-2 border-white pb-1">Dashboard</a>
-                <a href="#" class="hover:text-white transition-colors opacity-50 cursor-not-allowed">Tools (Soon)</a>
-            </div>
-        </div>
-    </nav>
-
-    <div class="container mx-auto px-6 py-14 relative">
-        <!-- Header -->
-        <div class="mb-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div>
-                <p class="text-sm uppercase tracking-[0.25em] text-slate-400">Learning hub dashboard</p>
-                <h1 class="text-4xl lg:text-5xl font-semibold text-white mt-3">Executive insight at a glance</h1>
-                <p class="text-slate-300 mt-4 max-w-2xl leading-relaxed">Curated signals to keep you immersed, motivated, and celebrating wins as you move through every cognitive bias.</p>
-            </div>
-            <div class="flex items-center gap-4">
-                <div class="text-right">
-                    <p class="text-xs uppercase tracking-wide text-slate-400">Consistency streak</p>
-                    <p class="text-3xl font-semibold text-white">7 days</p>
-                </div>
-                <div class="h-12 w-px bg-white/15"></div>
-                <button onclick="window.location.href='bias-learning-hub.html'" class="px-5 py-3 rounded-full bg-white text-slate-900 font-semibold shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 transition">Return to Library</button>
-            </div>
-        </div>
-
-        <!-- Main Stats Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            <div class="dashboard-shell p-6 rounded-2xl">
-                <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <div class="text-xs uppercase tracking-[0.2em] text-slate-400">Total Mastery</div>
-                        <div class="text-4xl font-semibold text-white mt-1" id="totalProgress">0%</div>
-                    </div>
-                    <div class="h-12 w-12 rounded-full bg-emerald-400/10 border border-emerald-300/30 flex items-center justify-center text-emerald-200 text-lg">◎</div>
-                </div>
-                <div class="h-1 w-full rounded-full bg-white/5 overflow-hidden">
-                    <div class="h-full bg-gradient-to-r from-emerald-400 to-emerald-300" style="width: 0%" id="totalBar"></div>
-                </div>
-                <p class="text-xs text-slate-400 mt-3">Progress across all 99 biases</p>
-            </div>
-
-            <div class="dashboard-shell p-6 rounded-2xl">
-                <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <div class="text-xs uppercase tracking-[0.2em] text-slate-400">Completed</div>
-                        <div class="text-4xl font-semibold text-emerald-200 mt-1" id="completedCount">0</div>
-                    </div>
-                    <div class="h-12 w-12 rounded-full bg-emerald-400/10 border border-emerald-300/30 flex items-center justify-center text-emerald-200 text-lg">✓</div>
-                </div>
-                <p class="text-sm text-slate-300">Biases analyzed</p>
-            </div>
-
-            <div class="dashboard-shell p-6 rounded-2xl">
-                <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <div class="text-xs uppercase tracking-[0.2em] text-slate-400">In Progress</div>
-                        <div class="text-4xl font-semibold text-amber-200 mt-1" id="inProgressCount">0</div>
-                    </div>
-                    <div class="h-12 w-12 rounded-full bg-amber-300/10 border border-amber-200/30 flex items-center justify-center text-amber-200 text-lg">↻</div>
-                </div>
-                <p class="text-sm text-slate-300">Active explorations</p>
-            </div>
-
-            <div class="dashboard-shell p-6 rounded-2xl">
-                <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <div class="text-xs uppercase tracking-[0.2em] text-slate-400">Quiz Avg</div>
-                        <div class="text-4xl font-semibold text-sky-100 mt-1" id="quizAverage">0%</div>
-                    </div>
-                    <div class="h-12 w-12 rounded-full bg-sky-300/10 border border-sky-200/30 flex items-center justify-center text-sky-100 text-lg">★</div>
-                </div>
-                <p class="text-sm text-slate-300">Retention rate</p>
-            </div>
-        </div>
-
-        <!-- Detailed Progress Section -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-            <!-- Recent Activity / Focus -->
-            <div class="lg:col-span-2 dashboard-shell rounded-2xl p-8">
-                <div class="flex items-center justify-between mb-6">
-                    <div>
-                        <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Momentum map</p>
-                        <h3 class="text-2xl font-semibold text-white">Strategic Focus Areas</h3>
-                    </div>
-                    <div class="flex gap-2 items-center text-sm text-slate-300">
-                        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-                        Live progress pulses
-                    </div>
-                </div>
-
-                <div class="space-y-6">
-                    <div>
-                        <div class="flex justify-between mb-2 text-sm">
-                            <span class="font-semibold text-white">Decision Making</span>
-                            <span class="text-slate-400" id="decisionProgress">0/0</span>
-                        </div>
-                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-emerald-400 to-emerald-200 w-0 transition-all duration-1000" id="decisionBar"></div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between mb-2 text-sm">
-                            <span class="font-semibold text-white">Social Dynamics</span>
-                            <span class="text-slate-400" id="socialProgress">0/0</span>
-                        </div>
-                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-sky-300 to-emerald-200 w-0 transition-all duration-1000" id="socialBar"></div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between mb-2 text-sm">
-                            <span class="font-semibold text-white">Memory & Recall</span>
-                            <span class="text-slate-400" id="memoryProgress">0/0</span>
-                        </div>
-                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-amber-300 to-orange-200 w-0 transition-all duration-1000" id="memoryBar"></div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between mb-2 text-sm">
-                            <span class="font-semibold text-white">Probability & Logic</span>
-                            <span class="text-slate-400" id="probProgress">0/0</span>
-                        </div>
-                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-indigo-200 to-sky-300 w-0 transition-all duration-1000" id="probBar"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quick Actions -->
-            <div class="dashboard-shell rounded-2xl p-8 bg-white/5 border border-white/10">
-                <p class="text-xs uppercase tracking-[0.2em] text-slate-300 mb-3">Actions</p>
-                <h3 class="text-2xl font-semibold text-white mb-4">Stay in flow</h3>
-                <p class="text-slate-300 mb-8 leading-relaxed">Reset your baseline, revisit the library, or pulse your focus without breaking momentum.</p>
-
-                <button onclick="resetProgress()" class="w-full py-3 px-4 bg-gradient-to-r from-rose-400 to-amber-300 text-slate-900 font-semibold rounded-xl transition hover:shadow-[0_15px_50px_rgba(242,143,143,0.35)] mb-3 flex items-center justify-center gap-2">
-                    <span>↺</span> Reset All Progress
-                </button>
-
-                <button onclick="window.location.href='bias-learning-hub.html'" class="w-full py-3 px-4 bg-white/10 text-white border border-white/15 hover:border-white/25 rounded-xl transition font-semibold flex items-center justify-center gap-2">
-                    <span>→</span> Return to Library
-                </button>
-
-                <div class="mt-8 h-px divider-glow"></div>
-                <p class="text-xs text-slate-400 mt-4">Tip: small daily reps build long-term bias immunity. Keep your streak alive.</p>
-            </div>
-        </div>
-    </div>
-
-    <script src="all-99-biases.js"></script>
-    <script>
-        // Load data
-        const progressData = JSON.parse(localStorage.getItem('biasProgress') || '{}');
-        const quizScores = JSON.parse(localStorage.getItem('quizScores') || '{}');
-
-        function calculateStats() {
-            const total = 99;
-            const completed = Object.values(progressData).filter(s => s === 'completed').length;
-            const inProgress = Object.values(progressData).filter(s => s === 'in-progress').length;
-            
-            const scores = Object.values(quizScores);
-            const avgScore = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : 0;
-
-            // Update DOM
-            const totalPercent = Math.round((completed/total)*100);
-            document.getElementById('totalProgress').textContent = totalPercent + '%';
-            document.getElementById('completedCount').textContent = completed;
-            document.getElementById('inProgressCount').textContent = inProgress;
-            document.getElementById('quizAverage').textContent = avgScore + '%';
-
-            const totalBar = document.getElementById('totalBar');
-            if (totalBar) totalBar.style.width = `${totalPercent}%`;
-
-            // Category Stats (Need bias data for this)
-            if (typeof all99CognitiveBiases !== 'undefined') {
-                updateCategoryStats(all99CognitiveBiases);
-            }
-        }
-
-        function updateCategoryStats(biases) {
-            const categories = {
-                'decision-making': { total: 0, completed: 0, elId: 'decision' },
-                'social': { total: 0, completed: 0, elId: 'social' },
-                'memory': { total: 0, completed: 0, elId: 'memory' },
-                'probability': { total: 0, completed: 0, elId: 'prob' }
-            };
-
-            function getCat(id) {
-                if (id <= 25) return 'decision-making';
-                if (id <= 50) return 'social';
-                if (id <= 75) return 'memory';
-                return 'probability';
-            }
-
-            biases.forEach(bias => {
-                const cat = getCat(bias.id);
-                const category = categories[cat];
-                category.total += 1;
-                const status = progressData[bias.id];
-                if (status === 'completed') {
-                    category.completed += 1;
-                }
-            });
-
-            Object.values(categories).forEach(category => {
-                const percent = category.total ? Math.round((category.completed / category.total) * 100) : 0;
-                const progressEl = document.getElementById(`${category.elId}Progress`);
-                const barEl = document.getElementById(`${category.elId}Bar`);
-                if (progressEl) progressEl.textContent = `${category.completed}/${category.total}`;
-                if (barEl) barEl.style.width = `${percent}%`;
-            });
-        }
-
-        function resetProgress() {
-            if(confirm('Reset all progress?')) {
-                localStorage.clear();
-                location.reload();
-            }
-        }
-
-        // Init
-        calculateStats();
-    </script>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top ">
+    <a class="name" href="./">Errata</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
+    <button class="nr" type="button" data-jump>Search</button>
+    <button class="nr far" type="button" data-open-key>AI key</button>
+</header>
+<main id="main">
+    <section class="band" style="padding-top:24px"><h1>My plan</h1><p class="sub" id="mine-empty">Nothing here yet. Open a bias, press “Add to my plan”, and count each time you catch it in real life. Two or three at a time is plenty.</p><ul class="mine" id="mine"></ul></section>
+    <section class="prog"><h2 id="pct">0 of 99</h2><div><p id="line"></p><div class="acts"><a class="btn" id="next-up" href="bias-1.html">Start with the first</a></div></div></section>
+    <div class="mini" id="mini"></div>
+    <section class="band cols">
+        <div><h2>By kind of mistake</h2><div class="bars" id="bars"></div></div>
+        <div><h2>Try again</h2><div class="again" id="again"></div></div>
+    </section>
+    <section class="band" style="padding-top:0"><p style="margin-bottom:16px">Progress is stored in this browser only.</p><button class="btn line" type="button" id="reset">Reset my progress</button></section>
+</main>
+<footer class="foot">
+    <div><h2>You’ll fall for them again tomorrow.</h2>
+    <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
+    <ul>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
+        <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
+        <li><button type="button" data-open-key>AI key</button></li>
+        <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
+    </ul>
+</footer>
+<script type="application/json" id="plans">{"1":["someone’s success story makes me want to copy them","I’ll ask how many people did the same thing and failed."],"2":["an ad or brochure shows me impressive people","I’ll ask what they were like before they started."],"3":["I spot a pattern in a handful of events","I’ll wait for new data before I act on it."],"4":["I’m about to do something because everyone else is","I’ll say what I’d choose if I were the only one here."],"5":["I catch myself saying “but I’ve already put so much into it”","I’ll ask whether I’d start this today."],"6":["I feel I owe someone after a favour I didn’t ask for","I’ll thank them and judge the request on its own."],"7":["I feel pleased that something confirms my view","I’ll look for one good argument against it."],"8":["I hear a claim that sounds right","I’ll ask what result would show it’s false."],"9":["I’m about to agree because of someone’s title","I’ll ask one question about their reasons."],"10":["something looks like a bargain","I’ll cover the old price and ask what it’s worth to me."],"11":["an example jumps to mind straight away","I’ll ask what the numbers say before I believe it."],"12":["someone tells me it must get worse before it gets better","I’ll ask for a milestone and a date."],"13":["an explanation feels neat and complete","I’ll take out the “because” and look at the bare facts."],"14":["I hear myself say “I knew it”","I’ll ask where I wrote it down."],"15":["I say “definitely”","I’ll swap it for a percentage."],"16":["someone sounds very fluent","I’ll ask a question they can’t have rehearsed."],"17":["I’m worrying about how something will turn out","I’ll write down what part is mine, and do only that."],"18":["someone’s behaviour puzzles me","I’ll ask what they’re being rewarded for."],"19":["something improves right after I step in","I’ll ask if it was at its worst when I started."],"20":["I’m judging a decision","I’ll write what was known at the time before I look at the result."],"21":["I have more than five options","I’ll write my three must-haves and cut to three."],"22":["I really like the person who’s selling to me","I’ll sleep on it before I say yes."],"23":["I’m about to turn down a fair offer for something I own","I’ll ask whether I’d buy it at that price."],"24":["something feels too unlikely to be chance","I’ll count how many chances it had to happen."],"25":["a group agrees too easily","I’ll ask what we’re not saying."],"26":["a possibility scares or excites me","I’ll put a number on how likely it is."],"27":["a countdown or “last one” makes me hurry","I’ll wait a day."],"28":["a description fits perfectly","I’ll first ask how common that thing is."],"29":["I think something is due","I’ll ask whether the last result can affect the next one."],"30":["I’m about to talk about a price","I’ll write down my own number first."],"31":["I say “it’s always been fine”","I’ll ask what one bad day would cost me."],"32":["I say no because I might lose something","I’ll ask if I’d take this bet ten times over."],"33":["a task belongs to all of us","I’ll ask who exactly is doing it, and by when."],"34":["I hear “only a few percent a year”","I’ll divide 70 by it to get the doubling time."],"35":["I’m bidding against other people","I’ll stop at the number I wrote down before it began."],"36":["I think “what a … person”","I’ll come up with two things about their situation that could explain it."],"37":["I think that one thing caused another","I’ll name a third thing that could cause both."],"38":["someone impresses me in one way","I’ll score the other things separately before I decide."],"39":["I admire a result","I’ll picture the same choice made a hundred times."],"40":["someone tells me what will happen","I’ll ask how often they’ve been right."],"41":["a story convinces me with details","I’ll count how many things have to be true."],"42":["a number makes me feel good or bad","I’ll say it the other way round."],"43":["I feel I have to do something right now","I’ll ask what happens if I wait until tomorrow."],"44":["I’m leaving something alone because acting feels risky","I’ll write what happens if I do nothing for a year."],"45":["I explain a failure","I’ll start with the part that was mine."],"46":["I think “I’ll be happy when …”","I’ll ask how I felt six months after the last “when”."],"47":["I hear “most people say”","I’ll ask who they asked and who didn’t reply."],"48":["I dislike someone after they bring bad news","I’ll thank them and deal with the news."],"49":["I succeed at something new","I’ll repeat it small before I go big."],"50":["I start explaining why it’s actually better this way","I’ll ask if I thought so yesterday."],"51":["I say “I’ll start on Monday”","I’ll do two minutes of it now."],"52":["I hear a “because”","I’ll repeat the reason in my head and see if it explains anything."],"53":["I think “whatever, just pick one”","I’ll stop and decide tomorrow."],"54":["an object’s past puts me off or draws me in","I’ll ask what’s physically different about it."],"55":["I hear an average","I’ll ask for the highest, the lowest and the middle."],"56":["someone does something out of good will","I’ll thank them personally instead of paying them."],"57":["I don’t understand something","I’ll ask for an example before I assume I’m the problem."],"58":["several averages go up at once","I’ll ask if somebody moved the boundaries."],"59":["I want to look up one more thing","I’ll say what I’d do differently after each possible answer."],"60":["I’m defending something I worked hard on","I’ll ask what I’d say if a stranger showed it to me."],"61":["a result surprises me","I’ll ask how many cases it’s based on."],"62":["I’m looking forward to something","I’ll turn down my expectations a notch and enjoy the difference."],"63":["an answer feels obvious","I’ll put it back into the question and see if it fits."],"64":["a description of me feels spot on","I’ll check whether it would suit most people."],"65":["I want to help","I’ll ask what they need most before I choose what to give."],"66":["I have a strong feeling about something","I’ll write one risk and one benefit before I decide."],"67":["I’m sure why I did something","I’ll check whether my behaviour fits that reason."],"68":["I say “I’ll keep that option open”","I’ll name what it costs me to keep it."],"69":["I want something because it’s new","I’ll wait a month."],"70":["I’m about to repeat a fact","I’ll try to remember where I got it."],"71":["someone presents me with one option","I’ll add at least two more, including doing nothing."],"72":["I hesitate to help someone","I’ll ask if I’m afraid they’ll outshine me."],"73":["I’m comparing several people or things","I’ll write a score after each one."],"74":["I want to reject someone’s idea","I’ll first say what’s good about it."],"75":["a plan depends on nothing going wrong","I’ll ask if I’d survive it going very wrong."],"76":["I’m stuck with something at home","I’ll ask how I’d handle it at work, and the other way round."],"77":["I say “everybody knows” or “obviously”","I’ll check with one person who isn’t like me."],"78":["I’d swear that’s how it was","I’ll look for something written down at the time."],"79":["I say “they” about a group","I’ll think of one person in it by name."],"80":["I turn something down because I don’t know enough","I’ll do one small thing to find out more."],"81":["a box is already ticked","I’ll untick it and see if I’d tick it myself."],"82":["I’m choosing what would be easiest to forgive","I’ll ask what I’d choose if nobody ever found out how it went."],"83":["one thing jumps out at me","I’ll look for two boring causes."],"84":["I get money I didn’t expect","I’ll wait two weeks before spending it."],"85":["I push something to tomorrow for the second time","I’ll do two minutes of it right away."],"86":["someone’s good news stings","I’ll write down exactly what I’d like to have too."],"87":["one story moves me","I’ll ask how many people it’s true for."],"88":["I’m concentrating hard on one thing","I’ll stop once and look at everything else."],"89":["someone needs my approval","I’ll ask how similar projects really went."],"90":["I’ve gone over the same thing three times","I’ll stop and pick."],"91":["I say how long something will take","I’ll look at how long it took last time."],"92":["I reach for my usual solution","I’ll ask what someone from another field would do."],"93":["a task keeps coming back into my head","I’ll write down the next step, with a time."],"94":["I put a success down to talent","I’ll ask whether they could do it again."],"95":["I read a list of advantages","I’ll ask what I’d expect to find and don’t."],"96":["I see impressive examples","I’ll ask how many they had to choose from."],"97":["I say “it’s because of …”","I’ll add “and also” three times."],"98":["I see results for “people who completed it”","I’ll ask about everyone who started."],"99":["I reach for the news out of habit","I’ll ask what I’d do differently after reading it."]}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/progress.js?v=78521051"></script>
 </body>
 </html>
