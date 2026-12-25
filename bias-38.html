@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-memory" data-bias-id="38">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#86ceef">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>One shining quality lights up everything around it. Look at each part separately.</h2></section>
+<section class="band cols how">
     <div><h2>One trait colours everything</h2><p>Our impressions are not built trait by trait; one salient feature shines over the rest. Attractive people are judged more intelligent and honest; successful companies are assumed to have brilliant strategy, culture and leadership. The halo can also work in reverse: one flaw darkens everything.</p></div>
     <aside><h3>From the research</h3><p>Rosenzweig’s ‘The Halo Effect’ (2007) argues that many management bestsellers infer causes from performance — so their lessons reflect the halo of results, not genuine drivers.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Dating</h3><p>They’re gorgeous, so they must be kind.</p><p class="move"><b>Do this</b>Watch how they treat the waiter.</p></div><div><h3>Shopping</h3><p>It’s a beautiful website, so it’s a solid company.</p><p class="move"><b>Do this</b>Check the returns policy and the bad reviews.</p></div><div><h3>School</h3><p>The teacher thinks your charming child is working hard.</p><p class="move"><b>Do this</b>Ask to see the work itself.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If someone impresses me in one way, <b>I’ll score the other things separately before I decide.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">What do I really know, apart from the thing I like?</p></div><div><h3>Try this week</h3><p>Take someone you admire and someone you don’t. Write down one real weakness and one real strength for each.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Psychologist Edward Thorndike named the effect in 1920 after finding that officers who rated soldiers highly on physique also rated them highly on intelligence and loyalty. Phil Rosenzweig showed how business writers praised Cisco’s culture and strategy during its boom — and blamed the same traits when it crashed.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Assess each attribute separately, with its own evidence.</li><li>In evaluations, score criteria independently and in a fixed order.</li><li>Be sceptical of explanations of company success that only appear after the success.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether your positive judgement on one dimension is driving judgements on others for which you have no direct evidence.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>First impressions sometimes hold up. Treat them as a question to check, not an answer.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>The halo spreads from one trait to the rest. Liking bias is about how they make you feel.</p><a class="near g-social" href="bias-22.html"><img src="images/biases/thumbs/22.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Liking Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>When a company’s profits fall, articles suddenly describe its once-praised culture as ‘complacent’. Which bias explains this flip?</b></p><p>Halo effect — performance colours judgements of culture and strategy. The same culture is described differently depending on results; the halo of performance shapes the assessment.</p></li><li><p><b>What is the best way to reduce the halo effect when grading essays?</b></p><p>Grade one criterion across all essays before moving to the next. Scoring criteria separately prevents a strong impression on one dimension from spilling over to others.</p></li><li><p><b>An attractive defendant receives a lighter sentence. Which bias is most likely at work?</b></p><p>Halo effect. Physical attractiveness creates a positive halo that influences judgements of guilt and character.</p></li></ol></noscript>
@@ -58,7 +71,7 @@
     <figure id="out"><span>Your picture will appear here.</span></figure>
 </div></section>
 <form class="dock" id="dock"><label class="sr-only" for="dock-in">Ask the mentor</label><input type="text" id="dock-in" placeholder="Ask the mentor about this" autocomplete="off"><button class="btn">Ask</button></form>
-<nav class="next" aria-label="More biases"><a class="tile g-probability" style="--hero:var(--gd)" href="bias-37.html"><span>Previous</span><b>False Causality</b></a><a class="tile g-probability" style="--hero:#a2da98" href="bias-39.html"><img src="images/biases/thumbs/39.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Alternative Paths</b></a></nav>
+<nav class="next" aria-label="More biases"><a class="tile g-probability" style="--hero:var(--gd)" href="bias-37.html"><img src="images/biases/drawn/37.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>False Causality</b></a><a class="tile g-probability" style="--hero:#a2da98" href="bias-39.html"><img src="images/biases/thumbs/39.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Alternative Paths</b></a></nav>
 </main>
 <aside class="mentor" id="mentor" hidden aria-label="Mentor">
     <header><b>Halo Effect</b><button type="button" id="fresh">Start over</button><button type="button" id="shut">Close</button></header>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":38,"title":"Halo Effect","category":"memory","quiz":[{"q":"When a company’s profits fall, articles suddenly describe its once-praised culture as ‘complacent’. Which bias explains this flip?","options":["Survivorship bias","Reciprocity","Anchoring","Halo effect — performance colours judgements of culture and strategy"],"answer":3,"why":"The same culture is described differently depending on results; the halo of performance shapes the assessment."},{"q":"What is the best way to reduce the halo effect when grading essays?","options":["Grade all criteria at once for each essay","Read the author’s name first","Grade quickly","Grade one criterion across all essays before moving to the next"],"answer":3,"why":"Scoring criteria separately prevents a strong impression on one dimension from spilling over to others."},{"q":"An attractive defendant receives a lighter sentence. Which bias is most likely at work?","options":["Overconfidence","Gambler’s fallacy","Halo effect","Contrast effect"],"answer":2,"why":"Physical attractiveness creates a positive halo that influences judgements of guilt and character."}],"probes":["Whom do I over-rate because of one trait?","How does the halo effect distort business books?","How should interview panels avoid halos?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":38,"title":"Halo Effect","category":"memory","quiz":[{"q":"When a company’s profits fall, articles suddenly describe its once-praised culture as ‘complacent’. Which bias explains this flip?","options":["Survivorship bias","Reciprocity","Anchoring","Halo effect — performance colours judgements of culture and strategy"],"answer":3,"why":"The same culture is described differently depending on results; the halo of performance shapes the assessment."},{"q":"What is the best way to reduce the halo effect when grading essays?","options":["Grade all criteria at once for each essay","Read the author’s name first","Grade quickly","Grade one criterion across all essays before moving to the next"],"answer":3,"why":"Scoring criteria separately prevents a strong impression on one dimension from spilling over to others."},{"q":"An attractive defendant receives a lighter sentence. Which bias is most likely at work?","options":["Overconfidence","Gambler’s fallacy","Halo effect","Contrast effect"],"answer":2,"why":"Physical attractiveness creates a positive halo that influences judgements of guilt and character."}],"probes":["Whom do I over-rate because of one trait?","How does the halo effect distort business books?","How should interview panels avoid halos?"],"when":"someone impresses me in one way","then":"I’ll score the other things separately before I decide."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

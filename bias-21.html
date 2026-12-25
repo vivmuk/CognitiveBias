@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="21">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#fcbb1e">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Decide what “good enough” means first, then take the first thing that fits.</h2></section>
+<section class="band cols how">
     <div><h2>When more is less</h2><p>Choice is good in moderation. But every extra option adds comparison effort, raises our expectations and multiplies the alternatives we can regret. Faced with too many, we freeze, default to something arbitrary, or decide and then wonder whether one of the others would have been better.</p></div>
     <aside><h3>From the research</h3><p>Barry Schwartz distinguishes ‘maximisers’, who seek the best option, from ‘satisficers’, who accept good enough; maximisers often achieve objectively better outcomes but report lower satisfaction.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Evenings</h3><p>You scroll through films for forty minutes and watch none.</p><p class="move"><b>Do this</b>Each person names one. Toss a coin.</p></div><div><h3>Shopping</h3><p>You compare twenty-three pairs of headphones.</p><p class="move"><b>Do this</b>Write three must-haves and a budget. Buy the first pair that meets them.</p></div><div><h3>Dating</h3><p>There might always be someone better one swipe away.</p><p class="move"><b>Do this</b>Get to know one person properly before looking at the next.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I have more than five options, <b>I’ll write my three must-haves and cut to three.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Will this difference matter in a month?</p></div><div><h3>Try this week</h3><p>Make every small choice in under a minute for one day: lunch, socks, film. Notice how few you regret.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In a well-known study by Sheena Iyengar and Mark Lepper (2000), a supermarket tasting table with 24 jams attracted more visitors, but only about 3% bought; with 6 jams, about 30% did. Later meta-analyses show the effect varies a lot by context, but it is strongest when options are hard to compare.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Define your must-have criteria before looking at options.</li><li>Aim for ‘good enough’ (satisficing) rather than the best possible.</li><li>Limit the set: shortlist three, then decide.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Notice when you keep researching without converging, or when you feel worse about a choice the more alternatives you saw.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>For a home, a partner or a career, looking around first is worth it. Then stop looking.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Too many options make choosing hard. Being unable to close doors is refusing to choose at all.</p><a class="near g-decision" href="bias-68.html"><img src="images/biases/thumbs/68.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Inability to Close Doors</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In the jam study, what happened at the table with 24 jams compared with 6?</b></p><p>More visitors but a far smaller share of them bought. The large display attracted attention but deterred decisions — about 3% versus 30% conversion.</p></li><li><p><b>A company offers employees 60 retirement funds instead of 10. What effect would choice-overload research predict?</b></p><p>Lower participation and more people sticking with defaults or not enrolling. Studies of retirement plans found participation fell as the number of funds rose; complexity deters action.</p></li><li><p><b>Which strategy best protects against the paradox of choice when buying a laptop?</b></p><p>Set three must-have criteria and buy the first model that meets them. Satisficing with predefined criteria cuts comparison costs and later regret.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":21,"title":"The Paradox of Choice","category":"decision","quiz":[{"q":"In the jam study, what happened at the table with 24 jams compared with 6?","options":["Fewer visitors and fewer purchases","The same number of purchases","More visitors but a far smaller share of them bought","More purchases of expensive jams"],"answer":2,"why":"The large display attracted attention but deterred decisions — about 3% versus 30% conversion."},{"q":"A company offers employees 60 retirement funds instead of 10. What effect would choice-overload research predict?","options":["No change","More people picking the riskiest fund","Lower participation and more people sticking with defaults or not enrolling","Higher participation and better diversification"],"answer":2,"why":"Studies of retirement plans found participation fell as the number of funds rose; complexity deters action."},{"q":"Which strategy best protects against the paradox of choice when buying a laptop?","options":["Ask ten friends","Set three must-have criteria and buy the first model that meets them","Wait for next year’s models","Read every review available"],"answer":1,"why":"Satisficing with predefined criteria cuts comparison costs and later regret."}],"probes":["Am I a maximiser or a satisficer?","Where should my product offer fewer options?","What do meta-analyses say about choice overload?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":21,"title":"The Paradox of Choice","category":"decision","quiz":[{"q":"In the jam study, what happened at the table with 24 jams compared with 6?","options":["Fewer visitors and fewer purchases","The same number of purchases","More visitors but a far smaller share of them bought","More purchases of expensive jams"],"answer":2,"why":"The large display attracted attention but deterred decisions — about 3% versus 30% conversion."},{"q":"A company offers employees 60 retirement funds instead of 10. What effect would choice-overload research predict?","options":["No change","More people picking the riskiest fund","Lower participation and more people sticking with defaults or not enrolling","Higher participation and better diversification"],"answer":2,"why":"Studies of retirement plans found participation fell as the number of funds rose; complexity deters action."},{"q":"Which strategy best protects against the paradox of choice when buying a laptop?","options":["Ask ten friends","Set three must-have criteria and buy the first model that meets them","Wait for next year’s models","Read every review available"],"answer":1,"why":"Satisficing with predefined criteria cuts comparison costs and later regret."}],"probes":["Am I a maximiser or a satisficer?","Where should my product offer fewer options?","What do meta-analyses say about choice overload?"],"when":"I have more than five options","then":"I’ll write my three must-haves and cut to three."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

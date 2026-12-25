@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="72">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:10;--hero:#fe855a">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Help people who might overtake you. You’ll be glad to know them.</h2></section>
+<section class="band cols how">
     <div><h2>Why we don’t hire people better than us</h2><p>Our status is relative, so others’ excellence can feel threatening. Managers avoid hiring stronger candidates; academics review rivals harshly. Short-term status protection leads to weaker teams and organisations over time.</p></div>
     <aside><h3>From the research</h3><p>Steve Jobs’ dictum to hire ‘A players’ reflected the idea that weaker managers protect their status by building weaker teams, which compounds over time.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>At work</h3><p>A younger colleague is better than you at something you’re proud of.</p><p class="move"><b>Do this</b>Say it in front of others, and ask them to show you.</p></div><div><h3>Friends</h3><p>A friend starts the same hobby and is soon better at it.</p><p class="move"><b>Do this</b>Ask for a lesson. The friendship is worth more than the ranking.</p></div><div><h3>Family</h3><p>Your sibling asks for advice on the thing you’re known for.</p><p class="move"><b>Do this</b>Tell them everything you know.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I hesitate to help someone, <b>I’ll ask if I’m afraid they’ll outshine me.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I recommend them if they worked somewhere else?</p></div><div><h3>Try this week</h3><p>Recommend or introduce one person who’s better than you at something you care about.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Garcia, Song and Tesser (2010) found that people in a position to recommend candidates were less likely to support someone who outperformed them on a dimension they valued. Guy Kawasaki noted that ‘A-players hire A-players; B-players hire C-players’.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Hire people better than you — and say so publicly.</li><li>Separate evaluation from your own status concerns, e.g. with panels.</li><li>Celebrate the success of people you helped.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>When evaluating someone who might surpass you, ask whether your assessment would be the same if they were in a different department.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Healthy competition can push you to improve. It turns sour when you’d rather hold them back than get better.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Envy is the feeling. Social comparison bias is what you do because of it.</p><a class="near g-social" href="bias-86.html"><img src="images/biases/thumbs/86.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Envy</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Garcia, Song and Tesser’s research, how did people treat candidates who outperformed them on a valued dimension?</b></p><p>Were less likely to recommend them. Social comparison concerns made people reluctant to promote potential rivals.</p></li><li><p><b>What does ‘A-players hire A-players; B-players hire C-players’ describe?</b></p><p>Status protection leading to weaker hires over time. Insecure managers avoid hiring people who might outshine them.</p></li><li><p><b>Which process best counters social comparison bias in hiring?</b></p><p>Independent panels with predefined criteria. Panels and criteria reduce the influence of any one person’s status worries.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":72,"title":"Social Comparison Bias","category":"social","quiz":[{"q":"In Garcia, Song and Tesser’s research, how did people treat candidates who outperformed them on a valued dimension?","options":["Treated them neutrally","Ignored the dimension","Supported them more","Were less likely to recommend them"],"answer":3,"why":"Social comparison concerns made people reluctant to promote potential rivals."},{"q":"What does ‘A-players hire A-players; B-players hire C-players’ describe?","options":["Salary structures","Recruiting costs","Status protection leading to weaker hires over time","Diversity programmes"],"answer":2,"why":"Insecure managers avoid hiring people who might outshine them."},{"q":"Which process best counters social comparison bias in hiring?","options":["Asking the candidate’s peers","The manager decides alone","Independent panels with predefined criteria","Hiring the cheapest candidate"],"answer":2,"why":"Panels and criteria reduce the influence of any one person’s status worries."}],"probes":["Am I holding back someone who could outshine me?","How can organisations reward hiring strong people?","What is self-evaluation maintenance theory?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":72,"title":"Social Comparison Bias","category":"social","quiz":[{"q":"In Garcia, Song and Tesser’s research, how did people treat candidates who outperformed them on a valued dimension?","options":["Treated them neutrally","Ignored the dimension","Supported them more","Were less likely to recommend them"],"answer":3,"why":"Social comparison concerns made people reluctant to promote potential rivals."},{"q":"What does ‘A-players hire A-players; B-players hire C-players’ describe?","options":["Salary structures","Recruiting costs","Status protection leading to weaker hires over time","Diversity programmes"],"answer":2,"why":"Insecure managers avoid hiring people who might outshine them."},{"q":"Which process best counters social comparison bias in hiring?","options":["Asking the candidate’s peers","The manager decides alone","Independent panels with predefined criteria","Hiring the cheapest candidate"],"answer":2,"why":"Panels and criteria reduce the influence of any one person’s status worries."}],"probes":["Am I holding back someone who could outshine me?","How can organisations reward hiring strong people?","What is self-evaluation maintenance theory?"],"when":"I hesitate to help someone","then":"I’ll ask if I’m afraid they’ll outshine me."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="7">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:12;--hero:#fbb927">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 <section id="try"><div class="intro"><h2>Can you crack the rule?</h2></div><div id="lab"></div></section>
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Look for what would prove you wrong. That’s where you learn something.</h2></section>
+<section class="band cols how">
     <div><h2>Seeing what we already believe</h2><p>Confirmation bias is the mother of all misconceptions. Evidence that supports our view feels clear and important; evidence against it feels like an exception or noise. Over time we build an ever more confident belief on a foundation of carefully selected support, and disconfirming facts quietly vanish from memory.</p></div>
     <aside><h3>From the research</h3><p>In Peter Wason’s 2-4-6 task (1960), participants tried to discover a number rule and overwhelmingly tested sequences that would confirm their hypothesis rather than ones that could refute it — so most never found the simple true rule (‘any ascending numbers’).</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Relationships</h3><p>You’ve decided your partner is careless, so you only notice the dishes left out.</p><p class="move"><b>Do this</b>For three days, note every considerate thing they do.</p></div><div><h3>Shopping</h3><p>You already want the car, so you read only the glowing reviews.</p><p class="move"><b>Do this</b>Search for “problems with” plus the model and read ten of those.</p></div><div><h3>Health</h3><p>You search “does cutting gluten help” and find that yes, it does.</p><p class="move"><b>Do this</b>Also search “no benefit from cutting gluten” and compare who’s behind each.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I feel pleased that something confirms my view, <b>I’ll look for one good argument against it.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">What would I expect to see if I were wrong?</p></div><div><h3>Try this week</h3><p>Take one firm opinion. Write the strongest case against it in five sentences, good enough that someone who holds that view would agree with it.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>A company launches a strategy and later reports every success as proof the strategy works, while explaining away every failure as ‘special circumstances’. Charles Darwin knew this danger: he made a rule of writing down immediately any observation that contradicted his theory, because those were the ones he would forget.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Write down what evidence would prove you wrong — before you look.</li><li>Keep a log of disconfirming facts, as Darwin did.</li><li>Ask someone who disagrees to make the strongest case against you.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>When you encounter an ‘exception’, ask whether it would count as evidence if it supported you. Notice how quickly you accept confirming news and how hard you scrutinise the rest.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>You don’t have to reopen settled questions every day. Save this for beliefs that cost you something if they’re wrong.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>This is about how you filter facts. Part II is about vague claims that nothing can disprove.</p><a class="near g-decision" href="bias-8.html"><img src="images/biases/drawn/8.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Confirmation Bias II</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Wason’s 2-4-6 task you suspect the rule is ‘even numbers increasing by 2’. Which test triple is most informative?</b></p><p>1-7-19. Only a sequence that violates your hypothesis can refute it. 1-7-19 would reveal that the real rule (any ascending numbers) is broader than you assumed.</p></li><li><p><b>A manager believes a new hire is lazy. Over three months she notices two late arrivals and ignores 40 on-time days. What should she do first?</b></p><p>Collect a full attendance record, not just memorable incidents. Selective attention to confirming instances is the bias. A complete record replaces memory’s filtered sample.</p></li><li><p><b>Which habit did Darwin use against confirmation bias?</b></p><p>He wrote down contradictory observations immediately. Darwin noted that disconfirming facts slip from memory far faster than confirming ones, so he recorded them at once.</p></li></ol></noscript>
@@ -58,7 +71,7 @@
     <figure id="out"><span>Your picture will appear here.</span></figure>
 </div></section>
 <form class="dock" id="dock"><label class="sr-only" for="dock-in">Ask the mentor</label><input type="text" id="dock-in" placeholder="Ask the mentor about this" autocomplete="off"><button class="btn">Ask</button></form>
-<nav class="next" aria-label="More biases"><a class="tile g-social" style="--hero:#fe7e53" href="bias-6.html"><img src="images/biases/thumbs/6.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Reciprocity</b></a><a class="tile g-decision" style="--hero:var(--gd)" href="bias-8.html"><span>Next</span><b>Confirmation Bias II</b></a></nav>
+<nav class="next" aria-label="More biases"><a class="tile g-social" style="--hero:#fe7e53" href="bias-6.html"><img src="images/biases/thumbs/6.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Reciprocity</b></a><a class="tile g-decision" style="--hero:var(--gd)" href="bias-8.html"><img src="images/biases/drawn/8.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Confirmation Bias II</b></a></nav>
 </main>
 <aside class="mentor" id="mentor" hidden aria-label="Mentor">
     <header><b>Confirmation Bias I</b><button type="button" id="fresh">Start over</button><button type="button" id="shut">Close</button></header>
@@ -69,17 +82,18 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":7,"title":"Confirmation Bias I","category":"decision","quiz":[{"q":"In Wason’s 2-4-6 task you suspect the rule is ‘even numbers increasing by 2’. Which test triple is most informative?","options":["20-22-24","1-7-19","100-102-104","8-10-12"],"answer":1,"why":"Only a sequence that violates your hypothesis can refute it. 1-7-19 would reveal that the real rule (any ascending numbers) is broader than you assumed."},{"q":"A manager believes a new hire is lazy. Over three months she notices two late arrivals and ignores 40 on-time days. What should she do first?","options":["Collect a full attendance record, not just memorable incidents","Ask colleagues if they agree he is lazy","Discuss the late arrivals with HR","Give him a warning"],"answer":0,"why":"Selective attention to confirming instances is the bias. A complete record replaces memory’s filtered sample."},{"q":"Which habit did Darwin use against confirmation bias?","options":["He worked only with co-authors","He published as early as possible","He wrote down contradictory observations immediately","He avoided reading critics"],"answer":2,"why":"Darwin noted that disconfirming facts slip from memory far faster than confirming ones, so he recorded them at once."}],"probes":["What evidence would make me abandon my current strategy?","How does confirmation bias distort hiring?","How do I run a fair test of my own idea?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/lab.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":7,"title":"Confirmation Bias I","category":"decision","quiz":[{"q":"In Wason’s 2-4-6 task you suspect the rule is ‘even numbers increasing by 2’. Which test triple is most informative?","options":["20-22-24","1-7-19","100-102-104","8-10-12"],"answer":1,"why":"Only a sequence that violates your hypothesis can refute it. 1-7-19 would reveal that the real rule (any ascending numbers) is broader than you assumed."},{"q":"A manager believes a new hire is lazy. Over three months she notices two late arrivals and ignores 40 on-time days. What should she do first?","options":["Collect a full attendance record, not just memorable incidents","Ask colleagues if they agree he is lazy","Discuss the late arrivals with HR","Give him a warning"],"answer":0,"why":"Selective attention to confirming instances is the bias. A complete record replaces memory’s filtered sample."},{"q":"Which habit did Darwin use against confirmation bias?","options":["He worked only with co-authors","He published as early as possible","He wrote down contradictory observations immediately","He avoided reading critics"],"answer":2,"why":"Darwin noted that disconfirming facts slip from memory far faster than confirming ones, so he recorded them at once."}],"probes":["What evidence would make me abandon my current strategy?","How does confirmation bias distort hiring?","How do I run a fair test of my own idea?"],"when":"I feel pleased that something confirms my view","then":"I’ll look for one good argument against it."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/lab.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

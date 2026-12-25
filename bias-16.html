@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="16">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:9;--hero:#f9b41f">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Real experts know where their knowledge stops, and they’ll tell you.</h2></section>
+<section class="band cols how">
     <div><h2>Performing understanding</h2><p>Real knowledge comes from years of grappling with a subject; chauffeur knowledge is memorised talk. It is common among commentators, executives and anyone whose job is to sound knowledgeable. The tell is what happens when you leave the script: real experts can answer follow-up questions, admit the limits of their knowledge and explain things simply; chauffeurs cannot.</p></div>
     <aside><h3>From the research</h3><p>Warren Buffett’s ‘circle of competence’ captures the remedy: know the boundary of what you genuinely understand. Research on the ‘illusion of explanatory depth’ (Rozenblit &amp; Keil, 2002) shows people overrate how well they understand everyday mechanisms until asked to explain them step by step.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Hiring help</h3><p>The builder has a smooth answer for everything.</p><p class="move"><b>Do this</b>Ask about a job that went wrong and what caused it. Real experience has scars.</p></div><div><h3>Media</h3><p>A presenter explains the economy in ninety perfect seconds.</p><p class="move"><b>Do this</b>Remember that they’re good at presenting. Look up who wrote the analysis.</p></div><div><h3>You</h3><p>You’ve read one article and now you’re explaining it at dinner.</p><p class="move"><b>Do this</b>Try “I read one piece on this” as your opening line.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If someone sounds very fluent, <b>I’ll ask a question they can’t have rehearsed.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Do they know it, or can they just say it?</p></div><div><h3>Try this week</h3><p>Explain something you “know” to a ten-year-old, or write it for one. Mark the exact spot where you get stuck.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>A well-known anecdote tells of Max Planck’s chauffeur who had heard the physicist’s lecture so often that he offered to give it himself. He delivered it perfectly — until a professor asked a question, and the chauffeur replied that it was so simple his driver would answer it.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Probe with specific follow-up questions, not general ones.</li><li>Value people who say ‘I don’t know’ and draw the limits of their competence.</li><li>Apply the same test to yourself: can you explain it simply to a novice?</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask a second- and third-level ‘why’. Notice whether the speaker can step outside prepared material or only repeats it in new words.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>You need good presenters as well as experts. Just don’t ask the presenter to steer.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>A chauffeur repeats someone else’s knowledge well. Twaddle is when there’s no knowledge there at all.</p><a class="near g-social" href="bias-57.html"><img src="images/biases/thumbs/57.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Twaddle Tendency</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A CEO gives a fluent talk on AI strategy. What question would best distinguish real knowledge from chauffeur knowledge?</b></p><p>Walk me through how this model would fail on our data, and what you would do about it. A specific, off-script question about failure modes requires genuine understanding to answer.</p></li><li><p><b>In the ‘illusion of explanatory depth’ studies, what reduced people’s confidence in their understanding of a zipper or a toilet?</b></p><p>Being asked to write a step-by-step explanation of how it works. Attempting a detailed explanation exposed the gaps that fluent familiarity had hidden.</p></li><li><p><b>Which behaviour is the strongest signal of real expertise?</b></p><p>Clearly stating what they don’t know and where their knowledge ends. Real experts know the shape of their ignorance. Chauffeurs avoid admitting limits.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":16,"title":"Chauffeur Knowledge","category":"decision","quiz":[{"q":"A CEO gives a fluent talk on AI strategy. What question would best distinguish real knowledge from chauffeur knowledge?","options":["Which conference did you attend last?","Walk me through how this model would fail on our data, and what you would do about it","Do you believe in AI?","How many years have you been CEO?"],"answer":1,"why":"A specific, off-script question about failure modes requires genuine understanding to answer."},{"q":"In the ‘illusion of explanatory depth’ studies, what reduced people’s confidence in their understanding of a zipper or a toilet?","options":["Being told experts disagreed","Being asked to write a step-by-step explanation of how it works","Seeing a diagram","Being paid for accuracy"],"answer":1,"why":"Attempting a detailed explanation exposed the gaps that fluent familiarity had hidden."},{"q":"Which behaviour is the strongest signal of real expertise?","options":["Clearly stating what they don’t know and where their knowledge ends","Having many media appearances","Using a lot of technical vocabulary","Speaking quickly and confidently"],"answer":0,"why":"Real experts know the shape of their ignorance. Chauffeurs avoid admitting limits."}],"probes":["Where might I be running on chauffeur knowledge?","How do I interview for real expertise?","What is the illusion of explanatory depth?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":16,"title":"Chauffeur Knowledge","category":"decision","quiz":[{"q":"A CEO gives a fluent talk on AI strategy. What question would best distinguish real knowledge from chauffeur knowledge?","options":["Which conference did you attend last?","Walk me through how this model would fail on our data, and what you would do about it","Do you believe in AI?","How many years have you been CEO?"],"answer":1,"why":"A specific, off-script question about failure modes requires genuine understanding to answer."},{"q":"In the ‘illusion of explanatory depth’ studies, what reduced people’s confidence in their understanding of a zipper or a toilet?","options":["Being told experts disagreed","Being asked to write a step-by-step explanation of how it works","Seeing a diagram","Being paid for accuracy"],"answer":1,"why":"Attempting a detailed explanation exposed the gaps that fluent familiarity had hidden."},{"q":"Which behaviour is the strongest signal of real expertise?","options":["Clearly stating what they don’t know and where their knowledge ends","Having many media appearances","Using a lot of technical vocabulary","Speaking quickly and confidently"],"answer":0,"why":"Real experts know the shape of their ignorance. Chauffeurs avoid admitting limits."}],"probes":["Where might I be running on chauffeur knowledge?","How do I interview for real expertise?","What is the illusion of explanatory depth?"],"when":"someone sounds very fluent","then":"I’ll ask a question they can’t have rehearsed."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

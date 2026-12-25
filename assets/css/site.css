@@ -125,7 +125,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--ink); cursor:
 .ch h1 { font-size: clamp(32px, min(8.2vw, calc(50vw / (var(--len) * .74))), 104px); line-height: .98; margin-bottom: 24px; }
 .ch .copy p { font-size: clamp(19px, 1.75vw, 25px); line-height: 1.4; max-width: 29em; } .ch .copy .acts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
 .ch .pic { position: relative; min-height: 420px; } .ch .pic img { position: absolute; inset: 0 0 0 -8%; width: 108%; max-width: none; height: 100%; object-fit: cover; mask: linear-gradient(90deg, #0000, #000 22%), linear-gradient(#0000, #000 14%); mask-composite: intersect; }
-@media (max-width: 860px) { .ch .in { grid-template-columns: 1fr; } .ch .copy { padding: 8px var(--pad) 0; } .ch h1 { font-size: clamp(30px, calc((100vw - 32px) / (var(--len) * .74)), 64px); } .ch .pic { height: 110vw; max-height: 560px; } .ch .pic img { inset: 0; width: 100%; mask: linear-gradient(#0000, #000 22%); } }
+@media (max-width: 860px) { .ch .in { grid-template-columns: 1fr; } .ch .copy { padding: 8px var(--pad) 0; } .ch h1 { font-size: clamp(30px, calc((100vw - 32px) / (var(--len) * .82)), 60px); } .ch .pic { height: 110vw; max-height: 560px; } .ch .pic img { inset: 0; width: 100%; mask: linear-gradient(#0000, #000 22%); } }
 .band { padding: clamp(56px, 8vw, 120px) var(--pad); }
 .cols { display: grid; grid-template-columns: 3fr 2fr; gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
 .how p { font-size: clamp(21px, 2vw, 29px); line-height: 1.42; } .how h2 { margin-bottom: 28px; } .how aside { border-top: 6px solid var(--gd); padding-top: 16px; } .how aside h3 { margin-bottom: 8px; } .how aside p { font-size: 17px; line-height: 1.55; }
@@ -173,6 +173,21 @@ dialog { border: 0; padding: 32px; width: min(560px, calc(100% - 32px)); backgro
 @media (max-width: 760px) { .foot { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 @media print { .top, .foot, .dock, .mentor, .quiz, .own, .lab, .next { display: none; } }
-/* Until a picture exists: nested squares, after Josef Albers */
-.pic:empty::before, .tile.bare::before { content: ''; position: absolute; width: 58%; aspect-ratio: 1; left: 21%; top: 32%; background: #fff5; box-shadow: inset 0 0 0 2.2em #fff3, inset 0 0 0 4.4em #e0240c; } .pic:empty::before { top: 14%; left: 14%; box-shadow: inset 0 0 0 5em #fff3, inset 0 0 0 10em #e0240c; }
 .dock { transition: transform .25s, visibility .25s; } .dock.away { transform: translateY(140%); visibility: hidden; }
+
+/* landing */
+.lead { padding: 14px var(--pad) 26px; display: grid; grid-template-columns: 2fr 3fr; gap: 20px clamp(32px, 6vw, 96px); align-items: end; } .lead h1 { font-size: clamp(32px, 4vw, 58px); } .lead label { display: block; font-weight: 600; font-size: 18px; margin-bottom: 10px; } .lead form div { display: flex; gap: 10px; } .lead .btn { flex: none; }
+.found ul { display: grid; grid-template-columns: repeat(3, 1fr); } .found li { background: var(--gd); color: var(--k); } .found a { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; height: 100%; padding: 14px 24px 14px 0; text-decoration: none; line-height: 1.4; } .found a:hover b { text-decoration: underline; } .found img { width: 110px; height: 138px; object-fit: cover; } .found b { display: block; font: 400 21px/1.1 var(--wide); margin-bottom: 8px; } .found p { padding: 0 var(--pad) 20px; font-weight: 600; }
+@media (max-width: 860px) { .lead, .found ul { grid-template-columns: 1fr; } } @media (max-width: 520px) { .lead form div { display: grid; } }
+
+/* daily life */
+.key { background: #0d4a4f; color: #fff; } .key h2 { font-size: clamp(30px, 4.6vw, 72px); max-width: 20em; }
+.scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; } .scenes > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 0; background: var(--soft); } .scenes h3 { padding: 24px 24px 8px; } .scenes p { padding: 0 24px 24px; font-size: 18px; } .scenes .move { background: var(--gd); color: var(--k); padding: 20px 24px 26px; } .scenes .move b { display: block; margin-bottom: 4px; }
+.plan { display: grid; grid-template-columns: 3fr 2fr; } .plan .card { background: var(--k); color: #fff; padding: clamp(36px, 6vw, 88px) var(--pad); } .plan .card p { font: 600 clamp(23px, 2.7vw, 40px)/1.25 var(--text); font-stretch: 88%; margin: 24px 0 30px; } .plan .card p b { color: var(--gd); font-weight: 600; } .plan .btn { background: var(--gd); border-color: var(--gd); color: var(--k); } .plan :focus-visible { outline-color: #fff; }
+.plan .side { display: grid; grid-template-rows: auto 1fr; } .plan .side div { padding: clamp(28px, 4vw, 56px); } .plan .side div:first-child { background: var(--gd); color: var(--k); } .plan .side div + div { background: var(--soft); } .plan h3 { margin-bottom: 10px; } .plan .q { font: 400 clamp(22px, 2.2vw, 32px)/1.15 var(--wide); letter-spacing: -.01em; } .plan .side p { font-size: 18px; } .plan .side .q { font-size: clamp(22px, 2.2vw, 32px); }
+.sub { font-size: clamp(18px, 1.5vw, 21px); margin-top: 18px; max-width: 34em; } .life textarea { margin-bottom: 14px; }
+.near { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 18px; background: var(--gd); color: var(--k); text-decoration: none; margin-top: 24px; } .near img { width: 96px; height: 120px; object-fit: cover; } .near b { font: 400 22px/1.1 var(--wide); padding-right: 16px; } .near:hover b { text-decoration: underline; }
+.mine { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; margin-top: 30px; } .mine:empty { display: none; } .mine li { background: var(--gd); color: var(--k); padding: 26px; display: flex; flex-direction: column; gap: 12px; } .mine a { font: 400 23px/1.1 var(--wide); } .mine p { font-size: 19px; line-height: 1.4; margin-bottom: auto; } .mine .btn { background: var(--k); border-color: var(--k); color: #fff; } .mine .btn.line { background: none; color: var(--k); } .mine :focus-visible { outline-color: var(--k); }
+.prog h2 { font-size: clamp(40px, 6vw, 88px); }
+.ch .pic img[src$=".svg"] { object-fit: contain; mask: none; inset: 0; width: 100%; padding: 4% 6%; }
+@media (max-width: 860px) { .scenes, .plan { grid-template-columns: 1fr; } }

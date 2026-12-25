@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="9">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:9;--hero:#fc865a">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Respect the expert, and still ask how they know.</h2></section>
+<section class="band cols how">
     <div><h2>Deference to the uniform</h2><p>Deferring to authority saves effort and usually works, which is why it became automatic. But expertise is narrower than it looks, credentials are easily faked, and authority figures make mistakes like everyone else. Worse, a strong hierarchy makes subordinates stay silent precisely when they see an error.</p></div>
     <aside><h3>From the research</h3><p>Milgram found obedience fell sharply when the experimenter gave orders by telephone or when two experimenters disagreed — authority bias depends on the visible, unified presence of the authority.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Health</h3><p>The doctor recommends a treatment and you nod because they’re the doctor.</p><p class="move"><b>Do this</b>Ask three things: what are the benefits, what are the risks, and what happens if we wait?</p></div><div><h3>At work</h3><p>The boss’s idea has a hole in it and nobody mentions it.</p><p class="move"><b>Do this</b>Ask it as a question: “What happens if the supplier is late?”</p></div><div><h3>Media</h3><p>A famous physicist gives confident advice about diets.</p><p class="move"><b>Do this</b>Check whether it’s their field. Outside it, they’re a smart amateur.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’m about to agree because of someone’s title, <b>I’ll ask one question about their reasons.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would this convince me if a stranger said it?</p></div><div><h3>Try this week</h3><p>Ask one “How do we know that?” to someone senior, in a curious tone. Notice how rarely anyone minds.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In Stanley Milgram’s experiments in the 1960s, about two-thirds of participants obeyed instructions from a lab-coated experimenter to administer what they believed were dangerous electric shocks. In aviation, crash investigations found co-pilots who noticed errors but did not challenge the captain — prompting ‘crew resource management’ training.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Judge the argument and the track record, not the title.</li><li>Check whether the expert is speaking inside their field.</li><li>Create explicit permission — and duty — for juniors to challenge seniors.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Notice when a title, uniform or reputation is doing the persuading, not the argument. Ask whether you would accept the claim from an anonymous source.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Inside their field, with evidence behind them, experts are usually your best bet. Asking questions makes them more useful, not less.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Authority is trusting the title. Chauffeur knowledge is when the person only sounds like an expert.</p><a class="near g-decision" href="bias-16.html"><img src="images/biases/thumbs/16.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Chauffeur Knowledge</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Milgram’s studies, which change reduced obedience most?</b></p><p>Having the experimenter give instructions by phone from another room. Physical distance from the authority weakened its pull considerably. Two disagreeing experimenters also collapsed obedience.</p></li><li><p><b>A famous physicist gives confident advice on nutrition in a viral video. What is the main problem?</b></p><p>Authority in one domain is being transferred to an unrelated one. Authority bias is strongest when we let prestige spill over beyond the expert’s actual field.</p></li><li><p><b>Which aviation reform targeted authority bias directly?</b></p><p>Crew resource management, training co-pilots to speak up and captains to invite challenge. CRM was developed after crashes in which junior crew saw problems but deferred to the captain.</p></li></ol></noscript>
@@ -58,7 +71,7 @@
     <figure id="out"><span>Your picture will appear here.</span></figure>
 </div></section>
 <form class="dock" id="dock"><label class="sr-only" for="dock-in">Ask the mentor</label><input type="text" id="dock-in" placeholder="Ask the mentor about this" autocomplete="off"><button class="btn">Ask</button></form>
-<nav class="next" aria-label="More biases"><a class="tile g-decision" style="--hero:var(--gd)" href="bias-8.html"><span>Previous</span><b>Confirmation Bias II</b></a><a class="tile g-memory" style="--hero:#90cff1" href="bias-10.html"><img src="images/biases/thumbs/10.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Contrast Effect</b></a></nav>
+<nav class="next" aria-label="More biases"><a class="tile g-decision" style="--hero:var(--gd)" href="bias-8.html"><img src="images/biases/drawn/8.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Confirmation Bias II</b></a><a class="tile g-memory" style="--hero:#90cff1" href="bias-10.html"><img src="images/biases/thumbs/10.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Contrast Effect</b></a></nav>
 </main>
 <aside class="mentor" id="mentor" hidden aria-label="Mentor">
     <header><b>Authority Bias</b><button type="button" id="fresh">Start over</button><button type="button" id="shut">Close</button></header>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":9,"title":"Authority Bias","category":"social","quiz":[{"q":"In Milgram’s studies, which change reduced obedience most?","options":["Having the experimenter give instructions by phone from another room","Telling participants the ‘learner’ had a heart condition","Using a more convincing shock generator","Paying participants more"],"answer":0,"why":"Physical distance from the authority weakened its pull considerably. Two disagreeing experimenters also collapsed obedience."},{"q":"A famous physicist gives confident advice on nutrition in a viral video. What is the main problem?","options":["Authority in one domain is being transferred to an unrelated one","The advice may be outdated","Videos are less reliable than articles","Physicists rarely understand statistics"],"answer":0,"why":"Authority bias is strongest when we let prestige spill over beyond the expert’s actual field."},{"q":"Which aviation reform targeted authority bias directly?","options":["Crew resource management, training co-pilots to speak up and captains to invite challenge","Stricter alcohol rules","Longer pilot training hours","Autopilot systems"],"answer":0,"why":"CRM was developed after crashes in which junior crew saw problems but deferred to the captain."}],"probes":["Whose authority do I accept without checking track record?","How can leaders make it safe to challenge them?","What did Milgram’s variations reveal?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":9,"title":"Authority Bias","category":"social","quiz":[{"q":"In Milgram’s studies, which change reduced obedience most?","options":["Having the experimenter give instructions by phone from another room","Telling participants the ‘learner’ had a heart condition","Using a more convincing shock generator","Paying participants more"],"answer":0,"why":"Physical distance from the authority weakened its pull considerably. Two disagreeing experimenters also collapsed obedience."},{"q":"A famous physicist gives confident advice on nutrition in a viral video. What is the main problem?","options":["Authority in one domain is being transferred to an unrelated one","The advice may be outdated","Videos are less reliable than articles","Physicists rarely understand statistics"],"answer":0,"why":"Authority bias is strongest when we let prestige spill over beyond the expert’s actual field."},{"q":"Which aviation reform targeted authority bias directly?","options":["Crew resource management, training co-pilots to speak up and captains to invite challenge","Stricter alcohol rules","Longer pilot training hours","Autopilot systems"],"answer":0,"why":"CRM was developed after crashes in which junior crew saw problems but deferred to the captain."}],"probes":["Whose authority do I accept without checking track record?","How can leaders make it safe to challenge them?","What did Milgram’s variations reveal?"],"when":"I’m about to agree because of someone’s title","then":"I’ll ask one question about their reasons."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

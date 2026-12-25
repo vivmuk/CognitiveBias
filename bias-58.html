@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="58">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:10;--hero:#84c98b">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 <section id="try"><div class="intro"><h2>Raise two averages in one move</h2></div><div id="lab"></div></section>
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>If every group improved, check that the total did.</h2></section>
+<section class="band cols how">
     <div><h2>Raise two averages by moving one item</h2><p>If you move an item that is below the average of group A but above the average of group B, both averages rise. This statistical artefact, also called stage migration, makes performance look better without any underlying change — in medicine, sales territories and portfolio management.</p></div>
     <aside><h3>From the research</h3><p>Alvan Feinstein named stage migration the ‘Will Rogers phenomenon’ in 1985, showing that improved diagnostics had inflated stage-specific lung-cancer survival rates.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>School</h3><p>Both classes’ averages rise after one pupil changes class.</p><p class="move"><b>Do this</b>Look at the pupils, not the classes.</p></div><div><h3>Money</h3><p>You move a mediocre fund from one account to another and both look better.</p><p class="move"><b>Do this</b>Add up everything you own. That’s the number that counts.</p></div><div><h3>At work</h3><p>After the reorganisation all departments report gains.</p><p class="move"><b>Do this</b>Ask what the company as a whole did.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If several averages go up at once, <b>I’ll ask if somebody moved the boundaries.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Did anything get better, or did it just get moved?</p></div><div><h3>Try this week</h3><p>Find one number about yourself that you track in parts, such as spending, time or steps. Look at the total instead.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Humorist Will Rogers joked that when the Okies left Oklahoma for California, they raised the average intelligence of both states. In cancer research, better imaging moves patients with tiny metastases from ‘early stage’ to ‘late stage’ — improving survival statistics for both stages without anyone living longer (Feinstein et al., 1985).</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Check the total, not just the subgroup averages.</li><li>Ask whether classification criteria changed between periods.</li><li>Compare like with like across time.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>When multiple group averages improve at once, ask whether group membership — classifications, boundaries, definitions — changed.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Regrouping can be useful for its own sake, for example giving patients the right treatment for their stage. It’s just not an improvement in itself.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Both are traps with averages. In this one the groups change, not the people.</p><a class="near g-probability" href="bias-55.html"><img src="images/biases/thumbs/55.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>The Problem with Averages</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A company moves its weakest salesperson from the strong team to the weak team. Both team averages rise. What has improved?</b></p><p>Nothing — total sales are unchanged; only the averages moved. Reallocation shifted averages; the overall result is identical.</p></li><li><p><b>Better scans detect tiny tumours and reclassify patients to a later cancer stage. What happens to survival statistics?</b></p><p>Both stages show better survival without any real change. Healthier patients move up a stage, improving the averages of both groups.</p></li><li><p><b>What is the best check when a reorganisation improves every department’s average metric?</b></p><p>Check whether the organisation-wide total improved and whether group boundaries changed. If the total is flat, the subgroup improvements are an artefact of reclassification.</p></li></ol></noscript>
@@ -69,17 +82,18 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":58,"title":"Will Rogers Phenomenon","category":"probability","quiz":[{"q":"A company moves its weakest salesperson from the strong team to the weak team. Both team averages rise. What has improved?","options":["Management quality","Nothing — total sales are unchanged; only the averages moved","The weak salesperson’s skills","Both teams’ performance"],"answer":1,"why":"Reallocation shifted averages; the overall result is identical."},{"q":"Better scans detect tiny tumours and reclassify patients to a later cancer stage. What happens to survival statistics?","options":["Only later stages improve","Both stages show better survival without any real change","Both stages show worse survival","Nothing changes"],"answer":1,"why":"Healthier patients move up a stage, improving the averages of both groups."},{"q":"What is the best check when a reorganisation improves every department’s average metric?","options":["Repeat the reorganisation","Survey employees","Celebrate","Check whether the organisation-wide total improved and whether group boundaries changed"],"answer":3,"why":"If the total is flat, the subgroup improvements are an artefact of reclassification."}],"probes":["Where might reclassification be flattering my metrics?","Explain stage migration in cancer statistics.","How do I audit group-level KPIs?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/lab.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":58,"title":"Will Rogers Phenomenon","category":"probability","quiz":[{"q":"A company moves its weakest salesperson from the strong team to the weak team. Both team averages rise. What has improved?","options":["Management quality","Nothing — total sales are unchanged; only the averages moved","The weak salesperson’s skills","Both teams’ performance"],"answer":1,"why":"Reallocation shifted averages; the overall result is identical."},{"q":"Better scans detect tiny tumours and reclassify patients to a later cancer stage. What happens to survival statistics?","options":["Only later stages improve","Both stages show better survival without any real change","Both stages show worse survival","Nothing changes"],"answer":1,"why":"Healthier patients move up a stage, improving the averages of both groups."},{"q":"What is the best check when a reorganisation improves every department’s average metric?","options":["Repeat the reorganisation","Survey employees","Celebrate","Check whether the organisation-wide total improved and whether group boundaries changed"],"answer":3,"why":"If the total is flat, the subgroup improvements are an artefact of reclassification."}],"probes":["Where might reclassification be flattering my metrics?","Explain stage migration in cancer statistics.","How do I audit group-level KPIs?"],"when":"several averages go up at once","then":"I’ll ask if somebody moved the boundaries."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/lab.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

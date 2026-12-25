@@ -59,7 +59,7 @@ test('mentor prompt is grounded in the chapter', () => {
 
 test('generated browser index and pages match the content (run npm run build:pages)', () => {
     const src = fs.readFileSync(path.join(ROOT, 'assets/data/index.js'), 'utf8');
-    const json = JSON.parse(src.slice(src.indexOf('['), src.lastIndexOf(']') + 1));
+    const json = JSON.parse(/CBH_INDEX = (\[[\s\S]*\]);/.exec(src)[1]);
     assert.deepEqual(json, biases.map(indexEntry));
     for (const b of [biases[0], biases[62], biases[98]]) {
         const html = fs.readFileSync(path.join(ROOT, `bias-${b.id}.html`), 'utf8');
@@ -83,4 +83,20 @@ test('every chapter has art direction, every experiment has code, and pictures c
         const [r, g, b] = [1, 3, 5].map(i => parseInt(grounds[id].slice(i, i + 2), 16) / 255).map(v => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4));
         assert.ok((0.2126 * r + 0.7152 * g + 0.0722 * b + .05) / .056 > 4.5, `ground ${id} contrast`);
     }
+});
+
+test('every chapter says how to use it in daily life', () => {
+    const keys = new Set();
+    for (const b of biases) {
+        const d = b.daily;
+        assert.ok(d, `${b.id} daily`);
+        for (const k of ['key', 'when', 'then', 'ask', 'week', 'fine']) assert.ok(d[k] && d[k].length > 10, `${b.id}.${k}`);
+        assert.ok(!/^if /i.test(d.when) && /^I’ll /.test(d.then), `${b.id} reads as “If …, I’ll …”`);
+        assert.equal(d.scenes.length, 3);
+        d.scenes.forEach(s => assert.equal(s.length, 3, `${b.id} scene`));
+        assert.ok(biases[d.near[0] - 1] && d.near[0] !== b.id && d.near[1], `${b.id} near`);
+        keys.add(d.key);
+        assert.ok(mentorSystemPrompt(b).includes(d.key), `${b.id} mentor knows it`);
+    }
+    assert.equal(keys.size, 99);
 });

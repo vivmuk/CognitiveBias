@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="90">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:12;--hero:#fdbc21">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Think hard about what’s new. Trust your hands with what you know.</h2></section>
+<section class="band cols how">
     <div><h2>The centipede that forgot how to walk</h2><p>Some abilities — skilled movements, emotional preferences, practised expertise — work best when not consciously dissected. Thinking too hard about them shifts attention to features that are easy to articulate but less relevant. In familiar domains, a trained intuition often beats laborious analysis; in new domains, analysis helps.</p></div>
     <aside><h3>From the research</h3><p>Research on ‘choking under pressure’ (Beilock &amp; Carr, 2001) shows that experts who focus on step-by-step execution perform worse than when they let practised routines run.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Sport, music</h3><p>You think about your elbow in the middle of the serve.</p><p class="move"><b>Do this</b>Think about where you want the ball to go. Save the elbow for training.</p></div><div><h3>Small choices</h3><p>You’ve made a spreadsheet to pick a lamp.</p><p class="move"><b>Do this</b>Which one did you look at first? Take it.</p></div><div><h3>Night-time</h3><p>You go over a conversation for the ninth time.</p><p class="move"><b>Do this</b>Write down the one thing you’ll do about it, then get up and do something with your hands.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’ve gone over the same thing three times, <b>I’ll stop and pick.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Have I done this often enough to trust my gut?</p></div><div><h3>Try this week</h3><p>Make five small decisions by gut in under ten seconds. Look back on Sunday and see if you’d change any.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In a fable, a toad asks a centipede how it coordinates its hundred legs — and the centipede can no longer walk. Wilson and Schooler (1991) found that students asked to analyse why they liked certain jams produced rankings that matched experts less well than students who simply chose.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Trust practised intuition in domains where you have long experience and feedback.</li><li>Use analysis for new, complex or high-stakes decisions.</li><li>Don’t force verbal reasons for preferences that are hard to articulate.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether this is a domain where you have deep experience and reliable feedback. If so, overanalysis may hurt more than help.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>For big, unfamiliar choices such as a mortgage, a contract or surgery, think, and then think again.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>The opposite mistake: going with your gut on a problem that needs ten seconds of thought.</p><a class="near g-probability" href="bias-63.html"><img src="images/biases/thumbs/63.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Simple Logic</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Wilson and Schooler’s jam study, what happened when students analysed their reasons?</b></p><p>Their rankings matched experts less well. Verbalising reasons shifted attention to less relevant features, worsening judgement.</p></li><li><p><b>When is trusting intuition most appropriate?</b></p><p>In domains where you have long experience and reliable feedback. Intuition works where it has been trained by feedback; elsewhere analysis is safer.</p></li><li><p><b>A skilled golfer starts thinking about every detail of her swing before a big putt. What may happen?</b></p><p>She ‘chokes’ — conscious control disrupts automatic skill. Explicit monitoring of automated skills can impair performance under pressure.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":90,"title":"Overthinking","category":"decision","quiz":[{"q":"In Wilson and Schooler’s jam study, what happened when students analysed their reasons?","options":["They refused to rank","Nothing changed","Their rankings matched experts less well","Their rankings matched experts better"],"answer":2,"why":"Verbalising reasons shifted attention to less relevant features, worsening judgement."},{"q":"When is trusting intuition most appropriate?","options":["In any domain","When you have no data","When stakes are high and unfamiliar","In domains where you have long experience and reliable feedback"],"answer":3,"why":"Intuition works where it has been trained by feedback; elsewhere analysis is safer."},{"q":"A skilled golfer starts thinking about every detail of her swing before a big putt. What may happen?","options":["She becomes more confident","She performs better","No effect","She ‘chokes’ — conscious control disrupts automatic skill"],"answer":3,"why":"Explicit monitoring of automated skills can impair performance under pressure."}],"probes":["Where should I trust my intuition more?","How do I stop choking under pressure?","When is analysis better than intuition?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":90,"title":"Overthinking","category":"decision","quiz":[{"q":"In Wilson and Schooler’s jam study, what happened when students analysed their reasons?","options":["They refused to rank","Nothing changed","Their rankings matched experts less well","Their rankings matched experts better"],"answer":2,"why":"Verbalising reasons shifted attention to less relevant features, worsening judgement."},{"q":"When is trusting intuition most appropriate?","options":["In any domain","When you have no data","When stakes are high and unfamiliar","In domains where you have long experience and reliable feedback"],"answer":3,"why":"Intuition works where it has been trained by feedback; elsewhere analysis is safer."},{"q":"A skilled golfer starts thinking about every detail of her swing before a big putt. What may happen?","options":["She becomes more confident","She performs better","No effect","She ‘chokes’ — conscious control disrupts automatic skill"],"answer":3,"why":"Explicit monitoring of automated skills can impair performance under pressure."}],"probes":["Where should I trust my intuition more?","How do I stop choking under pressure?","When is analysis better than intuition?"],"when":"I’ve gone over the same thing three times","then":"I’ll stop and pick."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

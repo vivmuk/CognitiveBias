@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="77">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:9;--hero:#fd8056">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Most people don’t think like you. Ask them.</h2></section>
+<section class="band cols how">
     <div><h2>Everyone thinks like me, surely</h2><p>Our own views feel natural and obvious, and we spend time with people like us, so we assume most people agree. Those who disagree seem odd or misinformed. This distorts product design, political predictions and negotiation strategy.</p></div>
     <aside><h3>From the research</h3><p>False consensus is related to projection. It persists even when people are told about it, partly because we interpret ambiguous situations in our own way.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Presents</h3><p>You give people what you’d like to get.</p><p class="move"><b>Do this</b>Ask, or remember the last thing they were excited about.</p></div><div><h3>Relationships</h3><p>“It’s obvious that I was upset.”</p><p class="move"><b>Do this</b>It wasn’t. Say it in words.</p></div><div><h3>Politics</h3><p>“Nobody can seriously believe that.”</p><p class="move"><b>Do this</b>Millions do. Ask one of them why, and only listen.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I say “everybody knows” or “obviously”, <b>I’ll check with one person who isn’t like me.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">How many people have I really asked?</p></div><div><h3>Try this week</h3><p>Guess how three friends would answer a question like “How important is being on time?” Then ask them.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Ross, Greene and House (1977) asked students to walk around campus wearing a sign saying ‘Eat at Joe’s’. Those who agreed estimated 62% of others would agree; those who refused estimated 67% would refuse. Each group thought it was the majority.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Test assumptions with real data and surveys.</li><li>Seek out people who disagree with you.</li><li>Remember: you are not the user (in product design).</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>When you assume ‘most people’ think something, ask what evidence you have beyond your own view and your social circle.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>On basic things, such as wanting respect and safety, assuming that others feel as you do is a good start.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>False consensus overestimates how alike we are. In-group bias overestimates how different they are.</p><a class="near g-social" href="bias-79.html"><img src="images/biases/thumbs/79.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>In-Group Out-Group Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In the ‘Eat at Joe’s’ experiment, what did students who refused to wear the sign believe?</b></p><p>Most others would also refuse. Both groups saw their own choice as the majority choice.</p></li><li><p><b>A product team builds features they personally love, assuming customers will too. What principle counters this?</b></p><p>‘You are not the user’ — test with real customers. False consensus makes designers project their preferences onto users.</p></li><li><p><b>Why does the false-consensus effect persist?</b></p><p>We spend time with similar people and see our views as natural. Homogeneous social circles and the obviousness of our own views reinforce it.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":77,"title":"False-Consensus Effect","category":"social","quiz":[{"q":"In the ‘Eat at Joe’s’ experiment, what did students who refused to wear the sign believe?","options":["Most others would also refuse","Most others would agree to wear it","They didn’t make predictions","No one would wear it"],"answer":0,"why":"Both groups saw their own choice as the majority choice."},{"q":"A product team builds features they personally love, assuming customers will too. What principle counters this?","options":["Copy competitors","Trust the team","‘You are not the user’ — test with real customers","Build faster"],"answer":2,"why":"False consensus makes designers project their preferences onto users."},{"q":"Why does the false-consensus effect persist?","options":["People never meet others","Surveys are unreliable","It is genetically fixed","We spend time with similar people and see our views as natural"],"answer":3,"why":"Homogeneous social circles and the obviousness of our own views reinforce it."}],"probes":["Which of my assumptions about ‘most people’ could be wrong?","How do I test product assumptions?","How is false consensus different from groupthink?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":77,"title":"False-Consensus Effect","category":"social","quiz":[{"q":"In the ‘Eat at Joe’s’ experiment, what did students who refused to wear the sign believe?","options":["Most others would also refuse","Most others would agree to wear it","They didn’t make predictions","No one would wear it"],"answer":0,"why":"Both groups saw their own choice as the majority choice."},{"q":"A product team builds features they personally love, assuming customers will too. What principle counters this?","options":["Copy competitors","Trust the team","‘You are not the user’ — test with real customers","Build faster"],"answer":2,"why":"False consensus makes designers project their preferences onto users."},{"q":"Why does the false-consensus effect persist?","options":["People never meet others","Surveys are unreliable","It is genetically fixed","We spend time with similar people and see our views as natural"],"answer":3,"why":"Homogeneous social circles and the obviousness of our own views reinforce it."}],"probes":["Which of my assumptions about ‘most people’ could be wrong?","How do I test product assumptions?","How is false consensus different from groupthink?"],"when":"I say “everybody knows” or “obviously”","then":"I’ll check with one person who isn’t like me."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="25">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:10;--hero:#ee7e57">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>If everyone agrees quickly, somebody is keeping quiet.</h2></section>
+<section class="band cols how">
     <div><h2>When smart teams decide stupidly</h2><p>When a team values cohesion, members self-censor objections, assume silence means agreement and rally around a confident leader. The group develops an illusion of invulnerability and unanimity. Dissenting information is filtered out, and the group commits to a course its members privately doubted.</p></div>
     <aside><h3>From the research</h3><p>Janis’s analysis of fiascos found common symptoms: illusions of invulnerability and unanimity, self-censorship and ‘mindguards’ who shield the leader from contrary information. Kennedy later restructured decision-making for the Cuban Missile Crisis.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Family</h3><p>The whole family goes on a trip that nobody wanted.</p><p class="move"><b>Do this</b>Before booking, ask everyone to rate the idea from 1 to 10 at the same time.</p></div><div><h3>At work</h3><p>The plan passes in five minutes and you all feel great.</p><p class="move"><b>Do this</b>Ask “What would make this fail?” and wait through the silence.</p></div><div><h3>Friends</h3><p>The group is about to do something you think is a bad idea.</p><p class="move"><b>Do this</b>Say “I’m not sure about this.” Usually someone else is relieved.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If a group agrees too easily, <b>I’ll ask what we’re not saying.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I say this out loud if I weren’t worried about the mood?</p></div><div><h3>Try this week</h3><p>In one group decision, collect views in writing before anyone speaks. Compare what you get with a normal meeting.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In 1961, President Kennedy’s highly capable advisers approved the Bay of Pigs invasion despite obvious flaws. Several later admitted they had doubts but kept quiet. Irving Janis used the case to coin the term ‘groupthink’.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Have members write down their views before discussion.</li><li>Appoint a rotating devil’s advocate — or a ‘red team’.</li><li>Leaders should speak last and actively ask for dissent.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Notice when a meeting reaches agreement quickly, nobody raises risks, and anyone who does is seen as not being a team player.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>When the choice is small, going along keeps things pleasant. Speak up when the cost of being wrong is real.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Groupthink happens among people who know each other and want to stay close.</p><a class="near g-social" href="bias-4.html"><img src="images/biases/thumbs/4.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Social Proof</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>Which symptom did Irving Janis identify as typical of groupthink?</b></p><p>An illusion of unanimity, with members interpreting silence as agreement. Silence is read as consent, so the group believes it is unanimous when it is not.</p></li><li><p><b>A CEO opens a strategy meeting by stating her preferred plan. What is the most likely effect?</b></p><p>Subordinates anchor on her view and suppress objections. A leader who speaks first sets a direction that makes dissent feel disloyal. Leaders should speak last.</p></li><li><p><b>Which technique most directly prevents groupthink?</b></p><p>Collecting written, independent opinions before discussion. Independent written views capture private doubts before social pressure can suppress them.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":25,"title":"Groupthink","category":"social","quiz":[{"q":"Which symptom did Irving Janis identify as typical of groupthink?","options":["Leaders delegate too much","Decisions take too long","An illusion of unanimity, with members interpreting silence as agreement","Members argue loudly"],"answer":2,"why":"Silence is read as consent, so the group believes it is unanimous when it is not."},{"q":"A CEO opens a strategy meeting by stating her preferred plan. What is the most likely effect?","options":["More creative alternatives","Subordinates anchor on her view and suppress objections","No effect","Faster, better decisions"],"answer":1,"why":"A leader who speaks first sets a direction that makes dissent feel disloyal. Leaders should speak last."},{"q":"Which technique most directly prevents groupthink?","options":["Collecting written, independent opinions before discussion","Team-building retreats","Longer meetings","Hiring people with similar backgrounds"],"answer":0,"why":"Independent written views capture private doubts before social pressure can suppress them."}],"probes":["Has my team shown signs of groupthink?","How did Kennedy change the process after the Bay of Pigs?","How do I run an effective red team?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":25,"title":"Groupthink","category":"social","quiz":[{"q":"Which symptom did Irving Janis identify as typical of groupthink?","options":["Leaders delegate too much","Decisions take too long","An illusion of unanimity, with members interpreting silence as agreement","Members argue loudly"],"answer":2,"why":"Silence is read as consent, so the group believes it is unanimous when it is not."},{"q":"A CEO opens a strategy meeting by stating her preferred plan. What is the most likely effect?","options":["More creative alternatives","Subordinates anchor on her view and suppress objections","No effect","Faster, better decisions"],"answer":1,"why":"A leader who speaks first sets a direction that makes dissent feel disloyal. Leaders should speak last."},{"q":"Which technique most directly prevents groupthink?","options":["Collecting written, independent opinions before discussion","Team-building retreats","Longer meetings","Hiring people with similar backgrounds"],"answer":0,"why":"Independent written views capture private doubts before social pressure can suppress them."}],"probes":["Has my team shown signs of groupthink?","How did Kennedy change the process after the Bay of Pigs?","How do I run an effective red team?"],"when":"a group agrees too easily","then":"I’ll ask what we’re not saying."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

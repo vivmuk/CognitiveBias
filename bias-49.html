@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="49">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:10;--hero:#85ce8f">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Your first win taught you nothing yet, so keep the stakes small.</h2></section>
+<section class="band cols how">
     <div><h2>The dangerous early win</h2><p>A first win at the casino, a lucky early investment or a few successful acquisitions can create a false impression of skill. Because the early wins came cheaply, we increase our stakes. When luck regresses, the losses are larger than the early gains. Beginner’s luck is a special case of mistaking randomness for ability.</p></div>
     <aside><h3>From the research</h3><p>Beginner’s luck is reinforced by selective memory: people who lost early usually stop, so the remaining participants all remember a lucky start — a survivorship effect.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Investing</h3><p>Your first two picks went up, so you’re moving the savings over.</p><p class="move"><b>Do this</b>Stay with small amounts until you’ve compared 30 decisions with a simple index fund.</p></div><div><h3>Cooking, DIY</h3><p>The first shelf turned out perfectly, so the kitchen is next.</p><p class="move"><b>Do this</b>Do three more shelves.</p></div><div><h3>Business</h3><p>The first market stall sold out, so you sign a two-year lease.</p><p class="move"><b>Do this</b>Sell at five more markets, including one in the rain.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I succeed at something new, <b>I’ll repeat it small before I go big.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I bet on this if my first try had failed?</p></div><div><h3>Try this week</h3><p>Look at something you believe you’re naturally good at. Count how many times you’ve really tested it.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Investors who bought tech stocks in the late 1990s and saw quick gains often concluded they were talented, borrowed money and invested more — just before the crash. Napoleon’s and Hitler’s early military victories encouraged the ultimately disastrous invasions of Russia.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Wait for a large sample of results before concluding you have skill.</li><li>Compare your results with a benchmark or with random choices.</li><li>Keep stakes small until skill is demonstrated, not assumed.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether your early results could plausibly be luck. Compare your performance with others who made the same moves over a longer period.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Let early wins give you energy to continue. Just don’t let them set your budget.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Beginner’s luck fools you at the start. The illusion of skill can fool a whole career.</p><a class="near g-probability" href="bias-94.html"><img src="images/biases/drawn/94.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Illusion of Skill</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>After three successful early investments, a new investor borrows money to invest more. What is the main risk?</b></p><p>Mistaking a lucky start for skill and increasing exposure before skill is proven. Small samples can’t establish skill. Bigger bets amplify the damage when luck runs out.</p></li><li><p><b>What is the best test of whether early success reflects skill?</b></p><p>Performance over a large number of decisions compared with a relevant benchmark. Large samples and benchmarks separate skill from luck.</p></li><li><p><b>Why do people who quit after early losses make beginner’s luck look more common than it is?</b></p><p>Only those with lucky starts keep playing, so survivors all report early luck. Survivorship filters out unlucky beginners, so stories of lucky starts are over-represented.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":49,"title":"Beginner’s Luck","category":"probability","quiz":[{"q":"After three successful early investments, a new investor borrows money to invest more. What is the main risk?","options":["Paying too much tax","Inflation","Mistaking a lucky start for skill and increasing exposure before skill is proven","Diversifying too much"],"answer":2,"why":"Small samples can’t establish skill. Bigger bets amplify the damage when luck runs out."},{"q":"What is the best test of whether early success reflects skill?","options":["Performance over a large number of decisions compared with a relevant benchmark","Praise from friends","The size of the first win","How confident you feel"],"answer":0,"why":"Large samples and benchmarks separate skill from luck."},{"q":"Why do people who quit after early losses make beginner’s luck look more common than it is?","options":["They lie about losses","Losses are forgotten","Casinos reward early winners","Only those with lucky starts keep playing, so survivors all report early luck"],"answer":3,"why":"Survivorship filters out unlucky beginners, so stories of lucky starts are over-represented."}],"probes":["Which early successes might have been luck?","How do casinos exploit beginner’s luck?","How many results do I need before I can claim skill?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":49,"title":"Beginner’s Luck","category":"probability","quiz":[{"q":"After three successful early investments, a new investor borrows money to invest more. What is the main risk?","options":["Paying too much tax","Inflation","Mistaking a lucky start for skill and increasing exposure before skill is proven","Diversifying too much"],"answer":2,"why":"Small samples can’t establish skill. Bigger bets amplify the damage when luck runs out."},{"q":"What is the best test of whether early success reflects skill?","options":["Performance over a large number of decisions compared with a relevant benchmark","Praise from friends","The size of the first win","How confident you feel"],"answer":0,"why":"Large samples and benchmarks separate skill from luck."},{"q":"Why do people who quit after early losses make beginner’s luck look more common than it is?","options":["They lie about losses","Losses are forgotten","Casinos reward early winners","Only those with lucky starts keep playing, so survivors all report early luck"],"answer":3,"why":"Survivorship filters out unlucky beginners, so stories of lucky starts are over-represented."}],"probes":["Which early successes might have been luck?","How do casinos exploit beginner’s luck?","How many results do I need before I can claim skill?"],"when":"I succeed at something new","then":"I’ll repeat it small before I go big."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

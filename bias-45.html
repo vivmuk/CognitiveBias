@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="45">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#fd764d">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>When it goes well, look for luck. When it goes badly, look for yourself.</h2></section>
+<section class="band cols how">
     <div><h2>Credit for wins, excuses for losses</h2><p>Protecting self-esteem shapes how we explain outcomes. When things go well, it was talent and effort; when they go badly, it was the market, the team or bad luck. The same pattern appears in company reports and in households, where people overestimate their share of joint work.</p></div>
     <aside><h3>From the research</h3><p>Self-serving attributions are among the most robust findings in social psychology. They may support motivation, but they distort learning and fuel conflicts over credit in teams.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Home</h3><p>You’re sure that you do most of the housework.</p><p class="move"><b>Do this</b>Each write down your percentage. If it adds up to more than 100, laugh and talk.</p></div><div><h3>At work</h3><p>The good quarter was your strategy. The bad one was the market.</p><p class="move"><b>Do this</b>Explain both with the same list of causes.</p></div><div><h3>Exams</h3><p>You passed because you’re clever and failed because the paper was unfair.</p><p class="move"><b>Do this</b>Ask what you’d tell a friend with the same result.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I explain a failure, <b>I’ll start with the part that was mine.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">What would someone who doesn’t like me say?</p></div><div><h3>Try this week</h3><p>Take one recent argument. Write down your 20% of it, and say it to the other person.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Michael Ross and Fiore Sicoly (1979) asked married couples what percentage of household chores they each did. Added together, the estimates regularly exceeded 100%. Annual reports likewise credit management for good years and ‘market conditions’ for bad ones.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Write explanations for successes and failures using the same categories.</li><li>Ask honest outsiders to evaluate your role.</li><li>Look for luck in your wins and your own contribution in your losses.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Compare how you explain your successes and your failures. If the first are about you and the second about circumstances, the bias is present.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>A little of this protects your mood after a knock. Just don’t let it write the lessons.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>That one judges other people’s behaviour. This one goes easy on your own.</p><a class="near g-social" href="bias-36.html"><img src="images/biases/thumbs/36.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Fundamental Attribution Error</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>Partners in a household each estimate their share of chores. What do these estimates typically add up to?</b></p><p>More than 100%. Each partner recalls their own contributions more easily and values them more, inflating the total.</p></li><li><p><b>A CEO’s letter credits ‘our strategy’ for growth and ‘macroeconomic headwinds’ for decline. What would make the explanations honest?</b></p><p>Applying the same factors (strategy and economy) to both the good and the bad years. Consistent attribution exposes how much of both outcomes is due to the same external factors.</p></li><li><p><b>Why is self-serving bias costly for learning?</b></p><p>Blaming external factors for failures stops us from identifying our own mistakes. If failures are always someone else’s fault, there is nothing to learn about our own decisions.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":45,"title":"Self-Serving Bias","category":"social","quiz":[{"q":"Partners in a household each estimate their share of chores. What do these estimates typically add up to?","options":["About 100%","Less than 100%","Exactly 100% in happy couples","More than 100%"],"answer":3,"why":"Each partner recalls their own contributions more easily and values them more, inflating the total."},{"q":"A CEO’s letter credits ‘our strategy’ for growth and ‘macroeconomic headwinds’ for decline. What would make the explanations honest?","options":["Using more data","Applying the same factors (strategy and economy) to both the good and the bad years","Shorter letters","Hiring an economist"],"answer":1,"why":"Consistent attribution exposes how much of both outcomes is due to the same external factors."},{"q":"Why is self-serving bias costly for learning?","options":["Blaming external factors for failures stops us from identifying our own mistakes","It reduces confidence","It increases risk aversion","It makes people work harder"],"answer":0,"why":"If failures are always someone else’s fault, there is nothing to learn about our own decisions."}],"probes":["How do I explain my recent failures?","How can a team share credit fairly?","What role does self-serving bias play in conflicts?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":45,"title":"Self-Serving Bias","category":"social","quiz":[{"q":"Partners in a household each estimate their share of chores. What do these estimates typically add up to?","options":["About 100%","Less than 100%","Exactly 100% in happy couples","More than 100%"],"answer":3,"why":"Each partner recalls their own contributions more easily and values them more, inflating the total."},{"q":"A CEO’s letter credits ‘our strategy’ for growth and ‘macroeconomic headwinds’ for decline. What would make the explanations honest?","options":["Using more data","Applying the same factors (strategy and economy) to both the good and the bad years","Shorter letters","Hiring an economist"],"answer":1,"why":"Consistent attribution exposes how much of both outcomes is due to the same external factors."},{"q":"Why is self-serving bias costly for learning?","options":["Blaming external factors for failures stops us from identifying our own mistakes","It reduces confidence","It increases risk aversion","It makes people work harder"],"answer":0,"why":"If failures are always someone else’s fault, there is nothing to learn about our own decisions."}],"probes":["How do I explain my recent failures?","How can a team share credit fairly?","What role does self-serving bias play in conflicts?"],"when":"I explain a failure","then":"I’ll start with the part that was mine."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-memory" data-bias-id="14">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:9;--hero:#86cfee">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>You didn’t know it all along. Write it down and you’ll see.</h2></section>
+<section class="band cols how">
     <div><h2>“I knew it all along”</h2><p>Once we know the outcome, our minds reorganise the past so that everything pointed towards it. Warning signs become obvious, contrary signals fade, and we remember our earlier uncertainty as confidence. The result is overconfidence in our ability to predict the future and unfair blame on people who decided without knowing what we now know.</p></div>
     <aside><h3>From the research</h3><p>Fischhoff’s research established ‘creeping determinism’: once outcome knowledge is available, people cannot reconstruct their earlier state of uncertainty, even when warned about the bias.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Relationships</h3><p>“I always knew they’d split up.”</p><p class="move"><b>Do this</b>If you didn’t say so at the time, count it as something you learned today.</p></div><div><h3>Money</h3><p>The crash looks obvious now, so you trust yourself to spot the next one.</p><p class="move"><b>Do this</b>Write down today what you think markets will do this year, then check it.</p></div><div><h3>At work</h3><p>You blame a colleague for a risk that “anyone could see”.</p><p class="move"><b>Do this</b>Ask what was on their desk that morning, not what’s on yours now.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I hear myself say “I knew it”, <b>I’ll ask where I wrote it down.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">What did I really think before I knew how it ended?</p></div><div><h3>Try this week</h3><p>Write five predictions for the next month with a percentage next to each. Seal them in an envelope or a dated note.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In 1972, Baruch Fischhoff asked people to estimate the likely outcomes of President Nixon’s trips to China and the USSR. After the trips, they recalled having given higher probabilities to what actually happened than they really had.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Keep a decision journal with predictions, probabilities and reasoning.</li><li>Judge past decisions by what was knowable at the time.</li><li>Before a post-mortem, list the evidence that pointed in the other direction.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>When something seems ‘obvious in retrospect’, ask whether you wrote down that prediction beforehand. If not, assume your memory has been edited.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Looking back is how you learn. Just include what pointed the other way.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Hindsight changes what you think you knew. Outcome bias changes how you judge the decision.</p><a class="near g-decision" href="bias-20.html"><img src="images/biases/thumbs/20.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Outcome Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A manager says a failed acquisition was ‘clearly a mistake from day one’. What would best test this claim?</b></p><p>Review the documented forecasts and dissent from before the deal. Only records made before the outcome reveal what was actually foreseeable. Today’s recollections are contaminated by hindsight.</p></li><li><p><b>Why is hindsight bias especially damaging in judging medical or legal decisions?</b></p><p>Reviewers who know the bad outcome overrate how foreseeable it was and blame reasonable decisions. Outcome knowledge inflates perceived foreseeability, so sound decisions with bad luck are judged negligent.</p></li><li><p><b>What does a decision journal primarily protect against?</b></p><p>Rewriting your past beliefs to match outcomes. A written record of what you predicted, and why, cannot be edited by later knowledge.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":14,"title":"Hindsight Bias","category":"memory","quiz":[{"q":"A manager says a failed acquisition was ‘clearly a mistake from day one’. What would best test this claim?","options":["Ask the board for its opinion now","Compare with competitors today","Review the documented forecasts and dissent from before the deal","Interview the current team"],"answer":2,"why":"Only records made before the outcome reveal what was actually foreseeable. Today’s recollections are contaminated by hindsight."},{"q":"Why is hindsight bias especially damaging in judging medical or legal decisions?","options":["Doctors and lawyers make more mistakes than others","It makes decisions slower","It reduces malpractice insurance","Reviewers who know the bad outcome overrate how foreseeable it was and blame reasonable decisions"],"answer":3,"why":"Outcome knowledge inflates perceived foreseeability, so sound decisions with bad luck are judged negligent."},{"q":"What does a decision journal primarily protect against?","options":["Rewriting your past beliefs to match outcomes","Decision fatigue","Forgetting deadlines","Groupthink"],"answer":0,"why":"A written record of what you predicted, and why, cannot be edited by later knowledge."}],"probes":["What did I ‘know all along’ that I never actually wrote down?","How do I set up a decision journal?","How should boards review failed decisions fairly?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":14,"title":"Hindsight Bias","category":"memory","quiz":[{"q":"A manager says a failed acquisition was ‘clearly a mistake from day one’. What would best test this claim?","options":["Ask the board for its opinion now","Compare with competitors today","Review the documented forecasts and dissent from before the deal","Interview the current team"],"answer":2,"why":"Only records made before the outcome reveal what was actually foreseeable. Today’s recollections are contaminated by hindsight."},{"q":"Why is hindsight bias especially damaging in judging medical or legal decisions?","options":["Doctors and lawyers make more mistakes than others","It makes decisions slower","It reduces malpractice insurance","Reviewers who know the bad outcome overrate how foreseeable it was and blame reasonable decisions"],"answer":3,"why":"Outcome knowledge inflates perceived foreseeability, so sound decisions with bad luck are judged negligent."},{"q":"What does a decision journal primarily protect against?","options":["Rewriting your past beliefs to match outcomes","Decision fatigue","Forgetting deadlines","Groupthink"],"answer":0,"why":"A written record of what you predicted, and why, cannot be edited by later knowledge."}],"probes":["What did I ‘know all along’ that I never actually wrote down?","How do I set up a decision journal?","How should boards review failed decisions fairly?"],"when":"I hear myself say “I knew it”","then":"I’ll ask where I wrote it down."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

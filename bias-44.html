@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="44">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:8;--hero:#fdbf32">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Not deciding is a decision, and you own what follows.</h2></section>
+<section class="band cols how">
     <div><h2>Harm by inaction feels innocent</h2><p>Omission bias is the mirror image of action bias. When a choice clearly carries risks either way, we prefer harms that come from not acting, because they feel less like our fault. Consequences that are identical in outcome feel different in responsibility, leading to poor decisions in medicine, business and policy.</p></div>
     <aside><h3>From the research</h3><p>Philosophers debate whether killing and letting die are morally different, but omission bias appears even when consequences, intentions and knowledge are identical. It contributes to status-quo bias in organisations.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Health</h3><p>You put off the screening because you’d rather not know.</p><p class="move"><b>Do this</b>Compare both paths honestly: a bad morning now, or a late discovery.</p></div><div><h3>Friends</h3><p>You can see that a friend is drinking too much, and you say nothing.</p><p class="move"><b>Do this</b>Say one sentence: “I’m worried about you.” Silence is a choice too.</p></div><div><h3>Money</h3><p>You never got around to a will or a pension.</p><p class="move"><b>Do this</b>Put a date on it. The default is choosing for your family right now.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’m leaving something alone because acting feels risky, <b>I’ll write what happens if I do nothing for a year.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">If doing nothing were a choice I had to sign, would I sign it?</p></div><div><h3>Try this week</h3><p>List three things you’re avoiding. Next to each, write what a year of delay costs. Do the most expensive one.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Ilana Ritov and Jonathan Baron (1990) found that many parents would not vaccinate a child against a disease that killed 10 in 10,000 children if the vaccine itself caused death in 5 in 10,000 — choosing the higher risk because it came from inaction.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Compare options by outcomes, not by whether they involve acting.</li><li>Treat ‘doing nothing’ as a decision with its own consequences.</li><li>Make the costs of delay explicit — in money, health or lives.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether you would judge the outcome differently if it resulted from an action rather than an omission.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>“First, do no harm” is a good rule when you really can’t tell whether acting helps.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>The mirror image: there, doing something feels better even when waiting is wiser.</p><a class="near g-decision" href="bias-43.html"><img src="images/biases/thumbs/43.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Action Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A vaccine prevents a disease that kills 10 in 10,000 children but itself kills 5 in 10,000. Many parents still refuse it. Why?</b></p><p>Harm caused by action (vaccinating) feels worse than greater harm caused by inaction. Ritov and Baron showed that people accept higher risks when they result from omission.</p></li><li><p><b>A manager keeps a failing supplier because switching might cause problems ‘that would be our fault’. What bias is involved?</b></p><p>Omission bias. Problems from the status quo feel less blameworthy than problems from a decision to change.</p></li><li><p><b>How is omission bias different from action bias?</b></p><p>Omission bias favours inaction when harm is possible; action bias favours action in uncertain situations. Both distort the choice between acting and not acting, but in opposite directions and in different situations.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":44,"title":"Omission Bias","category":"decision","quiz":[{"q":"A vaccine prevents a disease that kills 10 in 10,000 children but itself kills 5 in 10,000. Many parents still refuse it. Why?","options":["They follow social proof","Harm caused by action (vaccinating) feels worse than greater harm caused by inaction","They distrust doctors","They misunderstand the numbers"],"answer":1,"why":"Ritov and Baron showed that people accept higher risks when they result from omission."},{"q":"A manager keeps a failing supplier because switching might cause problems ‘that would be our fault’. What bias is involved?","options":["Contrast effect","Halo effect","Overconfidence","Omission bias"],"answer":3,"why":"Problems from the status quo feel less blameworthy than problems from a decision to change."},{"q":"How is omission bias different from action bias?","options":["They are the same","Omission bias only affects doctors","Action bias only affects athletes","Omission bias favours inaction when harm is possible; action bias favours action in uncertain situations"],"answer":3,"why":"Both distort the choice between acting and not acting, but in opposite directions and in different situations."}],"probes":["Where is inaction costing me more than action would?","How does omission bias shape medical decisions?","How do organisations institutionalise omission bias?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":44,"title":"Omission Bias","category":"decision","quiz":[{"q":"A vaccine prevents a disease that kills 10 in 10,000 children but itself kills 5 in 10,000. Many parents still refuse it. Why?","options":["They follow social proof","Harm caused by action (vaccinating) feels worse than greater harm caused by inaction","They distrust doctors","They misunderstand the numbers"],"answer":1,"why":"Ritov and Baron showed that people accept higher risks when they result from omission."},{"q":"A manager keeps a failing supplier because switching might cause problems ‘that would be our fault’. What bias is involved?","options":["Contrast effect","Halo effect","Overconfidence","Omission bias"],"answer":3,"why":"Problems from the status quo feel less blameworthy than problems from a decision to change."},{"q":"How is omission bias different from action bias?","options":["They are the same","Omission bias only affects doctors","Action bias only affects athletes","Omission bias favours inaction when harm is possible; action bias favours action in uncertain situations"],"answer":3,"why":"Both distort the choice between acting and not acting, but in opposite directions and in different situations."}],"probes":["Where is inaction costing me more than action would?","How does omission bias shape medical decisions?","How do organisations institutionalise omission bias?"],"when":"I’m leaving something alone because acting feels risky","then":"I’ll write what happens if I do nothing for a year."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

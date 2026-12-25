@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-memory" data-bias-id="13">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#86ccea">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>A good story explains everything. That’s why you should check it.</h2></section>
+<section class="band cols how">
     <div><h2>Why narrative beats truth</h2><p>Stories helped our ancestors remember and transmit knowledge, so our minds crave a beginning, a cause and an ending. But history and life are full of randomness, coincidence and countless small causes. A story selects a few facts, connects them causally and discards the rest. The more coherent it sounds, the more confident we become, even though coherence says nothing about accuracy.</p></div>
     <aside><h3>From the research</h3><p>Research on narrative persuasion shows that people absorbed in a story generate fewer counter-arguments. Coherent stories also reinforce hindsight bias, making past events feel inevitable.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Your own life</h3><p>“I’m bad with money because of how I grew up.”</p><p class="move"><b>Do this</b>Try a second story that fits the same facts. Notice you could live by either one.</p></div><div><h3>News</h3><p>“Shares fell on fears about oil.”</p><p class="move"><b>Do this</b>If shares had risen, they’d have found another reason. Take the number and leave the plot.</p></div><div><h3>Dating</h3><p>Three coincidences and you’ve decided it’s fate.</p><p class="move"><b>Do this</b>List what you know about them, separately from what it all seems to mean.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If an explanation feels neat and complete, <b>I’ll take out the “because” and look at the bare facts.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">What did this story leave out?</p></div><div><h3>Try this week</h3><p>Retell one story you often tell about yourself, using only facts a camera could have recorded.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>E. M. Forster distinguished ‘The king died and then the queen died’ (a sequence) from ‘The king died, and then the queen died of grief’ (a plot). The second is far more memorable, although it adds a cause nobody verified. Financial news routinely explains every market move with a tidy story after the fact.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Ask ‘compared with what?’ and ‘how many alternatives could explain this?’</li><li>Separate the facts from the connecting narrative and evaluate each link.</li><li>Be suspicious of single, clean explanations for complex outcomes.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Notice when an explanation feels satisfying. Ask which facts the story omits and whether the causal links were actually demonstrated.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Stories are how we remember, connect and teach. Use them to communicate. Use facts to decide.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Story bias wants a plot. The single-cause fallacy wants one culprit.</p><a class="near g-probability" href="bias-97.html"><img src="images/biases/drawn/97.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Fallacy of the Single Cause</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A news report says: “Stocks fell today as investors worried about interest rates.” What is the main problem?</b></p><p>The causal story is added after the fact and usually cannot be verified for a single day’s move. Daily price moves have countless causes and much noise. A post-hoc narrative makes them feel explained.</p></li><li><p><b>Which statement would a story-biased mind find most convincing?</b></p><p>The project failed because the leader was arrogant. A single, character-driven cause makes a satisfying plot — even though it is the least likely to be the whole truth.</p></li><li><p><b>A founder’s pitch is a gripping origin story. What is the best way to evaluate the investment?</b></p><p>Strip out the narrative and assess the underlying numbers, base rates and evidence. A compelling narrative reduces critical scrutiny. Separating facts from story restores it.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":13,"title":"Story Bias","category":"memory","quiz":[{"q":"A news report says: “Stocks fell today as investors worried about interest rates.” What is the main problem?","options":["The causal story is added after the fact and usually cannot be verified for a single day’s move","The report is too short","Interest rates don’t affect stocks","It should mention the exact percentage"],"answer":0,"why":"Daily price moves have countless causes and much noise. A post-hoc narrative makes them feel explained."},{"q":"Which statement would a story-biased mind find most convincing?","options":["The project failed due to 14 interacting factors of varying weight","Similar projects fail 70% of the time","The project failed because the leader was arrogant","We don’t fully know why the project failed"],"answer":2,"why":"A single, character-driven cause makes a satisfying plot — even though it is the least likely to be the whole truth."},{"q":"A founder’s pitch is a gripping origin story. What is the best way to evaluate the investment?","options":["Strip out the narrative and assess the underlying numbers, base rates and evidence","Score the story’s coherence","Check how many others have invested","Ask for a longer story"],"answer":0,"why":"A compelling narrative reduces critical scrutiny. Separating facts from story restores it."}],"probes":["Which story about my career am I telling that may be too tidy?","How do journalists create narrative bias?","How can I present data without misleading stories?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":13,"title":"Story Bias","category":"memory","quiz":[{"q":"A news report says: “Stocks fell today as investors worried about interest rates.” What is the main problem?","options":["The causal story is added after the fact and usually cannot be verified for a single day’s move","The report is too short","Interest rates don’t affect stocks","It should mention the exact percentage"],"answer":0,"why":"Daily price moves have countless causes and much noise. A post-hoc narrative makes them feel explained."},{"q":"Which statement would a story-biased mind find most convincing?","options":["The project failed due to 14 interacting factors of varying weight","Similar projects fail 70% of the time","The project failed because the leader was arrogant","We don’t fully know why the project failed"],"answer":2,"why":"A single, character-driven cause makes a satisfying plot — even though it is the least likely to be the whole truth."},{"q":"A founder’s pitch is a gripping origin story. What is the best way to evaluate the investment?","options":["Strip out the narrative and assess the underlying numbers, base rates and evidence","Score the story’s coherence","Check how many others have invested","Ask for a longer story"],"answer":0,"why":"A compelling narrative reduces critical scrutiny. Separating facts from story restores it."}],"probes":["Which story about my career am I telling that may be too tidy?","How do journalists create narrative bias?","How can I present data without misleading stories?"],"when":"an explanation feels neat and complete","then":"I’ll take out the “because” and look at the bare facts."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

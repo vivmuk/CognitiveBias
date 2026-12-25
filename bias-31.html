@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="31">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:9;--hero:#7bc480">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>It has always worked, until the day it doesn’t.</h2></section>
+<section class="band cols how">
     <div><h2>The goose that trusted the farmer</h2><p>Induction — inferring general rules from past experience — is indispensable, but treacherous. A thousand confirming observations cannot prove a rule, while a single exception can destroy it. The danger grows with time: the longer a pattern holds, the more confident we become, precisely when complacency is most costly.</p></div>
     <aside><h3>From the research</h3><p>David Hume formulated the problem of induction in the 18th century; Karl Popper concluded that theories can be falsified but never conclusively verified.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Money</h3><p>Your job has been secure for eleven years.</p><p class="move"><b>Do this</b>Keep three months of expenses in cash and one contact warm outside the company.</p></div><div><h3>Health</h3><p>You’ve never needed a check-up.</p><p class="move"><b>Do this</b>Book one. A clean record describes the past.</p></div><div><h3>Home</h3><p>You’ve never backed up your photos and nothing has ever happened.</p><p class="move"><b>Do this</b>Set up an automatic backup tonight. It takes fifteen minutes.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I say “it’s always been fine”, <b>I’ll ask what one bad day would cost me.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">What am I sure of only because it hasn’t gone wrong yet?</p></div><div><h3>Try this week</h3><p>Pick one thing you rely on completely: job, car, laptop, partner’s memory. Make a simple plan B.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>A goose is fed every day by a farmer. With each meal its confidence that the farmer is its friend grows — until the day before Christmas. Nassim Taleb tells the same story with a turkey. Banks that had never seen nationwide house prices fall built models assuming they couldn’t.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Ask what one observation would disprove the rule.</li><li>Stress-test plans against scenarios that have never happened.</li><li>Treat long track records as evidence, not proof.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Listen for “it’s always worked” or “this has never happened before”. Ask what single event would break the pattern and what it would cost you.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>You can’t live without assuming tomorrow will be like today. Protect yourself only where a surprise would be ruinous.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Induction is the faulty reasoning. A black swan is the event that exposes it.</p><a class="near g-probability" href="bias-75.html"><img src="images/biases/thumbs/75.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>The Black Swan</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A risk model shows no major loss in 20 years of data, so a bank increases its leverage. What is the inductive error?</b></p><p>Absence of a past crash is treated as proof that one can’t happen. A clean history doesn’t establish safety; it may simply mean the rare event hasn’t occurred yet.</p></li><li><p><b>According to Karl Popper, what can a thousand observations of white swans establish?</b></p><p>Nothing conclusive — one black swan could refute the rule. Universal claims can be refuted by a single counter-example but never proven by accumulating confirmations.</p></li><li><p><b>Your supplier has never missed a delivery in eight years, so you hold no backup stock. What is the most prudent step?</b></p><p>Estimate the cost of a single failure and decide whether a cheap backup is worth it. Induction says nothing about the size of the damage when the pattern breaks. Plan for consequences, not for track records.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":31,"title":"Induction","category":"probability","quiz":[{"q":"A risk model shows no major loss in 20 years of data, so a bank increases its leverage. What is the inductive error?","options":["Twenty years is too short to be statistically meaningful","Leverage is always bad","The model used the wrong currency","Absence of a past crash is treated as proof that one can’t happen"],"answer":3,"why":"A clean history doesn’t establish safety; it may simply mean the rare event hasn’t occurred yet."},{"q":"According to Karl Popper, what can a thousand observations of white swans establish?","options":["That swans are probably white","That all swans are white","That black swans are impossible","Nothing conclusive — one black swan could refute the rule"],"answer":3,"why":"Universal claims can be refuted by a single counter-example but never proven by accumulating confirmations."},{"q":"Your supplier has never missed a delivery in eight years, so you hold no backup stock. What is the most prudent step?","options":["Switch suppliers","Nothing — eight years is proof enough","Estimate the cost of a single failure and decide whether a cheap backup is worth it","Ask the supplier for a guarantee"],"answer":2,"why":"Induction says nothing about the size of the damage when the pattern breaks. Plan for consequences, not for track records."}],"probes":["Which of my assumptions rely only on ‘it has always worked’?","How did induction contribute to the 2008 crisis?","What is Hume’s problem of induction?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":31,"title":"Induction","category":"probability","quiz":[{"q":"A risk model shows no major loss in 20 years of data, so a bank increases its leverage. What is the inductive error?","options":["Twenty years is too short to be statistically meaningful","Leverage is always bad","The model used the wrong currency","Absence of a past crash is treated as proof that one can’t happen"],"answer":3,"why":"A clean history doesn’t establish safety; it may simply mean the rare event hasn’t occurred yet."},{"q":"According to Karl Popper, what can a thousand observations of white swans establish?","options":["That swans are probably white","That all swans are white","That black swans are impossible","Nothing conclusive — one black swan could refute the rule"],"answer":3,"why":"Universal claims can be refuted by a single counter-example but never proven by accumulating confirmations."},{"q":"Your supplier has never missed a delivery in eight years, so you hold no backup stock. What is the most prudent step?","options":["Switch suppliers","Nothing — eight years is proof enough","Estimate the cost of a single failure and decide whether a cheap backup is worth it","Ask the supplier for a guarantee"],"answer":2,"why":"Induction says nothing about the size of the damage when the pattern breaks. Plan for consequences, not for track records."}],"probes":["Which of my assumptions rely only on ‘it has always worked’?","How did induction contribute to the 2008 crisis?","What is Hume’s problem of induction?"],"when":"I say “it’s always been fine”","then":"I’ll ask what one bad day would cost me."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

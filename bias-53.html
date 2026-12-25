@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="53">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:8;--hero:#f9b323">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Decide the big things early, and turn the small things into habits.</h2></section>
+<section class="band cols how">
     <div><h2>Why late decisions are lazy</h2><p>Weighing options takes effort. As a long day of decisions goes on, people increasingly choose the default, accept the status quo or act impulsively. Salespeople, schedulers and supermarket checkouts exploit this by presenting important choices late. The underlying ‘ego depletion’ theory is disputed, but the practical pattern of tired decisions is widely observed.</p></div>
     <aside><h3>From the research</h3><p>The ‘ego depletion’ effect that underpins decision fatigue failed to replicate in a large multi-lab study (Hagger et al., 2016). Treat the parole-judge finding as suggestive, not settled — but routines that reduce decision load remain sound advice.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Evenings</h3><p>By nine you order food you didn’t want.</p><p class="move"><b>Do this</b>Plan five dinners on Sunday and repeat them.</p></div><div><h3>Shopping</h3><p>After an hour of choosing tiles you’ll take whatever extras they suggest.</p><p class="move"><b>Do this</b>Never sign at the end. Go home and decide in the morning.</p></div><div><h3>Relationships</h3><p>The serious talk starts at 11 pm.</p><p class="move"><b>Do this</b>Say “This matters. Can we talk on Saturday morning?”</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I think “whatever, just pick one”, <b>I’ll stop and decide tomorrow.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I choose this at ten in the morning?</p></div><div><h3>Try this week</h3><p>List the choices you make every day. Turn three into fixed rules, such as breakfast, clothes and bedtime.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Danziger, Levav and Avnaim-Pesso (2011) reported that Israeli parole judges granted parole in about 65% of cases at the start of a session and close to 0% just before a food break — then back to 65% afterwards. Critics argue that case scheduling explains part of this effect.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Schedule important decisions early or after breaks.</li><li>Reduce trivial choices with routines and defaults.</li><li>Decide in advance with rules, so the tired self has nothing to weigh.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Notice when you start choosing ‘whatever is easiest’ or postponing. Check how many decisions you have made already today.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Researchers still argue about how strong this effect is. Fewer trivial decisions will do you good either way.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Too much choice is about one hard decision. Decision fatigue is about the hundredth one that day.</p><a class="near g-decision" href="bias-21.html"><img src="images/biases/thumbs/21.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>The Paradox of Choice</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>What pattern did the parole-judge study report?</b></p><p>Favourable rulings fell over a session and recovered after a food break. Approvals fell from about 65% to near zero before breaks and recovered afterwards — though the cause is debated.</p></li><li><p><b>Why should the ego-depletion explanation be treated with caution?</b></p><p>A large multi-lab replication failed to find the effect. Hagger et al. (2016) found little evidence for ego depletion; the practical pattern may have other causes.</p></li><li><p><b>You have to make an important hiring decision. Based on decision-fatigue research, when should you schedule it?</b></p><p>Early in the day or after a break, with criteria set in advance. Fresh timing plus predefined criteria reduce the risk of defaulting to the easy option.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":53,"title":"Decision Fatigue","category":"decision","quiz":[{"q":"What pattern did the parole-judge study report?","options":["Only female judges were affected","Judges were harsher in the morning","Favourable rulings fell over a session and recovered after a food break","Parole rates were constant"],"answer":2,"why":"Approvals fell from about 65% to near zero before breaks and recovered afterwards — though the cause is debated."},{"q":"Why should the ego-depletion explanation be treated with caution?","options":["It was never studied","It only applies to children","A large multi-lab replication failed to find the effect","It was proved fraudulent"],"answer":2,"why":"Hagger et al. (2016) found little evidence for ego depletion; the practical pattern may have other causes."},{"q":"You have to make an important hiring decision. Based on decision-fatigue research, when should you schedule it?","options":["At the end of a long day of meetings","Early in the day or after a break, with criteria set in advance","During lunch","Whenever the candidate prefers"],"answer":1,"why":"Fresh timing plus predefined criteria reduce the risk of defaulting to the easy option."}],"probes":["When in my day are my decisions worst?","Which choices could I turn into routines?","What is the replication debate around ego depletion?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":53,"title":"Decision Fatigue","category":"decision","quiz":[{"q":"What pattern did the parole-judge study report?","options":["Only female judges were affected","Judges were harsher in the morning","Favourable rulings fell over a session and recovered after a food break","Parole rates were constant"],"answer":2,"why":"Approvals fell from about 65% to near zero before breaks and recovered afterwards — though the cause is debated."},{"q":"Why should the ego-depletion explanation be treated with caution?","options":["It was never studied","It only applies to children","A large multi-lab replication failed to find the effect","It was proved fraudulent"],"answer":2,"why":"Hagger et al. (2016) found little evidence for ego depletion; the practical pattern may have other causes."},{"q":"You have to make an important hiring decision. Based on decision-fatigue research, when should you schedule it?","options":["At the end of a long day of meetings","Early in the day or after a break, with criteria set in advance","During lunch","Whenever the candidate prefers"],"answer":1,"why":"Fresh timing plus predefined criteria reduce the risk of defaulting to the easy option."}],"probes":["When in my day are my decisions worst?","Which choices could I turn into routines?","What is the replication debate around ego depletion?"],"when":"I think “whatever, just pick one”","then":"I’ll stop and decide tomorrow."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

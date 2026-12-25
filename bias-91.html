@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="91">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:8;--hero:#fbb824">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>How long did it take last time? That’s how long it will take.</h2></section>
+<section class="band cols how">
     <div><h2>Everything takes longer than you think</h2><p>When planning, we imagine the best-case scenario: our focus is on the task, not on interruptions, illness and unexpected problems. We treat our project as unique, ignoring the track record of similar ones. The result is chronic overruns in personal projects, software development and public works.</p></div>
     <aside><h3>From the research</h3><p>Kahneman and Tversky identified the planning fallacy in 1979. Kahneman recounts how his own curriculum-writing team predicted two years — and took eight, despite knowing that similar teams usually took seven or more.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Mornings</h3><p>You can leave the house in ten minutes.</p><p class="move"><b>Do this</b>Time yourself for three days, then set the alarm to the truth.</p></div><div><h3>Renovation</h3><p>You’ll be done by Christmas for 10,000.</p><p class="move"><b>Do this</b>Ask three people who did it. Add half to the money and the time, and see if you still want it.</p></div><div><h3>To-do lists</h3><p>There are fourteen things on today’s list.</p><p class="move"><b>Do this</b>Pick three. You’ve never once done fourteen.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I say how long something will take, <b>I’ll look at how long it took last time.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">It’s three months from now and this went wrong. Why?</p></div><div><h3>Try this week</h3><p>Guess the time for five tasks and write down the real time next to it. Work out your personal multiplier and use it from now on.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Buehler, Griffin and Ross (1994) asked students to predict when they would finish their thesis. Their average estimate was 33.9 days; the average actual time was 55.5 days. Only about 30% finished by their own predicted time. Even their ‘worst-case’ estimates were too optimistic.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Use reference-class forecasting: start with the average of similar past projects.</li><li>Run a ‘pre-mortem’: imagine the project failed and list why.</li><li>Add explicit buffers and track actual versus planned times.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Compare your estimate with how long similar projects actually took — yours and others’.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>A little optimism gets you started on things you’d never begin otherwise. Just don’t give anyone else that date.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>There, someone gives you a rosy number on purpose. Here, you believe your own.</p><a class="near g-social" href="bias-89.html"><img src="images/biases/thumbs/89.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Strategic Misrepresentation</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Buehler, Griffin and Ross’s study, how did students’ thesis completion compare with their predictions?</b></p><p>Average actual time was much longer than predicted, and even worst-case estimates were too optimistic. Students predicted about 34 days but took about 56; few met their own estimates.</p></li><li><p><b>Which technique most directly counters the planning fallacy?</b></p><p>Reference-class forecasting based on how long similar projects took. The outside view uses the actual track record instead of the optimistic inside view.</p></li><li><p><b>What is a pre-mortem?</b></p><p>Imagining the project has failed and listing reasons before it starts. Gary Klein’s pre-mortem legitimises raising risks that optimistic planning ignores.</p></li></ol></noscript>
@@ -58,7 +71,7 @@
     <figure id="out"><span>Your picture will appear here.</span></figure>
 </div></section>
 <form class="dock" id="dock"><label class="sr-only" for="dock-in">Ask the mentor</label><input type="text" id="dock-in" placeholder="Ask the mentor about this" autocomplete="off"><button class="btn">Ask</button></form>
-<nav class="next" aria-label="More biases"><a class="tile g-decision" style="--hero:#fdbc21" href="bias-90.html"><img src="images/biases/thumbs/90.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Overthinking</b></a><a class="tile g-decision" style="--hero:var(--gd)" href="bias-92.html"><span>Next</span><b>Déformation Professionnelle</b></a></nav>
+<nav class="next" aria-label="More biases"><a class="tile g-decision" style="--hero:#fdbc21" href="bias-90.html"><img src="images/biases/thumbs/90.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Overthinking</b></a><a class="tile g-decision" style="--hero:var(--gd)" href="bias-92.html"><img src="images/biases/drawn/92.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Déformation Professionnelle</b></a></nav>
 </main>
 <aside class="mentor" id="mentor" hidden aria-label="Mentor">
     <header><b>Planning Fallacy</b><button type="button" id="fresh">Start over</button><button type="button" id="shut">Close</button></header>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":91,"title":"Planning Fallacy","category":"decision","quiz":[{"q":"In Buehler, Griffin and Ross’s study, how did students’ thesis completion compare with their predictions?","options":["Predictions were accurate","Only lazy students were late","Most finished early","Average actual time was much longer than predicted, and even worst-case estimates were too optimistic"],"answer":3,"why":"Students predicted about 34 days but took about 56; few met their own estimates."},{"q":"Which technique most directly counters the planning fallacy?","options":["Reference-class forecasting based on how long similar projects took","Optimism training","Working harder","More detailed task lists"],"answer":0,"why":"The outside view uses the actual track record instead of the optimistic inside view."},{"q":"What is a pre-mortem?","options":["Imagining the project has failed and listing reasons before it starts","A medical procedure","A review after failure","A budget review"],"answer":0,"why":"Gary Klein’s pre-mortem legitimises raising risks that optimistic planning ignores."}],"probes":["Help me estimate my next project realistically.","How do I run a pre-mortem?","What is reference-class forecasting?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":91,"title":"Planning Fallacy","category":"decision","quiz":[{"q":"In Buehler, Griffin and Ross’s study, how did students’ thesis completion compare with their predictions?","options":["Predictions were accurate","Only lazy students were late","Most finished early","Average actual time was much longer than predicted, and even worst-case estimates were too optimistic"],"answer":3,"why":"Students predicted about 34 days but took about 56; few met their own estimates."},{"q":"Which technique most directly counters the planning fallacy?","options":["Reference-class forecasting based on how long similar projects took","Optimism training","Working harder","More detailed task lists"],"answer":0,"why":"The outside view uses the actual track record instead of the optimistic inside view."},{"q":"What is a pre-mortem?","options":["Imagining the project has failed and listing reasons before it starts","A medical procedure","A review after failure","A budget review"],"answer":0,"why":"Gary Klein’s pre-mortem legitimises raising risks that optimistic planning ignores."}],"probes":["Help me estimate my next project realistically.","How do I run a pre-mortem?","What is reference-class forecasting?"],"when":"I say how long something will take","then":"I’ll look at how long it took last time."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

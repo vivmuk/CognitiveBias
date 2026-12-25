@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="86">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#fc855e">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Envy shows you what you want. Use it as a map and leave the grudge.</h2></section>
+<section class="band cols how">
     <div><h2>Comparing ourselves to the wrong people</h2><p>Envy is triggered by comparison with peers, not with the very rich. It can lead to destructive choices: sabotaging colleagues, overspending, or preferring outcomes where everyone loses as long as others don’t gain more. Envy is common, yet rarely admitted.</p></div>
     <aside><h3>From the research</h3><p>Charlie Munger noted that envy is the only deadly sin with no fun in it. The ‘keeping up with the Joneses’ dynamic drives consumption that does not increase happiness.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Social media</h3><p>Her kitchen, her holiday, her abs.</p><p class="move"><b>Do this</b>You’re comparing your Tuesday with her best five seconds. Mute the accounts that make you feel small.</p></div><div><h3>At work</h3><p>A colleague gets the promotion.</p><p class="move"><b>Do this</b>Congratulate them the same day. Then ask them how they did it.</p></div><div><h3>Friends</h3><p>An old friend’s success stings.</p><p class="move"><b>Do this</b>Ask which part you envy: the money, the freedom or the praise? That’s your clue.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If someone’s good news stings, <b>I’ll write down exactly what I’d like to have too.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I swap my whole life with theirs, or only that one bit?</p></div><div><h3>Try this week</h3><p>Compare yourself with one person only: you, five years ago. List what that person would envy.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Solnick and Hemenway (1998) found that many people would prefer to earn $50,000 when others earn $25,000 rather than $100,000 when others earn $200,000. People envy their brother-in-law’s raise more than a billionaire’s fortune.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Compare yourself with your past self, not with peers.</li><li>Limit exposure to curated social media comparisons.</li><li>Turn envy into a signal of what you value, then pursue it directly.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Notice when someone else’s good news makes you feel worse about your own situation.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>The kind of envy that says “I’d like that too” gets people moving. The kind that says “I wish they’d lose it” only costs you.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Envy is what you feel. Social comparison bias is keeping someone down because of it.</p><a class="near g-social" href="bias-72.html"><img src="images/biases/thumbs/72.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Social Comparison Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Solnick and Hemenway’s study, what did many people prefer?</b></p><p>Earning $50,000 while others earn $25,000. Relative position mattered more to many than absolute income.</p></li><li><p><b>Whom are you most likely to envy?</b></p><p>A peer with a similar background who got a promotion. Envy arises from comparisons with similar people.</p></li><li><p><b>What is a healthy way to use envy?</b></p><p>Treat it as a signal of what you value and work towards it. Envy can reveal goals; acting on them is more constructive than resentment.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":86,"title":"Envy","category":"social","quiz":[{"q":"In Solnick and Hemenway’s study, what did many people prefer?","options":["Earning $100,000 while others earn $200,000","Earning $50,000 while others earn $25,000","Earning the same as others","They had no preference"],"answer":1,"why":"Relative position mattered more to many than absolute income."},{"q":"Whom are you most likely to envy?","options":["A famous athlete","A historical figure","A distant billionaire","A peer with a similar background who got a promotion"],"answer":3,"why":"Envy arises from comparisons with similar people."},{"q":"What is a healthy way to use envy?","options":["Avoid all successful people","Criticise the envied person","Hide it completely","Treat it as a signal of what you value and work towards it"],"answer":3,"why":"Envy can reveal goals; acting on them is more constructive than resentment."}],"probes":["Whom do I compare myself to — and why?","How does social media amplify envy?","What is the difference between benign and malicious envy?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":86,"title":"Envy","category":"social","quiz":[{"q":"In Solnick and Hemenway’s study, what did many people prefer?","options":["Earning $100,000 while others earn $200,000","Earning $50,000 while others earn $25,000","Earning the same as others","They had no preference"],"answer":1,"why":"Relative position mattered more to many than absolute income."},{"q":"Whom are you most likely to envy?","options":["A famous athlete","A historical figure","A distant billionaire","A peer with a similar background who got a promotion"],"answer":3,"why":"Envy arises from comparisons with similar people."},{"q":"What is a healthy way to use envy?","options":["Avoid all successful people","Criticise the envied person","Hide it completely","Treat it as a signal of what you value and work towards it"],"answer":3,"why":"Envy can reveal goals; acting on them is more constructive than resentment."}],"probes":["Whom do I compare myself to — and why?","How does social media amplify envy?","What is the difference between benign and malicious envy?"],"when":"someone’s good news stings","then":"I’ll write down exactly what I’d like to have too."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

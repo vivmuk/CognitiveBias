@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-memory" data-bias-id="11">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:12;--hero:#87cfef">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Easy to remember isn’t the same as likely to happen.</h2></section>
+<section class="band cols how">
     <div><h2>What comes to mind, comes to count</h2><p>Memory is a poor statistics department. Plane crashes, shark attacks and terrorist attacks are memorable and heavily reported, so they feel common; diabetes, falls and car accidents kill far more people but rarely make headlines. We also prefer wrong information that is easy to recall over correct information that is hard to find.</p></div>
     <aside><h3>From the research</h3><p>Tversky and Kahneman (1973) showed people judge English words starting with ‘k’ to be more common than words with ‘k’ as the third letter — because the former are easier to retrieve, although the latter are more frequent.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Travel</h3><p>You’re nervous on the plane and relaxed in the taxi to the airport.</p><p class="move"><b>Do this</b>The drive is the riskier part. Buckle up in the taxi and read on the plane.</p></div><div><h3>Family</h3><p>A frightening news story makes you ban something your child has always done safely.</p><p class="move"><b>Do this</b>Look up how often it really happens before changing the rule.</p></div><div><h3>At work</h3><p>You judge a colleague’s year by last week’s mistake.</p><p class="move"><b>Do this</b>Read through your notes from all twelve months first.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If an example jumps to mind straight away, <b>I’ll ask what the numbers say before I believe it.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Is this common, or just memorable?</p></div><div><h3>Try this week</h3><p>List your five biggest worries. Look up the real odds of two of them, and of one boring risk like falling at home.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>After a widely publicised plane crash, many people switch to driving for their next trip, even though per kilometre driving is far more dangerous. Studies after 9/11 estimated that the shift from flying to driving in the US led to well over a thousand additional road deaths in the following year.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Replace recalled examples with base-rate statistics.</li><li>Ask what is common but boring — and therefore under-reported.</li><li>In meetings, collect evidence systematically instead of relying on whoever remembers the most vivid case.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>When estimating a risk or frequency, ask where your examples came from. If they came from news, social media or one vivid story, look up the actual numbers.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>For everyday things you’ve seen many times yourself, what comes to mind is a decent guide.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Availability is about what’s easy to recall. Salience is about what stands out right now.</p><a class="near g-memory" href="bias-83.html"><img src="images/biases/thumbs/83.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Salience Effect</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>Are there more English words that begin with the letter K, or words with K as the third letter?</b></p><p>More have K as the third letter. Words with K in third position are more common, but words starting with K are easier to retrieve — a classic availability demonstration.</p></li><li><p><b>After a friend is burgled, you estimate your neighbourhood’s burglary rate has doubled. What is the best corrective step?</b></p><p>Check police statistics for your area over several years. A vivid personal case inflates perceived frequency. Statistical base rates replace the ease-of-recall estimate.</p></li><li><p><b>A risk committee spends most of its time on a dramatic cyber-attack scenario and little on routine supplier failure, which historically caused ten times more losses. Which bias best explains this allocation?</b></p><p>Availability bias. Dramatic, easily imagined risks capture attention regardless of their actual frequency or historical cost.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":11,"title":"Availability Bias","category":"memory","quiz":[{"q":"Are there more English words that begin with the letter K, or words with K as the third letter?","options":["More words begin with K","About the same","More have K as the third letter","It depends on the dictionary"],"answer":2,"why":"Words with K in third position are more common, but words starting with K are easier to retrieve — a classic availability demonstration."},{"q":"After a friend is burgled, you estimate your neighbourhood’s burglary rate has doubled. What is the best corrective step?","options":["Buy an alarm immediately","Ask neighbours if they feel unsafe","Read local news more closely","Check police statistics for your area over several years"],"answer":3,"why":"A vivid personal case inflates perceived frequency. Statistical base rates replace the ease-of-recall estimate."},{"q":"A risk committee spends most of its time on a dramatic cyber-attack scenario and little on routine supplier failure, which historically caused ten times more losses. Which bias best explains this allocation?","options":["Availability bias","The sunk cost fallacy","Authority bias","Ambiguity aversion"],"answer":0,"why":"Dramatic, easily imagined risks capture attention regardless of their actual frequency or historical cost."}],"probes":["Which risks do I overrate because they are memorable?","How did availability bias shape behaviour after 9/11?","How can a team audit its risk register for availability bias?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":11,"title":"Availability Bias","category":"memory","quiz":[{"q":"Are there more English words that begin with the letter K, or words with K as the third letter?","options":["More words begin with K","About the same","More have K as the third letter","It depends on the dictionary"],"answer":2,"why":"Words with K in third position are more common, but words starting with K are easier to retrieve — a classic availability demonstration."},{"q":"After a friend is burgled, you estimate your neighbourhood’s burglary rate has doubled. What is the best corrective step?","options":["Buy an alarm immediately","Ask neighbours if they feel unsafe","Read local news more closely","Check police statistics for your area over several years"],"answer":3,"why":"A vivid personal case inflates perceived frequency. Statistical base rates replace the ease-of-recall estimate."},{"q":"A risk committee spends most of its time on a dramatic cyber-attack scenario and little on routine supplier failure, which historically caused ten times more losses. Which bias best explains this allocation?","options":["Availability bias","The sunk cost fallacy","Authority bias","Ambiguity aversion"],"answer":0,"why":"Dramatic, easily imagined risks capture attention regardless of their actual frequency or historical cost."}],"probes":["Which risks do I overrate because they are memorable?","How did availability bias shape behaviour after 9/11?","How can a team audit its risk register for availability bias?"],"when":"an example jumps to mind straight away","then":"I’ll ask what the numbers say before I believe it."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

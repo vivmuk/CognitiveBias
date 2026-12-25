@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="29">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:9;--hero:#81c485">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 <section id="try"><div class="intro"><h2>Can you fake a coin toss?</h2></div><div id="lab"></div></section>
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>The coin doesn’t remember, so nothing is “due”.</h2></section>
+<section class="band cols how">
     <div><h2>Chance has no memory</h2><p>A roulette wheel, a coin or a lottery draw has no memory. Each spin is independent; the odds stay the same no matter what happened before. Yet we expect small samples to look like the long-run average, so we bet on reversals that chance does not owe us. The fallacy should not be confused with regression to the mean, which applies to outcomes mixing skill and luck, not to independent events.</p></div>
     <aside><h3>From the research</h3><p>Research on judges, loan officers and baseball umpires (Chen, Moskowitz &amp; Shue, 2016) found that decision-makers were less likely to repeat the same decision after several identical ones — a gambler’s fallacy applied to real cases.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Lottery</h3><p>You avoid last week’s numbers, or play ones that haven’t come up.</p><p class="move"><b>Do this</b>Every draw is fresh. If you play, play for fun.</p></div><div><h3>Family</h3><p>Three girls, so the next one must be a boy.</p><p class="move"><b>Do this</b>It’s about fifty-fifty, every time.</p></div><div><h3>Money</h3><p>The share has fallen five days in a row, so it must bounce.</p><p class="move"><b>Do this</b>Ask what has changed in the company. The streak isn’t a reason.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I think something is due, <b>I’ll ask whether the last result can affect the next one.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Does this thing have a memory?</p></div><div><h3>Try this week</h3><p>Roll a die 30 times and guess the next roll each time. See if your sense of “due” beats one in six.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>On 18 August 1913, at the Monte Carlo casino, the ball landed on black 26 times in a row. Gamblers lost millions betting on red, convinced that the streak must break soon.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Identify whether events are independent or connected.</li><li>Remember that ‘due’ is not a concept in independent chance processes.</li><li>Use long-run statistics, not recent streaks, to set expectations.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether the events are truly independent. If they are, past outcomes carry no information about the next one.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Some things do have memory. After ten cards leave the pack, the odds really change, and a tired machine really is more likely to fail.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Regression says extremes are followed by more average results. It never says the opposite is owed to you.</p><a class="near g-probability" href="bias-19.html"><img src="images/biases/thumbs/19.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Regression to the Mean</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A fair coin has landed heads eight times in a row. What is the probability the next toss is tails?</b></p><p>Exactly 50%. Each toss is independent. The coin has no memory of the streak.</p></li><li><p><b>Which situation is NOT an example of the gambler’s fallacy?</b></p><p>Expecting a top student’s unusually poor exam to be followed by a better one. Exam scores mix skill and luck, so a better score is likely through regression to the mean. The other events are independent.</p></li><li><p><b>Studies of asylum judges found that after approving several cases in a row, judges were…</b></p><p>Less likely to approve the next one. Judges acted as if decisions should ‘balance out’, a gambler’s fallacy in a setting where each case should be independent.</p></li></ol></noscript>
@@ -69,17 +82,18 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":29,"title":"Gambler’s Fallacy","category":"probability","quiz":[{"q":"A fair coin has landed heads eight times in a row. What is the probability the next toss is tails?","options":["Much higher than 50%","Impossible to tell","Lower than 50%, since heads is ‘hot’","Exactly 50%"],"answer":3,"why":"Each toss is independent. The coin has no memory of the streak."},{"q":"Which situation is NOT an example of the gambler’s fallacy?","options":["Expecting a girl after four boys","Expecting a top student’s unusually poor exam to be followed by a better one","Betting on red after many blacks at roulette","Believing a lottery number is due because it hasn’t come up for months"],"answer":1,"why":"Exam scores mix skill and luck, so a better score is likely through regression to the mean. The other events are independent."},{"q":"Studies of asylum judges found that after approving several cases in a row, judges were…","options":["Unaffected","More likely to postpone","More likely to approve the next one","Less likely to approve the next one"],"answer":3,"why":"Judges acted as if decisions should ‘balance out’, a gambler’s fallacy in a setting where each case should be independent."}],"probes":["Where do I expect randomness to ‘balance out’?","How is the gambler’s fallacy different from regression to the mean?","Explain the Monte Carlo 1913 streak."]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/lab.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":29,"title":"Gambler’s Fallacy","category":"probability","quiz":[{"q":"A fair coin has landed heads eight times in a row. What is the probability the next toss is tails?","options":["Much higher than 50%","Impossible to tell","Lower than 50%, since heads is ‘hot’","Exactly 50%"],"answer":3,"why":"Each toss is independent. The coin has no memory of the streak."},{"q":"Which situation is NOT an example of the gambler’s fallacy?","options":["Expecting a girl after four boys","Expecting a top student’s unusually poor exam to be followed by a better one","Betting on red after many blacks at roulette","Believing a lottery number is due because it hasn’t come up for months"],"answer":1,"why":"Exam scores mix skill and luck, so a better score is likely through regression to the mean. The other events are independent."},{"q":"Studies of asylum judges found that after approving several cases in a row, judges were…","options":["Unaffected","More likely to postpone","More likely to approve the next one","Less likely to approve the next one"],"answer":3,"why":"Judges acted as if decisions should ‘balance out’, a gambler’s fallacy in a setting where each case should be independent."}],"probes":["Where do I expect randomness to ‘balance out’?","How is the gambler’s fallacy different from regression to the mean?","Explain the Monte Carlo 1913 streak."],"when":"I think something is due","then":"I’ll ask whether the last result can affect the next one."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/lab.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

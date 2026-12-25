@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="18">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:9;--hero:#fa855a">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>People do what they’re rewarded for, whatever you meant by it.</h2></section>
+<section class="band cols how">
     <div><h2>People do what you pay for</h2><p>Incentives change behaviour faster than persuasion, values or rules. But they reward what is measured, not what is meant. When the metric and the goal diverge, people optimise the metric. Charlie Munger said he underestimated the power of incentives his whole life. To understand behaviour, look first at what people are paid to do.</p></div>
     <aside><h3>From the research</h3><p>This tendency underlies Goodhart’s law: when a measure becomes a target, it ceases to be a good measure. Munger’s advice: “Never ask a barber if you need a haircut.”</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Parenting</h3><p>You pay per book read, and suddenly the books are very short.</p><p class="move"><b>Do this</b>Reward the thing you want: talk about the story over an ice cream.</p></div><div><h3>Advice</h3><p>The salesperson recommends the plan with the biggest commission.</p><p class="move"><b>Do this</b>Ask “How are you paid?” before you ask “What should I buy?”</p></div><div><h3>Yourself</h3><p>You reward a workout with a cake.</p><p class="move"><b>Do this</b>Choose a reward that doesn’t undo the goal, like a long bath or a new podcast.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If someone’s behaviour puzzles me, <b>I’ll ask what they’re being rewarded for.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">How would a lazy or sneaky person win this game?</p></div><div><h3>Try this week</h3><p>Look at one rule or reward at home or work. Write down the easiest way to cheat it, then fix that.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Under French colonial rule in Hanoi, authorities paid a bounty for every rat tail delivered. Soon rat-catchers were cutting off tails and releasing rats to breed, and some began farming them. Lawyers paid by the hour are similarly not rewarded for finishing quickly.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Before introducing an incentive, list how a cynical person could game it.</li><li>Reward outcomes as close to the true goal as possible, not proxies.</li><li>When taking advice, understand the adviser’s incentives first.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask: who is paid how, and for what? Where could someone hit the target without achieving the goal?</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Incentives work very well when the reward and the goal are the same thing.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Here, rewards work too well on the wrong target. In motivation crowding, they kill the good will.</p><a class="near g-social" href="bias-56.html"><img src="images/biases/thumbs/56.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Motivation Crowding</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A call centre rewards agents for short average call times. What is the most likely side effect?</b></p><p>Agents ending or transferring calls before problems are solved. Agents optimise the measured metric (duration), not the goal (solving problems), so calls get shorter and repeat calls rise.</p></li><li><p><b>What does Goodhart’s law say?</b></p><p>When a measure becomes a target, it ceases to be a good measure. Once people are rewarded for hitting a number, they find ways to hit it that break its link to the underlying goal.</p></li><li><p><b>A financial adviser recommends a product that pays him commission. What is the best response?</b></p><p>Ask how he is paid and seek a second opinion from someone without that incentive. The issue is not honesty but structure: incentives bias judgement even in sincere people. Independent advice corrects for it.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":18,"title":"Incentive Super-Response Tendency","category":"social","quiz":[{"q":"A call centre rewards agents for short average call times. What is the most likely side effect?","options":["Lower absenteeism","Better customer satisfaction","Fewer calls overall","Agents ending or transferring calls before problems are solved"],"answer":3,"why":"Agents optimise the measured metric (duration), not the goal (solving problems), so calls get shorter and repeat calls rise."},{"q":"What does Goodhart’s law say?","options":["When a measure becomes a target, it ceases to be a good measure","People prefer intrinsic rewards","Incentives always improve performance","Bonuses should be paid annually"],"answer":0,"why":"Once people are rewarded for hitting a number, they find ways to hit it that break its link to the underlying goal."},{"q":"A financial adviser recommends a product that pays him commission. What is the best response?","options":["Accept, as he is the expert","Negotiate the fee down","Assume he is dishonest","Ask how he is paid and seek a second opinion from someone without that incentive"],"answer":3,"why":"The issue is not honesty but structure: incentives bias judgement even in sincere people. Independent advice corrects for it."}],"probes":["Which incentives in my team might be gamed?","How do I design a bonus that resists Goodhart’s law?","Why did Munger call incentives the most powerful force?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":18,"title":"Incentive Super-Response Tendency","category":"social","quiz":[{"q":"A call centre rewards agents for short average call times. What is the most likely side effect?","options":["Lower absenteeism","Better customer satisfaction","Fewer calls overall","Agents ending or transferring calls before problems are solved"],"answer":3,"why":"Agents optimise the measured metric (duration), not the goal (solving problems), so calls get shorter and repeat calls rise."},{"q":"What does Goodhart’s law say?","options":["When a measure becomes a target, it ceases to be a good measure","People prefer intrinsic rewards","Incentives always improve performance","Bonuses should be paid annually"],"answer":0,"why":"Once people are rewarded for hitting a number, they find ways to hit it that break its link to the underlying goal."},{"q":"A financial adviser recommends a product that pays him commission. What is the best response?","options":["Accept, as he is the expert","Negotiate the fee down","Assume he is dishonest","Ask how he is paid and seek a second opinion from someone without that incentive"],"answer":3,"why":"The issue is not honesty but structure: incentives bias judgement even in sincere people. Independent advice corrects for it."}],"probes":["Which incentives in my team might be gamed?","How do I design a bonus that resists Goodhart’s law?","Why did Munger call incentives the most powerful force?"],"when":"someone’s behaviour puzzles me","then":"I’ll ask what they’re being rewarded for."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

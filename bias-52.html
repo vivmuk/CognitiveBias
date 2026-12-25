@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="52">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:13;--hero:#f87d57">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Hearing a reason isn’t the same as hearing a good one.</h2></section>
+<section class="band cols how">
     <div><h2>Any reason is better than none</h2><p>The word ‘because’ triggers an automatic acceptance routine: a justification signals that the request is legitimate. People rarely check whether the reason actually adds information. This makes explanations powerful tools of persuasion — and makes waiting, delays and rules far easier to accept when they are explained.</p></div>
     <aside><h3>From the research</h3><p>Langer’s effect was strongest for small requests. For larger favours (20 copies), empty reasons no longer worked — people started to process the justification mindfully.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Queues</h3><p>“Can I go first? I have to pay.”</p><p class="move"><b>Do this</b>So does everyone. Say yes because you want to be kind, not because of the “because”.</p></div><div><h3>Bills</h3><p>“Prices are rising due to adjustments.”</p><p class="move"><b>Do this</b>Ask what exactly was adjusted, and whether there’s a cheaper plan.</p></div><div><h3>Parenting</h3><p>“Because I said so.”</p><p class="move"><b>Do this</b>Give the real reason in one sentence. Children cooperate more, and it checks whether you have one.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I hear a “because”, <b>I’ll repeat the reason in my head and see if it explains anything.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would the opposite reason have worked just as well?</p></div><div><h3>Try this week</h3><p>Give a real reason with every request you make for a week. Notice how much more often you get a yes.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In Ellen Langer’s copy-machine experiment (1978), 60% let someone cut the queue who asked ‘May I use the Xerox machine?’ Adding ‘because I have to make copies’ — no new information — raised compliance to 93%, almost as high as with a real reason (94%).</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Separate the existence of a reason from its quality.</li><li>For important requests, ask ‘Why does that justify it?’</li><li>When leading others, always give the real reason — it builds acceptance.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>When you agree to something, ask whether the reason you were given actually justifies it, or merely sounds like a reason.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>For small favours, any reason will do, and life’s nicer that way.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>An empty “because” is a small one. Twaddle is a whole speech of them.</p><a class="near g-social" href="bias-57.html"><img src="images/biases/thumbs/57.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Twaddle Tendency</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Langer’s study, what happened when people asked to cut the queue ‘because I have to make copies’?</b></p><p>Compliance rose to almost the same level as with a genuine reason. The empty reason raised compliance from 60% to 93% — the word ‘because’ did the work.</p></li><li><p><b>When did empty reasons stop working in Langer’s experiment?</b></p><p>When the request was larger, so people paid closer attention. Bigger stakes triggered mindful processing, exposing the empty reason.</p></li><li><p><b>An airline announces ‘a delay due to operational reasons’. Why do passengers stay calmer than with no explanation?</b></p><p>The presence of a reason — even a vague one — increases acceptance. An explanation, however thin, signals legitimacy and reduces frustration.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":52,"title":"The ‘Because’ Justification","category":"social","quiz":[{"q":"In Langer’s study, what happened when people asked to cut the queue ‘because I have to make copies’?","options":["Compliance rose to almost the same level as with a genuine reason","People became angry","No change","Compliance fell"],"answer":0,"why":"The empty reason raised compliance from 60% to 93% — the word ‘because’ did the work."},{"q":"When did empty reasons stop working in Langer’s experiment?","options":["When the request was larger, so people paid closer attention","For small requests","When the requester was a woman","In the afternoon"],"answer":0,"why":"Bigger stakes triggered mindful processing, exposing the empty reason."},{"q":"An airline announces ‘a delay due to operational reasons’. Why do passengers stay calmer than with no explanation?","options":["Airlines offer compensation","Passengers are patient","They understand aviation","The presence of a reason — even a vague one — increases acceptance"],"answer":3,"why":"An explanation, however thin, signals legitimacy and reduces frustration."}],"probes":["Where am I accepting empty justifications?","How can I give better reasons when leading change?","What were the details of the Xerox experiment?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":52,"title":"The ‘Because’ Justification","category":"social","quiz":[{"q":"In Langer’s study, what happened when people asked to cut the queue ‘because I have to make copies’?","options":["Compliance rose to almost the same level as with a genuine reason","People became angry","No change","Compliance fell"],"answer":0,"why":"The empty reason raised compliance from 60% to 93% — the word ‘because’ did the work."},{"q":"When did empty reasons stop working in Langer’s experiment?","options":["When the request was larger, so people paid closer attention","For small requests","When the requester was a woman","In the afternoon"],"answer":0,"why":"Bigger stakes triggered mindful processing, exposing the empty reason."},{"q":"An airline announces ‘a delay due to operational reasons’. Why do passengers stay calmer than with no explanation?","options":["Airlines offer compensation","Passengers are patient","They understand aviation","The presence of a reason — even a vague one — increases acceptance"],"answer":3,"why":"An explanation, however thin, signals legitimacy and reduces frustration."}],"probes":["Where am I accepting empty justifications?","How can I give better reasons when leading change?","What were the details of the Xerox experiment?"],"when":"I hear a “because”","then":"I’ll repeat the reason in my head and see if it explains anything."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

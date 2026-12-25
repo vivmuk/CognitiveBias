@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="66">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:9;--hero:#fbb625">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>If you love it, look for the risks. If you hate it, look for the benefits.</h2></section>
+<section class="band cols how">
     <div><h2>Feelings as shortcuts</h2><p>Instead of weighing pros and cons separately, we consult a feeling. If we like something, we judge its risks low and benefits high; if we dislike it, the reverse. This makes risks and benefits seem inversely related, even when in reality they often rise together.</p></div>
     <aside><h3>From the research</h3><p>Paul Slovic coined the affect heuristic. Under time pressure, people rely on it even more, which is why rushed risk decisions are especially affect-driven.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Travel</h3><p>You love motorbikes, so they don’t seem that dangerous.</p><p class="move"><b>Do this</b>Look up the figures on a day when you’re not in the shop.</p></div><div><h3>Food</h3><p>It’s “natural”, so it must be safe.</p><p class="move"><b>Do this</b>So are poisonous mushrooms. Read the dose, not the word.</p></div><div><h3>Mood</h3><p>You’re in a great mood and you say yes to everything.</p><p class="move"><b>Do this</b>Say “I’ll tell you tomorrow.” Sunny days make everything look like a good idea.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I have a strong feeling about something, <b>I’ll write one risk and one benefit before I decide.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">What would I think about this on a bad day?</p></div><div><h3>Try this week</h3><p>Take something you dislike on instinct and list three real benefits. Then list three risks of something you love.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Finucane, Alhakami, Slovic and Johnson (2000) found that giving people information about the benefits of a technology such as nuclear power reduced their perception of its risks — without any information about risk. A good mood on a sunny day is even associated with slightly higher stock market returns (Hirshleifer &amp; Shumway, 2003).</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Evaluate risks and benefits separately, preferably with numbers.</li><li>Notice your gut reaction, then deliberately argue the opposite case.</li><li>Delay important decisions when you are in a strong mood.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether your risk and benefit assessments always point the same way as your feeling. Real risks and benefits are often independent.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Feelings are a fast summary of experience. Trust them more where you’ve had a lot of it.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>The affect heuristic is any quick feeling. The halo is one trait colouring the others.</p><a class="near g-memory" href="bias-38.html"><img src="images/biases/thumbs/38.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Halo Effect</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>People were told about the benefits of a technology but nothing about its risks. What happened to their risk perception?</b></p><p>It decreased — liking the technology lowered perceived risk. The affect heuristic links liking with low perceived risk, even without new risk information.</p></li><li><p><b>Under the affect heuristic, how do people tend to see risks and benefits?</b></p><p>As inversely related — high benefit, low risk. A single feeling drives both judgements in opposite directions.</p></li><li><p><b>You love a startup’s founder and product. What is the best way to assess the investment?</b></p><p>Assess the risks separately and in writing, as if you disliked the company. Separating risk analysis from affect counteracts the halo of liking.</p></li></ol></noscript>
@@ -58,7 +71,7 @@
     <figure id="out"><span>Your picture will appear here.</span></figure>
 </div></section>
 <form class="dock" id="dock"><label class="sr-only" for="dock-in">Ask the mentor</label><input type="text" id="dock-in" placeholder="Ask the mentor about this" autocomplete="off"><button class="btn">Ask</button></form>
-<nav class="next" aria-label="More biases"><a class="tile g-decision" style="--hero:#fcbc2f" href="bias-65.html"><img src="images/biases/thumbs/65.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Volunteer’s Folly</b></a><a class="tile g-memory" style="--hero:var(--gd)" href="bias-67.html"><span>Next</span><b>Introspection Illusion</b></a></nav>
+<nav class="next" aria-label="More biases"><a class="tile g-decision" style="--hero:#fcbc2f" href="bias-65.html"><img src="images/biases/thumbs/65.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Volunteer’s Folly</b></a><a class="tile g-memory" style="--hero:var(--gd)" href="bias-67.html"><img src="images/biases/drawn/67.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Introspection Illusion</b></a></nav>
 </main>
 <aside class="mentor" id="mentor" hidden aria-label="Mentor">
     <header><b>Affect Heuristic</b><button type="button" id="fresh">Start over</button><button type="button" id="shut">Close</button></header>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":66,"title":"Affect Heuristic","category":"decision","quiz":[{"q":"People were told about the benefits of a technology but nothing about its risks. What happened to their risk perception?","options":["It decreased — liking the technology lowered perceived risk","It became random","It increased","It stayed the same"],"answer":0,"why":"The affect heuristic links liking with low perceived risk, even without new risk information."},{"q":"Under the affect heuristic, how do people tend to see risks and benefits?","options":["As independent","As both high","As inversely related — high benefit, low risk","As both low"],"answer":2,"why":"A single feeling drives both judgements in opposite directions."},{"q":"You love a startup’s founder and product. What is the best way to assess the investment?","options":["Trust your enthusiasm","Invest quickly before others","Assess the risks separately and in writing, as if you disliked the company","Ask the founder"],"answer":2,"why":"Separating risk analysis from affect counteracts the halo of liking."}],"probes":["Which of my risk judgements are driven by feelings?","How does mood affect investors?","Explain Slovic’s work on risk perception."]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":66,"title":"Affect Heuristic","category":"decision","quiz":[{"q":"People were told about the benefits of a technology but nothing about its risks. What happened to their risk perception?","options":["It decreased — liking the technology lowered perceived risk","It became random","It increased","It stayed the same"],"answer":0,"why":"The affect heuristic links liking with low perceived risk, even without new risk information."},{"q":"Under the affect heuristic, how do people tend to see risks and benefits?","options":["As independent","As both high","As inversely related — high benefit, low risk","As both low"],"answer":2,"why":"A single feeling drives both judgements in opposite directions."},{"q":"You love a startup’s founder and product. What is the best way to assess the investment?","options":["Trust your enthusiasm","Invest quickly before others","Assess the risks separately and in writing, as if you disliked the company","Ask the founder"],"answer":2,"why":"Separating risk analysis from affect counteracts the halo of liking."}],"probes":["Which of my risk judgements are driven by feelings?","How does mood affect investors?","Explain Slovic’s work on risk perception."],"when":"I have a strong feeling about something","then":"I’ll write one risk and one benefit before I decide."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

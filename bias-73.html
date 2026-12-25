@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-memory" data-bias-id="73">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#91d1ee">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 <section id="try"><div class="intro"><h2>Fifteen words, one look</h2></div><div id="lab"></div></section>
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>First and last stick. Take notes on everything in between.</h2></section>
+<section class="band cols how">
     <div><h2>First and last impressions win</h2><p>When we form an impression, the first information sets the frame for interpreting the rest (primacy). When we recall information later, the most recent items are freshest (recency). Order alone — not importance — can decide how something is judged.</p></div>
     <aside><h3>From the research</h3><p>Primacy dominates when we form impressions immediately; recency dominates when there is a delay before judgement. Both can occur in the same list, producing a U-shaped ‘serial position curve’.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Interviews and dates</h3><p>They had you in the first minute, and you stopped evaluating.</p><p class="move"><b>Do this</b>Decide on five questions beforehand and score every answer.</p></div><div><h3>Presenting</h3><p>You save your best point for the middle.</p><p class="move"><b>Do this</b>Open with it, close with it, and hide the boring bits between.</p></div><div><h3>Holidays</h3><p>One awful last day spoils a lovely week.</p><p class="move"><b>Do this</b>Plan something good for the last evening. You’ll remember that one.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’m comparing several people or things, <b>I’ll write a score after each one.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I think the same if I’d met them in a different order?</p></div><div><h3>Try this week</h3><p>Flat hunting, shopping or interviewing? Write down two lines on each before you see the next.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Solomon Asch (1946) described a person as ‘intelligent, industrious, impulsive, critical, stubborn, envious’ to one group and in the reverse order to another. The first group rated the person far more positively. In interviews, the first minutes and the last answer often dominate evaluation.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Write notes on every item, not just first and last.</li><li>Evaluate candidates or proposals on structured criteria.</li><li>Present your strongest arguments first and last — and watch for others doing the same.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether your judgement would change if the information had been presented in a different order.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>When you’re the one speaking, use it. A strong start and a strong finish are good manners.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>A halo spreads from a strong trait. Primacy gives the same power to whatever came first.</p><a class="near g-memory" href="bias-38.html"><img src="images/biases/thumbs/38.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Halo Effect</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Asch’s study, why was the person described as ‘intelligent … envious’ rated better than ‘envious … intelligent’?</b></p><p>The first traits framed how the later ones were interpreted. Primacy: early information colours the interpretation of everything after it.</p></li><li><p><b>A panel interviews ten candidates in a row and decides the next week. Which candidates may benefit from position alone?</b></p><p>The first and last candidates. Serial position effects favour the beginning and the end of a sequence.</p></li><li><p><b>What is the best countermeasure in sequential evaluations?</b></p><p>Scoring each candidate on structured criteria immediately after each interview. Immediate structured scoring reduces the influence of position on memory.</p></li></ol></noscript>
@@ -69,17 +82,18 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":73,"title":"Primacy and Recency Effects","category":"memory","quiz":[{"q":"In Asch’s study, why was the person described as ‘intelligent … envious’ rated better than ‘envious … intelligent’?","options":["Different traits","Random variation","The first traits framed how the later ones were interpreted","The second group was more critical"],"answer":2,"why":"Primacy: early information colours the interpretation of everything after it."},{"q":"A panel interviews ten candidates in a row and decides the next week. Which candidates may benefit from position alone?","options":["Only the first","The first and last candidates","Only the last","Those in the middle"],"answer":1,"why":"Serial position effects favour the beginning and the end of a sequence."},{"q":"What is the best countermeasure in sequential evaluations?","options":["Shorter sessions only","Trusting the overall impression","Scoring each candidate on structured criteria immediately after each interview","Interviewing in alphabetical order"],"answer":2,"why":"Immediate structured scoring reduces the influence of position on memory."}],"probes":["How does order affect my evaluations?","How should I structure a presentation using these effects?","Explain the serial position curve."]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/lab.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":73,"title":"Primacy and Recency Effects","category":"memory","quiz":[{"q":"In Asch’s study, why was the person described as ‘intelligent … envious’ rated better than ‘envious … intelligent’?","options":["Different traits","Random variation","The first traits framed how the later ones were interpreted","The second group was more critical"],"answer":2,"why":"Primacy: early information colours the interpretation of everything after it."},{"q":"A panel interviews ten candidates in a row and decides the next week. Which candidates may benefit from position alone?","options":["Only the first","The first and last candidates","Only the last","Those in the middle"],"answer":1,"why":"Serial position effects favour the beginning and the end of a sequence."},{"q":"What is the best countermeasure in sequential evaluations?","options":["Shorter sessions only","Trusting the overall impression","Scoring each candidate on structured criteria immediately after each interview","Interviewing in alphabetical order"],"answer":2,"why":"Immediate structured scoring reduces the influence of position on memory."}],"probes":["How does order affect my evaluations?","How should I structure a presentation using these effects?","Explain the serial position curve."],"when":"I’m comparing several people or things","then":"I’ll write a score after each one."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/lab.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

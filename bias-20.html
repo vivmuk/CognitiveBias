@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="20">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#fcba22">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Judge the decision by what you knew then, not by how it turned out.</h2></section>
+<section class="band cols how">
     <div><h2>Judging decisions by their results</h2><p>Results are visible and easy to evaluate; the quality of a decision is not. In an uncertain world, good decisions sometimes lead to bad results and reckless ones sometimes succeed. Judging by outcomes teaches the wrong lessons: it rewards luck, punishes prudent risk-taking and encourages people to hide reasonable bets that might fail.</p></div>
     <aside><h3>From the research</h3><p>Baron and Hershey (1988) showed that people rated an identical medical decision as worse when they were told the patient died than when the patient survived — the outcome contaminated the judgement of the choice itself.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Driving</h3><p>You drove home after three drinks and nothing happened.</p><p class="move"><b>Do this</b>It was still a bad decision. Luck isn’t a seal of approval.</p></div><div><h3>Career</h3><p>The job you chose carefully didn’t work out.</p><p class="move"><b>Do this</b>Look at how you chose. If the process was sound, use it again.</p></div><div><h3>Family</h3><p>You’re angry about a holiday ruined by rain.</p><p class="move"><b>Do this</b>Did anyone know it would rain? If not, nobody chose badly.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’m judging a decision, <b>I’ll write what was known at the time before I look at the result.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I make the same choice again with the same information?</p></div><div><h3>Try this week</h3><p>Name one good decision that turned out badly and one bad decision you got away with.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Imagine a million monkeys picking stocks at random. After ten years, a handful will have spectacular records purely by chance, and the media will celebrate them as geniuses. Similarly, a surgeon judged only by whether her last three patients survived tells you almost nothing.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Evaluate decisions on information, process and reasoning available at the time.</li><li>Use large samples before judging skill from results.</li><li>Reward people for well-reasoned decisions even when they don’t pay off.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask what was known at the time, what alternatives were considered and how risks were weighed. Would you call it a good decision if the dice had landed differently?</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Over many decisions, results do tell you about quality. Over one, they mostly tell you about luck.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Outcome bias misjudges the decision. Hindsight bias misremembers what you knew.</p><a class="near g-memory" href="bias-14.html"><img src="images/biases/thumbs/14.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Hindsight Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>Two poker players both go all-in with the same strong hand. One wins, one loses to a lucky draw. How should their decisions be rated?</b></p><p>Both made equally good decisions. Identical decisions under identical information have identical quality. Only the luck differed.</p></li><li><p><b>In Baron and Hershey’s study, what changed participants’ rating of a surgeon’s decision?</b></p><p>Whether they were told the patient lived or died. The decision was identical; only the outcome differed, yet ratings changed — the definition of outcome bias.</p></li><li><p><b>A manager wants to evaluate a new hire’s decision quality fairly. What is the best method?</b></p><p>Review a sample of decisions with the reasoning documented at the time. Documented reasoning lets you judge the process independently of luck-driven results.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":20,"title":"Outcome Bias","category":"decision","quiz":[{"q":"Two poker players both go all-in with the same strong hand. One wins, one loses to a lucky draw. How should their decisions be rated?","options":["The winner made the better decision","It can’t be determined","The loser made the better decision because he took more risk","Both made equally good decisions"],"answer":3,"why":"Identical decisions under identical information have identical quality. Only the luck differed."},{"q":"In Baron and Hershey’s study, what changed participants’ rating of a surgeon’s decision?","options":["The surgeon’s experience","Whether they were told the patient lived or died","The cost of the operation","The hospital’s reputation"],"answer":1,"why":"The decision was identical; only the outcome differed, yet ratings changed — the definition of outcome bias."},{"q":"A manager wants to evaluate a new hire’s decision quality fairly. What is the best method?","options":["Compare salaries","Review a sample of decisions with the reasoning documented at the time","Ask the team for gut feelings","Check whether last quarter’s targets were met"],"answer":1,"why":"Documented reasoning lets you judge the process independently of luck-driven results."}],"probes":["Which of my ‘failures’ were actually good decisions?","How do poker players separate luck from skill?","How should leaders reward intelligent risk-taking?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":20,"title":"Outcome Bias","category":"decision","quiz":[{"q":"Two poker players both go all-in with the same strong hand. One wins, one loses to a lucky draw. How should their decisions be rated?","options":["The winner made the better decision","It can’t be determined","The loser made the better decision because he took more risk","Both made equally good decisions"],"answer":3,"why":"Identical decisions under identical information have identical quality. Only the luck differed."},{"q":"In Baron and Hershey’s study, what changed participants’ rating of a surgeon’s decision?","options":["The surgeon’s experience","Whether they were told the patient lived or died","The cost of the operation","The hospital’s reputation"],"answer":1,"why":"The decision was identical; only the outcome differed, yet ratings changed — the definition of outcome bias."},{"q":"A manager wants to evaluate a new hire’s decision quality fairly. What is the best method?","options":["Compare salaries","Review a sample of decisions with the reasoning documented at the time","Ask the team for gut feelings","Check whether last quarter’s targets were met"],"answer":1,"why":"Documented reasoning lets you judge the process independently of luck-driven results."}],"probes":["Which of my ‘failures’ were actually good decisions?","How do poker players separate luck from skill?","How should leaders reward intelligent risk-taking?"],"when":"I’m judging a decision","then":"I’ll write what was known at the time before I look at the result."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="34">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:11;--hero:#82c184">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 <section id="try"><div class="intro"><h2>Fold a sheet of paper to the Moon</h2></div><div id="lab"></div></section>
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Small percentages double. Divide 70 by the rate to see how fast.</h2></section>
+<section class="band cols how">
     <div><h2>Why our intuition is linear</h2><p>Our intuition evolved in a world of linear change. When something grows by a constant percentage, the early phase looks harmless and the late phase explodes. We underestimate compound interest, inflation, viral spread and technology adoption, and we react far too late to exponential threats.</p></div>
     <aside><h3>From the research</h3><p>Studies of ‘exponential growth bias’ show that people underestimate compound interest and, during the COVID-19 pandemic, underestimated the speed of infection growth — which predicted weaker support for early interventions.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Debt</h3><p>A credit card at 20% feels manageable.</p><p class="move"><b>Do this</b>70 ÷ 20 is 3.5, so the debt doubles in three and a half years. Pay that one first.</p></div><div><h3>Saving</h3><p>Putting away 150 a month seems pointless.</p><p class="move"><b>Do this</b>At 7% a year, money doubles about every ten years. Starting early beats saving more.</p></div><div><h3>Health</h3><p>Two kilos a year is nothing.</p><p class="move"><b>Do this</b>It’s twenty in ten years. Act on the trend while it’s small.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I hear “only a few percent a year”, <b>I’ll divide 70 by it to get the doubling time.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Where will this be after five more doublings?</p></div><div><h3>Try this week</h3><p>Work out the doubling time of one debt and one saving you have. Change one of them.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Fold a sheet of paper 0.1 mm thick 50 times and its thickness would exceed the distance from the Earth to the Sun. A pond where water lilies double daily, covering it fully on day 48, is only half covered on day 47.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Use the rule of 70: doubling time ≈ 70 ÷ growth rate (%).</li><li>Plot growth on a logarithmic scale to see the trend.</li><li>Act early on exponential risks — waiting until it looks big is too late.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether the quantity grows by adding or by multiplying. If by a percentage, calculate the doubling time.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Most daily things grow in a straight line, like steps, pages or petrol used. Your gut handles those well.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Induction assumes things stay the same. This is misjudging how fast they change.</p><a class="near g-probability" href="bias-31.html"><img src="images/biases/thumbs/31.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Induction</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>With 7% annual growth, roughly how long does it take for a quantity to double?</b></p><p>About 10 years. Rule of 70: 70 ÷ 7 = 10 years.</p></li><li><p><b>Lily pads double every day and cover a pond on day 48. On which day did they cover half of it?</b></p><p>Day 47. Doubling means the pond was half covered just one day before it was full.</p></li><li><p><b>Cases of an infection double every three days and are currently at 100. Approximately how many in 30 days if nothing changes?</b></p><p>About 100,000. Thirty days is ten doublings: 100 × 2¹⁰ ≈ 102,400. Linear intuition suggests far smaller numbers.</p></li></ol></noscript>
@@ -69,17 +82,18 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":34,"title":"Exponential Growth","category":"probability","quiz":[{"q":"With 7% annual growth, roughly how long does it take for a quantity to double?","options":["About 70 years","About 7 years","About 10 years","About 14 years"],"answer":2,"why":"Rule of 70: 70 ÷ 7 = 10 years."},{"q":"Lily pads double every day and cover a pond on day 48. On which day did they cover half of it?","options":["Day 46","Day 24","Day 47","Day 36"],"answer":2,"why":"Doubling means the pond was half covered just one day before it was full."},{"q":"Cases of an infection double every three days and are currently at 100. Approximately how many in 30 days if nothing changes?","options":["About 1,000,000","About 1,000","About 10,000","About 100,000"],"answer":3,"why":"Thirty days is ten doublings: 100 × 2¹⁰ ≈ 102,400. Linear intuition suggests far smaller numbers."}],"probes":["Where in my life is compounding working for or against me?","Explain the rule of 70.","How did exponential growth bias affect pandemic responses?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/lab.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":34,"title":"Exponential Growth","category":"probability","quiz":[{"q":"With 7% annual growth, roughly how long does it take for a quantity to double?","options":["About 70 years","About 7 years","About 10 years","About 14 years"],"answer":2,"why":"Rule of 70: 70 ÷ 7 = 10 years."},{"q":"Lily pads double every day and cover a pond on day 48. On which day did they cover half of it?","options":["Day 46","Day 24","Day 47","Day 36"],"answer":2,"why":"Doubling means the pond was half covered just one day before it was full."},{"q":"Cases of an infection double every three days and are currently at 100. Approximately how many in 30 days if nothing changes?","options":["About 1,000,000","About 1,000","About 10,000","About 100,000"],"answer":3,"why":"Thirty days is ten doublings: 100 × 2¹⁰ ≈ 102,400. Linear intuition suggests far smaller numbers."}],"probes":["Where in my life is compounding working for or against me?","Explain the rule of 70.","How did exponential growth bias affect pandemic responses?"],"when":"I hear “only a few percent a year”","then":"I’ll divide 70 by it to get the doubling time."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/lab.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

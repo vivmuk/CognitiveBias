@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="51">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:11;--hero:#fdb622">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Your future self will be just as tempted, so decide for them now.</h2></section>
+<section class="band cols how">
     <div><h2>Why ‘now’ beats ‘later’ — inconsistently</h2><p>A rational discount rate would be constant: a day’s wait should cost the same whether it is today versus tomorrow or day 365 versus day 366. Instead, our discount curve is steep near the present and flat in the distance. That is why we make patient plans for the future and abandon them when the future arrives.</p></div>
     <aside><h3>From the research</h3><p>Richard Thaler and Shlomo Benartzi’s ‘Save More Tomorrow’ programme (2004) asked employees to commit future pay rises to savings. Because the cost lay in the future, participation was high — and savings rates roughly tripled over a few years.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Saving</h3><p>You’ll start next month, when things calm down.</p><p class="move"><b>Do this</b>Set up a transfer for the day after payday. Do it now, before you turn the page.</p></div><div><h3>Food</h3><p>The biscuits are in the cupboard and you’ll have just one.</p><p class="move"><b>Do this</b>Win the fight in the shop, once, instead of in the kitchen every night.</p></div><div><h3>Sleep</h3><p>One more episode.</p><p class="move"><b>Do this</b>Turn off autoplay today, when you’re not tired.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I say “I’ll start on Monday”, <b>I’ll do two minutes of it now.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I still choose this if both were a year away?</p></div><div><h3>Try this week</h3><p>Make one good choice automatic or one bad choice harder: a standing order, a gym date with a friend, an app deleted from your phone.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Asked to choose, many people prefer $100 today over $110 tomorrow, yet prefer $110 in 366 days over $100 in 365 days — the same one-day trade-off, opposite choices. In Walter Mischel’s ‘marshmallow’ studies, children struggled to wait for a second treat when the first was in front of them.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Pre-commit: automate savings and book commitments in advance.</li><li>Remove immediate temptations from view.</li><li>Imagine your future self vividly when making trade-offs.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Compare how you choose for ‘next year’ versus ‘right now’. If you plan to save, exercise or study but don’t when the moment comes, discounting is at work.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Sometimes now really is better. Money you need today, or a moment that won’t come back, shouldn’t wait.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Hyperbolic discounting is the pull of now. Procrastination is what it does to your to-do list.</p><a class="near g-decision" href="bias-85.html"><img src="images/biases/thumbs/85.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Procrastination</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>Someone prefers $100 now over $110 tomorrow but $110 in 366 days over $100 in 365 days. What does this reveal?</b></p><p>Time-inconsistent preferences typical of hyperbolic discounting. The same one-day delay is valued differently depending on how close it is to now.</p></li><li><p><b>Why did ‘Save More Tomorrow’ succeed where ordinary savings appeals failed?</b></p><p>It asked people to commit future pay rises, so the sacrifice felt distant. Committing future income exploits the flat, patient part of the discount curve.</p></li><li><p><b>Which is the most effective defence against hyperbolic discounting?</b></p><p>Pre-commitment devices that remove the choice when temptation arrives. Willpower fails at the steep part of the curve; commitments made in advance remove the decision.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":51,"title":"Hyperbolic Discounting","category":"decision","quiz":[{"q":"Someone prefers $100 now over $110 tomorrow but $110 in 366 days over $100 in 365 days. What does this reveal?","options":["A rational interest calculation","Time-inconsistent preferences typical of hyperbolic discounting","Risk aversion","Consistent impatience"],"answer":1,"why":"The same one-day delay is valued differently depending on how close it is to now."},{"q":"Why did ‘Save More Tomorrow’ succeed where ordinary savings appeals failed?","options":["It asked people to commit future pay rises, so the sacrifice felt distant","It used social proof","It paid higher interest","It was mandatory"],"answer":0,"why":"Committing future income exploits the flat, patient part of the discount curve."},{"q":"Which is the most effective defence against hyperbolic discounting?","options":["Pre-commitment devices that remove the choice when temptation arrives","Waiting until you feel motivated","More willpower in the moment","Ignoring the future"],"answer":0,"why":"Willpower fails at the steep part of the curve; commitments made in advance remove the decision."}],"probes":["Where do my plans collapse at the moment of action?","Design a pre-commitment device for one of my goals.","What did the marshmallow follow-up studies find?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":51,"title":"Hyperbolic Discounting","category":"decision","quiz":[{"q":"Someone prefers $100 now over $110 tomorrow but $110 in 366 days over $100 in 365 days. What does this reveal?","options":["A rational interest calculation","Time-inconsistent preferences typical of hyperbolic discounting","Risk aversion","Consistent impatience"],"answer":1,"why":"The same one-day delay is valued differently depending on how close it is to now."},{"q":"Why did ‘Save More Tomorrow’ succeed where ordinary savings appeals failed?","options":["It asked people to commit future pay rises, so the sacrifice felt distant","It used social proof","It paid higher interest","It was mandatory"],"answer":0,"why":"Committing future income exploits the flat, patient part of the discount curve."},{"q":"Which is the most effective defence against hyperbolic discounting?","options":["Pre-commitment devices that remove the choice when temptation arrives","Waiting until you feel motivated","More willpower in the moment","Ignoring the future"],"answer":0,"why":"Willpower fails at the steep part of the curve; commitments made in advance remove the decision."}],"probes":["Where do my plans collapse at the moment of action?","Design a pre-commitment device for one of my goals.","What did the marshmallow follow-up studies find?"],"when":"I say “I’ll start on Monday”","then":"I’ll do two minutes of it now."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

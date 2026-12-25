@@ -2,10 +2,13 @@
 
 A learning site covering the 99 cognitive biases from Rolf Dobelli’s *The Art of Thinking Clearly*. It opens with an optical illusion you can test, and the rest works the same way: see it, get fooled, then find out why.
 
+- **The landing page is the wall of all 99**, with search, filters and an AI finder: describe a situation and it names the three biases most likely at work
+- **Made for daily life** (`content/daily-*.js`): every chapter has one thing to remember, three everyday situations with what to do in each, an if-then plan, a question to ask yourself, an exercise for the week, when the instinct is fine, and the bias it’s confused with
+- **My plan**: save the if-then plans you want to practise and count each time you catch the bias
 - **14 live experiments** that run on the visitor (armour the bombers, fake a coin toss, Wason’s 2-4-6, calibration ranges, change blindness and more)
 - **99 chapters** with a study or classic case, countermoves, a research note and three questions written for that bias
 - **99 art-directed pictures** rendered with Venice. Each kind of mistake has its own backdrop colour, and chapter pages take their background from the picture
-- **An AI mentor** (Venice) on every page, grounded in that chapter
+- **An AI mentor** (Venice) in every chapter that checks your situation, fits the plan to your life or role-plays with you
 - “When did it get you?” turns a learner’s own story into a picture. Progress stays in the browser. Light, dark and automatic themes.
 
 ## Run locally
@@ -76,6 +79,7 @@ When the server’s key pays, per-IP rate limits apply: 40 chats and 8 images pe
 
 ```
 content/biases-*.js        chapter content (single source of truth)
+content/daily-*.js         applying each chapter to daily life
 content/plates.js          art direction for each picture
 content/experiments.js     which chapters have an experiment (code in assets/js/lab.js)
 lib/data.js                merges content, shuffles quiz options, categories

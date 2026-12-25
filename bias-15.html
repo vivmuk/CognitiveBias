@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="15">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:14;--hero:#fcbb1d">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 <section id="try"><div class="intro"><h2>How sure is your 90% sure?</h2></div><div id="lab"></div></section>
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>You’re less sure than you feel, so make the range wider.</h2></section>
+<section class="band cols how">
     <div><h2>Knowing less than we think</h2><p>Overconfidence is not about confidence in the everyday sense but about miscalibration: the gap between what we believe we know and what we actually know. When people give ranges they are ‘98% sure’ contain the answer, the true answer falls outside far more often than 2%. Most drivers, lovers and managers also rate themselves above average — a statistical impossibility.</p></div>
     <aside><h3>From the research</h3><p>Alpert and Raiffa’s early work on calibration, and much research since, finds that expertise often increases confidence faster than it increases accuracy. Optimism and overconfidence are separate but compound each other.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Time</h3><p>“I’ll be there in ten minutes.”</p><p class="move"><b>Do this</b>Think how long it took last time, then say that.</p></div><div><h3>Money</h3><p>You skip insurance or a savings buffer because it’ll be fine.</p><p class="move"><b>Do this</b>Ask what “not fine” would cost, and whether you could pay it.</p></div><div><h3>Arguments</h3><p>You’re certain about a fact and you raise your voice.</p><p class="move"><b>Do this</b>Offer a small bet. Notice how your confidence changes.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I say “definitely”, <b>I’ll swap it for a percentage.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">How could I be wrong here?</p></div><div><h3>Try this week</h3><p>Put a percentage on ten small claims this week, such as “80% the parcel comes today”. On Sunday, see if your 80s came true about eight times in ten.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In calibration studies, people asked for 98% confidence intervals on quantities (such as the length of the Nile) miss the true value around 40% of the time. Large projects such as the Sydney Opera House ran years late and many times over budget because planners were sure of their estimates.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Widen your ranges and plan for more than one scenario.</li><li>Track your predictions and calibrate against results.</li><li>Ask, ‘How could I be wrong?’ and list at least three ways.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask how often you have been right in the past when you felt this sure. If you have never tracked it, assume you are overconfident.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Confidence helps once you’ve decided and it’s time to act. Doubt belongs in the planning.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Overconfidence is about what you know. Illusion of control is about what you can influence.</p><a class="near g-decision" href="bias-17.html"><img src="images/biases/thumbs/17.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Illusion of Control</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>You give a range for the population of Nigeria that you are 90% sure contains the true value. If you are well calibrated, how often should such ranges miss?</b></p><p>About 1 time in 10. 90% confidence means 10% misses. Typical people miss 40–60% of the time at that stated confidence — the signature of overconfidence.</p></li><li><p><b>A survey finds 80% of drivers rate themselves as above-average. What does this show?</b></p><p>At least many of them must be overconfident, since only half can be above the median. Only 50% can be above the median. The excess reveals systematic self-overestimation.</p></li><li><p><b>Which practice best counters overconfidence in a forecast?</b></p><p>Recording predictions with probabilities and scoring them later. Scoring predictions over time is the only reliable way to discover and correct miscalibration.</p></li></ol></noscript>
@@ -69,17 +82,18 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":15,"title":"Overconfidence Effect","category":"decision","quiz":[{"q":"You give a range for the population of Nigeria that you are 90% sure contains the true value. If you are well calibrated, how often should such ranges miss?","options":["About half the time","About 1 time in 10","Never","It depends on how wide the range is"],"answer":1,"why":"90% confidence means 10% misses. Typical people miss 40–60% of the time at that stated confidence — the signature of overconfidence."},{"q":"A survey finds 80% of drivers rate themselves as above-average. What does this show?","options":["The survey was badly worded","Most drivers are genuinely skilled","At least many of them must be overconfident, since only half can be above the median","Driving skill is hard to measure"],"answer":2,"why":"Only 50% can be above the median. The excess reveals systematic self-overestimation."},{"q":"Which practice best counters overconfidence in a forecast?","options":["Recording predictions with probabilities and scoring them later","Presenting the forecast confidently","Asking the most senior expert","Using more decimal places"],"answer":0,"why":"Scoring predictions over time is the only reliable way to discover and correct miscalibration."}],"probes":["Where am I most likely miscalibrated?","How do superforecasters stay calibrated?","Does overconfidence ever help?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/lab.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":15,"title":"Overconfidence Effect","category":"decision","quiz":[{"q":"You give a range for the population of Nigeria that you are 90% sure contains the true value. If you are well calibrated, how often should such ranges miss?","options":["About half the time","About 1 time in 10","Never","It depends on how wide the range is"],"answer":1,"why":"90% confidence means 10% misses. Typical people miss 40–60% of the time at that stated confidence — the signature of overconfidence."},{"q":"A survey finds 80% of drivers rate themselves as above-average. What does this show?","options":["The survey was badly worded","Most drivers are genuinely skilled","At least many of them must be overconfident, since only half can be above the median","Driving skill is hard to measure"],"answer":2,"why":"Only 50% can be above the median. The excess reveals systematic self-overestimation."},{"q":"Which practice best counters overconfidence in a forecast?","options":["Recording predictions with probabilities and scoring them later","Presenting the forecast confidently","Asking the most senior expert","Using more decimal places"],"answer":0,"why":"Scoring predictions over time is the only reliable way to discover and correct miscalibration."}],"probes":["Where am I most likely miscalibrated?","How do superforecasters stay calibrated?","Does overconfidence ever help?"],"when":"I say “definitely”","then":"I’ll swap it for a percentage."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/lab.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

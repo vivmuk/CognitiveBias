@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="81">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#fbb620">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>If you didn’t choose it, someone chose it for you.</h2></section>
+<section class="band cols how">
     <div><h2>The power of the pre-ticked box</h2><p>Changing a default requires effort and feels like taking responsibility. Defaults also signal a recommendation. As a result, opt-in versus opt-out designs can produce dramatically different outcomes in organ donation, pensions, privacy settings and software.</p></div>
     <aside><h3>From the research</h3><p>Thaler and Sunstein’s ‘Nudge’ (2008) made defaults a core tool of ‘choice architecture’. Defaults are never neutral — even no default is a design choice.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Your phone</h3><p>It rings, buzzes and lights up the way it did out of the box.</p><p class="move"><b>Do this</b>Turn off all notifications, then turn on only the people you love.</p></div><div><h3>Subscriptions</h3><p>It renews itself every year.</p><p class="move"><b>Do this</b>Put the end date in your calendar the day you sign up.</p></div><div><h3>Habits</h3><p>Friday is pizza because Friday has always been pizza.</p><p class="move"><b>Do this</b>Decide it again, once. If it’s still pizza, enjoy it more.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If a box is already ticked, <b>I’ll untick it and see if I’d tick it myself.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I choose this if it weren’t already set?</p></div><div><h3>Try this week</h3><p>Go through one list of defaults: phone privacy, bank fees, insurance or subscriptions. Change at least two.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Johnson and Goldstein (2003) compared European countries: where organ donation was opt-out, consent rates exceeded 90%; where it was opt-in, rates were often below 20%. Automatic enrolment in US 401(k) pension plans raised participation sharply (Madrian &amp; Shea, 2001).</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Review defaults on important decisions (contracts, settings, plans).</li><li>Ask who set the default and why.</li><li>When designing for others, set defaults that serve their interests.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether you chose your current setting, or simply accepted the default.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Good defaults save energy. Make some for yourself: fruit on the table, trainers by the door, savings on payday.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Omission bias is why leaving a default alone feels innocent.</p><a class="near g-decision" href="bias-44.html"><img src="images/biases/thumbs/44.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Omission Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>Why do opt-out countries have far higher organ-donation consent rates?</b></p><p>Most people stay with whatever is the default. Johnson and Goldstein showed that the default drove most of the difference.</p></li><li><p><b>What happened to 401(k) participation when companies switched to automatic enrolment?</b></p><p>It rose sharply. Madrian and Shea found enrolment jumped when joining became the default.</p></li><li><p><b>You sign up for software with ‘share data with partners’ pre-ticked. What is the best habit?</b></p><p>Review defaults and ask whose interest they serve. Defaults reflect the designer’s goals; checking them restores real choice.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":81,"title":"Default Effect","category":"decision","quiz":[{"q":"Why do opt-out countries have far higher organ-donation consent rates?","options":["Better hospitals","Their citizens are more altruistic","Most people stay with whatever is the default","Legal penalties"],"answer":2,"why":"Johnson and Goldstein showed that the default drove most of the difference."},{"q":"What happened to 401(k) participation when companies switched to automatic enrolment?","options":["It rose sharply","Only high earners joined","No change","It fell"],"answer":0,"why":"Madrian and Shea found enrolment jumped when joining became the default."},{"q":"You sign up for software with ‘share data with partners’ pre-ticked. What is the best habit?","options":["Accept defaults to save time","Review defaults and ask whose interest they serve","Uninstall immediately","Assume defaults are neutral"],"answer":1,"why":"Defaults reflect the designer’s goals; checking them restores real choice."}],"probes":["Which defaults run my life?","How can I design good defaults for my team?","What are the ethics of nudging?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":81,"title":"Default Effect","category":"decision","quiz":[{"q":"Why do opt-out countries have far higher organ-donation consent rates?","options":["Better hospitals","Their citizens are more altruistic","Most people stay with whatever is the default","Legal penalties"],"answer":2,"why":"Johnson and Goldstein showed that the default drove most of the difference."},{"q":"What happened to 401(k) participation when companies switched to automatic enrolment?","options":["It rose sharply","Only high earners joined","No change","It fell"],"answer":0,"why":"Madrian and Shea found enrolment jumped when joining became the default."},{"q":"You sign up for software with ‘share data with partners’ pre-ticked. What is the best habit?","options":["Accept defaults to save time","Review defaults and ask whose interest they serve","Uninstall immediately","Assume defaults are neutral"],"answer":1,"why":"Defaults reflect the designer’s goals; checking them restores real choice."}],"probes":["Which defaults run my life?","How can I design good defaults for my team?","What are the ethics of nudging?"],"when":"a box is already ticked","then":"I’ll untick it and see if I’d tick it myself."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

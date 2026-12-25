@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="46">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:9;--hero:#fcb51e">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>You’ll get used to it, so spend on what you don’t get used to.</h2></section>
+<section class="band cols how">
     <div><h2>Why gains don’t keep us happy</h2><p>A pay rise, a bigger house or a new car delights us for months, not years; then it becomes the new normal and we want more. Setbacks also hurt less and for shorter than we predict. Because we misforecast our emotions, we chase things that won’t make us lastingly happier and avoid things that would hurt less than feared.</p></div>
     <aside><h3>From the research</h3><p>Research on affective forecasting (Wilson &amp; Gilbert) finds an ‘impact bias’: we overestimate the intensity and duration of emotional reactions. Some negative conditions, such as commuting, show little adaptation.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Shopping</h3><p>The new kitchen will make you happy.</p><p class="move"><b>Do this</b>Recall your last big purchase. How long did the glow last? Budget your hopes to match.</p></div><div><h3>Home</h3><p>The bigger house is an hour further out.</p><p class="move"><b>Do this</b>You’ll stop noticing the extra room. You won’t stop noticing the drive.</p></div><div><h3>Setbacks</h3><p>After a break-up you think you’ll never be happy again.</p><p class="move"><b>Do this</b>You recover from most things faster than you predict. Plan next month as if that’s true.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I think “I’ll be happy when …”, <b>I’ll ask how I felt six months after the last “when”.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Will I still notice this in a year?</p></div><div><h3>Try this week</h3><p>Spend the price of one thing on one evening with someone you like. A week later, compare how you feel about it.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Brickman, Coates and Janoff-Bulman (1978) found lottery winners were not much happier than controls after some time. Daniel Gilbert’s research shows people consistently overestimate how long they will be happy after good events and unhappy after bad ones.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Avoid things you never adapt to, such as long commutes and chronic noise.</li><li>Spend on experiences and relationships rather than on status goods.</li><li>Remember that both thrill and disappointment fade faster than you expect.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Before a big purchase or change, ask how you felt six months after the last comparable one.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>If something removes a daily pain, such as noise, a bad mattress or debt, buy it. That kind of relief lasts longer.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>The treadmill is getting used to what you have. Envy is looking at what others have.</p><a class="near g-social" href="bias-86.html"><img src="images/biases/thumbs/86.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Envy</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>According to research on affective forecasting, people generally…</b></p><p>Overestimate how long and how intensely events will affect their happiness. The ‘impact bias’ leads us to overestimate both the intensity and duration of emotional reactions.</p></li><li><p><b>You can take a job with 20% more pay but a 90-minute commute each way. What does hedonic research suggest?</b></p><p>Commuting is one of the few things people adapt to poorly, so it may cost more happiness than the raise brings. We adapt to income gains but not to daily stressors like long commutes.</p></li><li><p><b>Which type of spending tends to produce more lasting satisfaction?</b></p><p>Experiences and time with others. Experiences resist adaptation and comparison better than material goods.</p></li></ol></noscript>
@@ -58,7 +71,7 @@
     <figure id="out"><span>Your picture will appear here.</span></figure>
 </div></section>
 <form class="dock" id="dock"><label class="sr-only" for="dock-in">Ask the mentor</label><input type="text" id="dock-in" placeholder="Ask the mentor about this" autocomplete="off"><button class="btn">Ask</button></form>
-<nav class="next" aria-label="More biases"><a class="tile g-social" style="--hero:#fd764d" href="bias-45.html"><img src="images/biases/thumbs/45.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Self-Serving Bias</b></a><a class="tile g-probability" style="--hero:var(--gd)" href="bias-47.html"><span>Next</span><b>Self-Selection Bias</b></a></nav>
+<nav class="next" aria-label="More biases"><a class="tile g-social" style="--hero:#fd764d" href="bias-45.html"><img src="images/biases/thumbs/45.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Self-Serving Bias</b></a><a class="tile g-probability" style="--hero:var(--gd)" href="bias-47.html"><img src="images/biases/drawn/47.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Self-Selection Bias</b></a></nav>
 </main>
 <aside class="mentor" id="mentor" hidden aria-label="Mentor">
     <header><b>Hedonic Treadmill</b><button type="button" id="fresh">Start over</button><button type="button" id="shut">Close</button></header>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":46,"title":"Hedonic Treadmill","category":"decision","quiz":[{"q":"According to research on affective forecasting, people generally…","options":["Predict their emotions accurately","Only misjudge negative events","Underestimate how happy good events will make them","Overestimate how long and how intensely events will affect their happiness"],"answer":3,"why":"The ‘impact bias’ leads us to overestimate both the intensity and duration of emotional reactions."},{"q":"You can take a job with 20% more pay but a 90-minute commute each way. What does hedonic research suggest?","options":["Commuting is one of the few things people adapt to poorly, so it may cost more happiness than the raise brings","It makes no difference","The pay rise will make you lastingly happier","You’ll adapt to the commute quickly"],"answer":0,"why":"We adapt to income gains but not to daily stressors like long commutes."},{"q":"Which type of spending tends to produce more lasting satisfaction?","options":["Larger homes","Status goods like luxury cars","Experiences and time with others","Newer gadgets"],"answer":2,"why":"Experiences resist adaptation and comparison better than material goods."}],"probes":["What am I chasing that won’t make me lastingly happier?","How can I design my life against the hedonic treadmill?","What is the impact bias?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":46,"title":"Hedonic Treadmill","category":"decision","quiz":[{"q":"According to research on affective forecasting, people generally…","options":["Predict their emotions accurately","Only misjudge negative events","Underestimate how happy good events will make them","Overestimate how long and how intensely events will affect their happiness"],"answer":3,"why":"The ‘impact bias’ leads us to overestimate both the intensity and duration of emotional reactions."},{"q":"You can take a job with 20% more pay but a 90-minute commute each way. What does hedonic research suggest?","options":["Commuting is one of the few things people adapt to poorly, so it may cost more happiness than the raise brings","It makes no difference","The pay rise will make you lastingly happier","You’ll adapt to the commute quickly"],"answer":0,"why":"We adapt to income gains but not to daily stressors like long commutes."},{"q":"Which type of spending tends to produce more lasting satisfaction?","options":["Larger homes","Status goods like luxury cars","Experiences and time with others","Newer gadgets"],"answer":2,"why":"Experiences resist adaptation and comparison better than material goods."}],"probes":["What am I chasing that won’t make me lastingly happier?","How can I design my life against the hedonic treadmill?","What is the impact bias?"],"when":"I think “I’ll be happy when …”","then":"I’ll ask how I felt six months after the last “when”."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

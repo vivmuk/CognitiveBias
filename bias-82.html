@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="82">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#fcc13c">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>In ten years you’ll regret what you didn’t try more than what you did.</h2></section>
+<section class="band cols how">
     <div><h2>The last-chance trap</h2><p>Regret is especially strong when we deviate from the norm or take action that turns out badly. To avoid it, we follow the crowd, stick to the status quo, or grab ‘last chances’. Fear of regret makes us both overly conservative and susceptible to urgency tactics.</p></div>
     <aside><h3>From the research</h3><p>Jeff Bezos described using a ‘regret minimisation framework’ — imagining himself at 80 — to decide to start Amazon. Long-term regret often concerns inaction, while short-term regret concerns action (Gilovich &amp; Medvec, 1995).</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Buying</h3><p>“If I don’t book now, I’ll regret it.”</p><p class="move"><b>Do this</b>Name one “last chance” from three years ago that you still think about. Can’t? Then breathe.</p></div><div><h3>Love</h3><p>You don’t say it because it might be awkward.</p><p class="move"><b>Do this</b>Awkward lasts a day. Wondering lasts much longer.</p></div><div><h3>Clutter</h3><p>You keep the cables because you might need them one day.</p><p class="move"><b>Do this</b>If you can replace it for under 20 in under 20 minutes, let it go.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’m choosing what would be easiest to forgive, <b>I’ll ask what I’d choose if nobody ever found out how it went.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Which of these will bother me at eighty?</p></div><div><h3>Try this week</h3><p>Write down one thing you’d regret never having done. Take the first step, even if it’s just a phone call.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Kahneman and Tversky described two investors who both lost $1,200: one switched stocks and lost, the other held and missed a gain. People think the switcher feels more regret. Marketers use ‘last chance’ and ‘only today’ offers to trigger anticipated regret.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Focus on the decision process, not on how the outcome will feel.</li><li>Ask which choice you’d regret more in ten years.</li><li>Recognise that ‘last chances’ are often marketing.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether you are choosing an option because it’s best, or because it would be easiest to forgive yourself if it goes wrong.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Imagining regret is useful for big, one-off choices. For small ones it only costs you sleep.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Sellers use scarcity to set it off. The fear of regret is what you feel.</p><a class="near g-decision" href="bias-27.html"><img src="images/biases/thumbs/27.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Scarcity Error</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>Two investors lose the same amount: one switched stocks, one held. Who do people think feels more regret?</b></p><p>The one who switched — losses from action feel worse. Action that leads to a bad outcome produces more anticipated regret than inaction.</p></li><li><p><b>What did Gilovich and Medvec find about long-term regret?</b></p><p>In the long run, people regret inactions more. Over time, missed opportunities weigh more heavily than mistakes.</p></li><li><p><b>A website shows ‘Only 2 hours left at this price!’. Which response best counters fear of regret?</b></p><p>Ask whether you’d buy at this price without the deadline, and whether such offers recur. Removing the urgency frame lets you judge the purchase on its merits.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":82,"title":"Fear of Regret","category":"decision","quiz":[{"q":"Two investors lose the same amount: one switched stocks, one held. Who do people think feels more regret?","options":["The one who switched — losses from action feel worse","The one who held","Both equally","Neither"],"answer":0,"why":"Action that leads to a bad outcome produces more anticipated regret than inaction."},{"q":"What did Gilovich and Medvec find about long-term regret?","options":["People regret actions most","In the long run, people regret inactions more","Only financial decisions are regretted","Regret fades completely"],"answer":1,"why":"Over time, missed opportunities weigh more heavily than mistakes."},{"q":"A website shows ‘Only 2 hours left at this price!’. Which response best counters fear of regret?","options":["Buy immediately","Share it with friends","Ask whether you’d buy at this price without the deadline, and whether such offers recur","Wait until the last minute"],"answer":2,"why":"Removing the urgency frame lets you judge the purchase on its merits."}],"probes":["Which decisions am I avoiding out of fear of regret?","How does the regret minimisation framework work?","How do marketers use anticipated regret?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":82,"title":"Fear of Regret","category":"decision","quiz":[{"q":"Two investors lose the same amount: one switched stocks, one held. Who do people think feels more regret?","options":["The one who switched — losses from action feel worse","The one who held","Both equally","Neither"],"answer":0,"why":"Action that leads to a bad outcome produces more anticipated regret than inaction."},{"q":"What did Gilovich and Medvec find about long-term regret?","options":["People regret actions most","In the long run, people regret inactions more","Only financial decisions are regretted","Regret fades completely"],"answer":1,"why":"Over time, missed opportunities weigh more heavily than mistakes."},{"q":"A website shows ‘Only 2 hours left at this price!’. Which response best counters fear of regret?","options":["Buy immediately","Share it with friends","Ask whether you’d buy at this price without the deadline, and whether such offers recur","Wait until the last minute"],"answer":2,"why":"Removing the urgency frame lets you judge the purchase on its merits."}],"probes":["Which decisions am I avoiding out of fear of regret?","How does the regret minimisation framework work?","How do marketers use anticipated regret?"],"when":"I’m choosing what would be easiest to forgive","then":"I’ll ask what I’d choose if nobody ever found out how it went."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

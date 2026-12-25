@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-memory" data-bias-id="10">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:8;--hero:#90cff1">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 <section id="try"><div class="intro"><h2>Match these two greys by eye</h2></div><div id="lab"></div></section>
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Nothing is cheap or expensive until you compare it. Choose the comparison yourself.</h2></section>
+<section class="band cols how">
     <div><h2>Everything is relative</h2><p>Perception is relative: a lukewarm bucket feels hot after ice water and cold after hot water. Our judgements work the same way. A €100 sweater seems cheap after a €1,000 suit, a discount from an inflated ‘original price’ feels like a win, and small gradual changes go unnoticed because each step is compared only with the last.</p></div>
     <aside><h3>From the research</h3><p>Contrast effects appear across perception, pricing and even job interviews, where a candidate following a weak one is rated higher. Marketers exploit them with decoy options that make a target option look better.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Shopping</h3><p>After a 60,000 car, 3,000 for leather seats feels like nothing.</p><p class="move"><b>Do this</b>Decide on the extras a day later, as a separate 3,000 purchase.</p></div><div><h3>Sales</h3><p>“Was 120, now 60.” You see a saving of 60.</p><p class="move"><b>Do this</b>Cover the old price. Ask if you’d pay 60 for it.</p></div><div><h3>Self-image</h3><p>You feel plain next to the photos you scrolled past this morning.</p><p class="move"><b>Do this</b>Look at people on the bus instead. That’s the real comparison group.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If something looks like a bargain, <b>I’ll cover the old price and ask what it’s worth to me.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Compared with what, and who chose that?</p></div><div><h3>Try this week</h3><p>On your next shop, decide what you’d pay for one item before looking at the tag or the discount.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Clothing salespeople are trained to sell the most expensive item first: once you have bought the suit, the tie or sweater seems trivial by comparison. Estate agents show a run-down overpriced house before the one they want to sell.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Evaluate options against absolute criteria (budget, needs) before comparing them.</li><li>Ignore ‘was’ prices and evaluate the actual price.</li><li>Measure slow changes against a fixed baseline, not against last week.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask what the reference point is and who chose it. Would the price or quality still look good if you saw it in isolation?</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Comparing is the only way to judge many things. Just compare with your needs and budget, not with whatever was placed beside it.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Contrast changes how something looks beside another thing. An anchor drags your own number toward it.</p><a class="near g-decision" href="bias-30.html"><img src="images/biases/thumbs/30.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>The Anchor</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>You would walk ten minutes to save €10 on a €25 lamp but not to save €10 on a €900 sofa. What explains the inconsistency?</b></p><p>Contrast: €10 feels large against €25 and trivial against €900, though it is the same €10. The savings are identical; only the comparison point changes. Contrast makes us judge money relative to price rather than in absolute terms.</p></li><li><p><b>A subscription page lists: Basic €5, Premium €19, and Premium+Print €19. Why add the third option?</b></p><p>As a decoy that makes Premium+Print look like an obvious bargain. A dominated decoy shifts preferences by creating a flattering contrast — a famous example from a magazine subscription analysed by Dan Ariely.</p></li><li><p><b>A company’s customer satisfaction declined by 1% per month for two years without anyone acting. Which contrast-effect remedy fits best?</b></p><p>Compare each month to the same baseline from two years ago. Small changes vanish when each is compared only with the previous period. A fixed baseline reveals the cumulative drift.</p></li></ol></noscript>
@@ -69,17 +82,18 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":10,"title":"Contrast Effect","category":"memory","quiz":[{"q":"You would walk ten minutes to save €10 on a €25 lamp but not to save €10 on a €900 sofa. What explains the inconsistency?","options":["The endowment effect","Contrast: €10 feels large against €25 and trivial against €900, though it is the same €10","Decision fatigue","Loss aversion"],"answer":1,"why":"The savings are identical; only the comparison point changes. Contrast makes us judge money relative to price rather than in absolute terms."},{"q":"A subscription page lists: Basic €5, Premium €19, and Premium+Print €19. Why add the third option?","options":["To comply with consumer law","As a decoy that makes Premium+Print look like an obvious bargain","To anchor customers to €5","To offer more choice"],"answer":1,"why":"A dominated decoy shifts preferences by creating a flattering contrast — a famous example from a magazine subscription analysed by Dan Ariely."},{"q":"A company’s customer satisfaction declined by 1% per month for two years without anyone acting. Which contrast-effect remedy fits best?","options":["Benchmark against competitors monthly","Compare each month to the same baseline from two years ago","Survey customers more often","Hire more staff"],"answer":1,"why":"Small changes vanish when each is compared only with the previous period. A fixed baseline reveals the cumulative drift."}],"probes":["Which reference points are setting my expectations?","How do decoy prices work?","How can contrast effects bias performance reviews?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/lab.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":10,"title":"Contrast Effect","category":"memory","quiz":[{"q":"You would walk ten minutes to save €10 on a €25 lamp but not to save €10 on a €900 sofa. What explains the inconsistency?","options":["The endowment effect","Contrast: €10 feels large against €25 and trivial against €900, though it is the same €10","Decision fatigue","Loss aversion"],"answer":1,"why":"The savings are identical; only the comparison point changes. Contrast makes us judge money relative to price rather than in absolute terms."},{"q":"A subscription page lists: Basic €5, Premium €19, and Premium+Print €19. Why add the third option?","options":["To comply with consumer law","As a decoy that makes Premium+Print look like an obvious bargain","To anchor customers to €5","To offer more choice"],"answer":1,"why":"A dominated decoy shifts preferences by creating a flattering contrast — a famous example from a magazine subscription analysed by Dan Ariely."},{"q":"A company’s customer satisfaction declined by 1% per month for two years without anyone acting. Which contrast-effect remedy fits best?","options":["Benchmark against competitors monthly","Compare each month to the same baseline from two years ago","Survey customers more often","Hire more staff"],"answer":1,"why":"Small changes vanish when each is compared only with the previous period. A fixed baseline reveals the cumulative drift."}],"probes":["Which reference points are setting my expectations?","How do decoy prices work?","How can contrast effects bias performance reviews?"],"when":"something looks like a bargain","then":"I’ll cover the old price and ask what it’s worth to me."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/lab.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

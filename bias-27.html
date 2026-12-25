@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="27">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:8;--hero:#fbb92d">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Rare isn’t the same as good. Would you want it if there were plenty?</h2></section>
+<section class="band cols how">
     <div><h2>Rare feels valuable</h2><p>Scarcity signals value and threatens our freedom to choose, which provokes a reaction: we want what we might lose. ‘Only three left’, ‘limited edition’ and ‘offer ends tonight’ all exploit this. Psychologists call the underlying motive reactance — when options are restricted, we desire them more.</p></div>
     <aside><h3>From the research</h3><p>Reactance theory (Jack Brehm, 1966) explains that perceived threats to freedom increase motivation to regain it — which is why banned books and forbidden topics become more attractive.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Booking</h3><p>“Only 1 room left at this price! 14 people are looking.”</p><p class="move"><b>Do this</b>Close the tab for ten minutes. Compare two other hotels.</p></div><div><h3>Dating</h3><p>They became more interesting the moment they pulled away.</p><p class="move"><b>Do this</b>Ask whether you liked them as much when they were available.</p></div><div><h3>Sales</h3><p>Limited edition, today only.</p><p class="move"><b>Do this</b>Put it on a list with today’s date. If you still want it in a week, look again.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If a countdown or “last one” makes me hurry, <b>I’ll wait a day.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I want this if it were always available?</p></div><div><h3>Try this week</h3><p>Refuse every countdown this week. Note how many of the offers come back.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In a study by Stephen Worchel and colleagues (1975), people rated identical cookies as more desirable when there were two in a jar than when there were ten — and more still when the jar had just been reduced from ten to two.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Judge products by their usefulness and price, not their rarity.</li><li>Treat countdown timers and ‘only X left’ as sales tools, not information.</li><li>Give yourself a cooling-off period of 24 hours for scarce ‘deals’.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether you would want the item just as much if there were unlimited supply and no deadline.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Some things really are scarce, such as concert tickets or time with ageing parents. There, act.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Scarcity makes the thing look better. Fear of regret makes missing it look worse.</p><a class="near g-decision" href="bias-82.html"><img src="images/biases/thumbs/82.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Fear of Regret</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Worchel’s cookie study, which cookies were rated most desirable?</b></p><p>Cookies from a jar that had just gone from ten to two. Sudden scarcity had the strongest effect — the feeling of losing access amplifies desire.</p></li><li><p><b>A booking site displays “Only 1 room left at this price!” What is the most rational response?</b></p><p>Treat it as a sales prompt and compare the room with alternatives as you normally would. Scarcity messages are designed to short-circuit comparison. The room is no better because it is scarce.</p></li><li><p><b>Which psychological concept explains why forbidden items become more attractive?</b></p><p>Reactance. Reactance is the motivational response to restrictions on our freedom; it fuels the scarcity error.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":27,"title":"Scarcity Error","category":"decision","quiz":[{"q":"In Worchel’s cookie study, which cookies were rated most desirable?","options":["Cookies from a jar of two that had always had two","All were rated equally","Cookies from a jar that had just gone from ten to two","Cookies from a full jar of ten"],"answer":2,"why":"Sudden scarcity had the strongest effect — the feeling of losing access amplifies desire."},{"q":"A booking site displays “Only 1 room left at this price!” What is the most rational response?","options":["Book two rooms","Book immediately","Assume the price will rise","Treat it as a sales prompt and compare the room with alternatives as you normally would"],"answer":3,"why":"Scarcity messages are designed to short-circuit comparison. The room is no better because it is scarce."},{"q":"Which psychological concept explains why forbidden items become more attractive?","options":["Regression","Reactance","Anchoring","Social loafing"],"answer":1,"why":"Reactance is the motivational response to restrictions on our freedom; it fuels the scarcity error."}],"probes":["Which purchases did I make because of scarcity cues?","How do limited editions create value?","Explain reactance with examples."]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":27,"title":"Scarcity Error","category":"decision","quiz":[{"q":"In Worchel’s cookie study, which cookies were rated most desirable?","options":["Cookies from a jar of two that had always had two","All were rated equally","Cookies from a jar that had just gone from ten to two","Cookies from a full jar of ten"],"answer":2,"why":"Sudden scarcity had the strongest effect — the feeling of losing access amplifies desire."},{"q":"A booking site displays “Only 1 room left at this price!” What is the most rational response?","options":["Book two rooms","Book immediately","Assume the price will rise","Treat it as a sales prompt and compare the room with alternatives as you normally would"],"answer":3,"why":"Scarcity messages are designed to short-circuit comparison. The room is no better because it is scarce."},{"q":"Which psychological concept explains why forbidden items become more attractive?","options":["Regression","Reactance","Anchoring","Social loafing"],"answer":1,"why":"Reactance is the motivational response to restrictions on our freedom; it fuels the scarcity error."}],"probes":["Which purchases did I make because of scarcity cues?","How do limited editions create value?","Explain reactance with examples."],"when":"a countdown or “last one” makes me hurry","then":"I’ll wait a day."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="23">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:9;--hero:#fbb41b">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>It isn’t worth more because it’s yours.</h2></section>
+<section class="band cols how">
     <div><h2>Why mine is worth more</h2><p>Ownership changes valuation. Selling feels like a loss, and losses loom larger than equivalent gains, so the minimum price at which we would sell exceeds what we would pay to buy. The effect makes us hold on to houses, shares, gadgets and even ideas longer than we should.</p></div>
     <aside><h3>From the research</h3><p>The endowment effect is closely linked to loss aversion and status-quo bias. It even appears with very short ownership: a few minutes holding an object can raise its valuation.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Clutter</h3><p>You keep a jacket you haven’t worn in three years.</p><p class="move"><b>Do this</b>Ask what you’d pay for it in a charity shop today. If it’s nothing, let it go.</p></div><div><h3>Selling</h3><p>You think your flat is worth more than the agent says.</p><p class="move"><b>Do this</b>Get three valuations and believe the middle one.</p></div><div><h3>Free trials</h3><p>After thirty days it already feels like your sofa.</p><p class="move"><b>Do this</b>Before the trial starts, write down why you’d send it back.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’m about to turn down a fair offer for something I own, <b>I’ll ask whether I’d buy it at that price.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">If I didn’t own this, what would I pay to get it?</p></div><div><h3>Try this week</h3><p>Take ten things you own and put today’s buying price on each. Sell or give away the ones you wouldn’t buy.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In a classic experiment by Kahneman, Knetsch and Thaler (1990), students given a university coffee mug asked roughly twice as much to sell it as other students were willing to pay for an identical mug.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Judge holdings as if you were buying them fresh.</li><li>Get an outside valuation before selling a house or business.</li><li>Beware of free trials and ‘try at home’ offers that create ownership feelings.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask: if I didn’t own this, how much would I pay for it today? If that number is far below what you’d accept to sell, the endowment effect is at work.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Things with memories attached are worth more to you, and that’s allowed. Just don’t expect a buyer to pay for your memories.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Loss aversion is the engine. The endowment effect is what it does to your belongings.</p><a class="near g-decision" href="bias-32.html"><img src="images/biases/thumbs/32.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Loss Aversion</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In the mug experiment, sellers’ asking prices compared with buyers’ offers were roughly…</b></p><p>Twice as high. Owners asked about twice what non-owners would pay for the identical mug.</p></li><li><p><b>Why do retailers offer generous ‘try it at home for 30 days’ return policies?</b></p><p>Because once customers own the product, they value it more and rarely return it. Possession triggers the endowment effect; giving the item back starts to feel like a loss.</p></li><li><p><b>You inherited shares that you would never buy today at their current price. What does the endowment effect suggest?</b></p><p>Your attachment may be inflating their value; evaluate them as a fresh purchase. The right question is whether you would buy them now. Ownership alone does not make them a good investment.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":23,"title":"Endowment Effect","category":"decision","quiz":[{"q":"In the mug experiment, sellers’ asking prices compared with buyers’ offers were roughly…","options":["The same","Half as high","Twice as high","Ten times as high"],"answer":2,"why":"Owners asked about twice what non-owners would pay for the identical mug."},{"q":"Why do retailers offer generous ‘try it at home for 30 days’ return policies?","options":["Because returned items can be resold at full price","Because once customers own the product, they value it more and rarely return it","To comply with consumer law","To reduce shipping costs"],"answer":1,"why":"Possession triggers the endowment effect; giving the item back starts to feel like a loss."},{"q":"You inherited shares that you would never buy today at their current price. What does the endowment effect suggest?","options":["Wait until they recover","Keep them because they were a gift","Sell half to compromise","Your attachment may be inflating their value; evaluate them as a fresh purchase"],"answer":3,"why":"The right question is whether you would buy them now. Ownership alone does not make them a good investment."}],"probes":["What do I own that I wouldn’t buy today?","How does the endowment effect affect house prices?","How do free trials exploit ownership?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":23,"title":"Endowment Effect","category":"decision","quiz":[{"q":"In the mug experiment, sellers’ asking prices compared with buyers’ offers were roughly…","options":["The same","Half as high","Twice as high","Ten times as high"],"answer":2,"why":"Owners asked about twice what non-owners would pay for the identical mug."},{"q":"Why do retailers offer generous ‘try it at home for 30 days’ return policies?","options":["Because returned items can be resold at full price","Because once customers own the product, they value it more and rarely return it","To comply with consumer law","To reduce shipping costs"],"answer":1,"why":"Possession triggers the endowment effect; giving the item back starts to feel like a loss."},{"q":"You inherited shares that you would never buy today at their current price. What does the endowment effect suggest?","options":["Wait until they recover","Keep them because they were a gift","Sell half to compromise","Your attachment may be inflating their value; evaluate them as a fresh purchase"],"answer":3,"why":"The right question is whether you would buy them now. Ownership alone does not make them a good investment."}],"probes":["What do I own that I wouldn’t buy today?","How does the endowment effect affect house prices?","How do free trials exploit ownership?"],"when":"I’m about to turn down a fair offer for something I own","then":"I’ll ask whether I’d buy it at that price."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

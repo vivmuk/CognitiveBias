@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="17">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:8;--hero:#fdc534">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Put your effort where it changes something, and let the rest go.</h2></section>
+<section class="band cols how">
     <div><h2>Pressing buttons that do nothing</h2><p>The feeling of control is soothing, so we create it where none exists. Gamblers throw dice harder when they want high numbers; lottery players feel luckier choosing their own numbers. Organisations do it too, with ‘placebo buttons’: crosswalk buttons that are not connected, office thermostats that are dummies. Sometimes the illusion helps us cope — but it also leads us to over-invest in things we can’t steer.</p></div>
     <aside><h3>From the research</h3><p>Langer’s research showed that elements of skill — choice, familiarity, competition, involvement — increase the illusion even in purely chance-based tasks.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Commuting</h3><p>You press the crossing button again and again.</p><p class="move"><b>Do this</b>Press it once, then use the wait to breathe.</p></div><div><h3>Money</h3><p>You check your investments every day, as if that helps.</p><p class="move"><b>Do this</b>Set the plan, automate it, and look once a quarter.</p></div><div><h3>Family</h3><p>You lie awake over your grown-up child’s choices.</p><p class="move"><b>Do this</b>Choose the one thing that’s yours to do, like calling on Sunday, and do that.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’m worrying about how something will turn out, <b>I’ll write down what part is mine, and do only that.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">If I did nothing, would this turn out differently?</p></div><div><h3>Try this week</h3><p>Make two lists about one current worry: things I can do, and things I can’t. Do one item from the first list and throw the second away.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Ellen Langer (1975) found that office workers who chose their own lottery ticket demanded significantly more money to sell it back than those who were handed one — as if choosing had improved its chances.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Separate what you control (inputs, process) from what you don’t (outcomes, markets).</li><li>Look at how outcomes vary among people who all do the ‘right’ things.</li><li>Put effort where your influence is measurable.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether there is any mechanism by which your action changes the outcome. If you can’t name one, you may be enjoying an illusion.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>A small sense of control is good for you. Tidying your desk before an exam does no harm.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Here you overrate your influence. In overconfidence, you overrate your knowledge.</p><a class="near g-decision" href="bias-15.html"><img src="images/biases/thumbs/15.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Overconfidence Effect</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Langer’s lottery study, what did people who chose their own ticket do?</b></p><p>Demand a much higher price to give their ticket up. Choosing created a sense of control, which made the ticket feel more valuable even though its odds were identical.</p></li><li><p><b>Many elevator ‘door close’ buttons have no effect in normal operation. Why might building operators keep them?</b></p><p>Pressing them gives people a reassuring sense of control. Placebo buttons reduce frustration by offering the feeling, not the reality, of control. (In some systems they work only for firefighters or service mode.)</p></li><li><p><b>A fund manager attributes a great year to her ‘market timing’. What test would best check for an illusion of control?</b></p><p>Her performance across many years versus a passive benchmark. Only long-run performance against a benchmark separates skill from luck.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":17,"title":"Illusion of Control","category":"decision","quiz":[{"q":"In Langer’s lottery study, what did people who chose their own ticket do?","options":["Become more risk-averse","Win more often","Buy more tickets","Demand a much higher price to give their ticket up"],"answer":3,"why":"Choosing created a sense of control, which made the ticket feel more valuable even though its odds were identical."},{"q":"Many elevator ‘door close’ buttons have no effect in normal operation. Why might building operators keep them?","options":["Regulations require them","They save energy","Pressing them gives people a reassuring sense of control","They are needed for emergencies only"],"answer":2,"why":"Placebo buttons reduce frustration by offering the feeling, not the reality, of control. (In some systems they work only for firefighters or service mode.)"},{"q":"A fund manager attributes a great year to her ‘market timing’. What test would best check for an illusion of control?","options":["The size of her fund","Her personal confidence rating","Feedback from her clients","Her performance across many years versus a passive benchmark"],"answer":3,"why":"Only long-run performance against a benchmark separates skill from luck."}],"probes":["Where am I pressing placebo buttons in my life?","How does illusion of control affect managers?","When is a sense of control actually healthy?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":17,"title":"Illusion of Control","category":"decision","quiz":[{"q":"In Langer’s lottery study, what did people who chose their own ticket do?","options":["Become more risk-averse","Win more often","Buy more tickets","Demand a much higher price to give their ticket up"],"answer":3,"why":"Choosing created a sense of control, which made the ticket feel more valuable even though its odds were identical."},{"q":"Many elevator ‘door close’ buttons have no effect in normal operation. Why might building operators keep them?","options":["Regulations require them","They save energy","Pressing them gives people a reassuring sense of control","They are needed for emergencies only"],"answer":2,"why":"Placebo buttons reduce frustration by offering the feeling, not the reality, of control. (In some systems they work only for firefighters or service mode.)"},{"q":"A fund manager attributes a great year to her ‘market timing’. What test would best check for an illusion of control?","options":["The size of her fund","Her personal confidence rating","Feedback from her clients","Her performance across many years versus a passive benchmark"],"answer":3,"why":"Only long-run performance against a benchmark separates skill from luck."}],"probes":["Where am I pressing placebo buttons in my life?","How does illusion of control affect managers?","When is a sense of control actually healthy?"],"when":"I’m worrying about how something will turn out","then":"I’ll write down what part is mine, and do only that."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

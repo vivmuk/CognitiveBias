@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="68">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:9;--hero:#fbbe31">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Every open door costs you something. Close a few on purpose.</h2></section>
+<section class="band cols how">
     <div><h2>Keeping options open at a cost</h2><p>Closing a door feels like a loss, so we invest time and money to keep options alive. The cost is focus: keeping every path open means not committing to any. Strategy and good lives require choosing what not to do.</p></div>
     <aside><h3>From the research</h3><p>Warren Buffett is reported to have told his pilot to list his top 25 goals, circle the top 5 — and avoid the other 20 at all costs, because they would distract him most.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Career</h3><p>You keep up with three possible careers, just in case.</p><p class="move"><b>Do this</b>Give one of them your evenings for six months. The others can wait.</p></div><div><h3>Friends</h3><p>You answer “maybe” to three invitations.</p><p class="move"><b>Do this</b>Say yes to one and no to two. Everyone’s relieved.</p></div><div><h3>Tabs and lists</h3><p>You have 47 open tabs and a hundred saved articles.</p><p class="move"><b>Do this</b>Close them all. What matters will come back.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I say “I’ll keep that option open”, <b>I’ll name what it costs me to keep it.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">If this door had closed by itself, would I miss it?</p></div><div><h3>Try this week</h3><p>Write a not-to-do list with three items. Tell someone.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Shin and Ariely (2004) let participants play a game with three doors that led to rooms with money. When unused doors started shrinking and would vanish, players wasted clicks keeping them open — earning less, even when the doors offered no extra value.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Explicitly decide which options to close.</li><li>Use a ‘not-to-do’ list.</li><li>Remember that commitment brings benefits that hedging cannot.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>List the options you are keeping open. For each, ask what keeping it alive costs you in time, money and focus.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Keeping options open is worth it when it’s cheap and the future is truly unclear. Check both.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>The paradox of choice makes choosing hard. This one stops you from letting go after you’ve looked.</p><a class="near g-decision" href="bias-21.html"><img src="images/biases/thumbs/21.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>The Paradox of Choice</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Shin and Ariely’s door game, what did players do when unused doors started disappearing?</b></p><p>Spent clicks keeping them open, lowering earnings. Fear of losing options caused players to sacrifice gains to keep doors open.</p></li><li><p><b>A startup pursues five markets ‘to keep options open’. What is the main risk?</b></p><p>Spreading resources so thin that it wins none of them. Keeping options open costs focus; strategy means choosing.</p></li><li><p><b>Which tool most directly counters the inability to close doors?</b></p><p>A ‘not-to-do’ list that explicitly abandons options. Deliberately naming what you will not do makes closing doors concrete.</p></li></ol></noscript>
@@ -58,7 +71,7 @@
     <figure id="out"><span>Your picture will appear here.</span></figure>
 </div></section>
 <form class="dock" id="dock"><label class="sr-only" for="dock-in">Ask the mentor</label><input type="text" id="dock-in" placeholder="Ask the mentor about this" autocomplete="off"><button class="btn">Ask</button></form>
-<nav class="next" aria-label="More biases"><a class="tile g-memory" style="--hero:var(--gd)" href="bias-67.html"><span>Previous</span><b>Introspection Illusion</b></a><a class="tile g-decision" style="--hero:var(--gd)" href="bias-69.html"><span>Next</span><b>Neomania</b></a></nav>
+<nav class="next" aria-label="More biases"><a class="tile g-memory" style="--hero:var(--gd)" href="bias-67.html"><img src="images/biases/drawn/67.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Introspection Illusion</b></a><a class="tile g-decision" style="--hero:var(--gd)" href="bias-69.html"><img src="images/biases/drawn/69.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Neomania</b></a></nav>
 </main>
 <aside class="mentor" id="mentor" hidden aria-label="Mentor">
     <header><b>Inability to Close Doors</b><button type="button" id="fresh">Start over</button><button type="button" id="shut">Close</button></header>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":68,"title":"Inability to Close Doors","category":"decision","quiz":[{"q":"In Shin and Ariely’s door game, what did players do when unused doors started disappearing?","options":["Chose randomly","Let them vanish","Spent clicks keeping them open, lowering earnings","Quit the game"],"answer":2,"why":"Fear of losing options caused players to sacrifice gains to keep doors open."},{"q":"A startup pursues five markets ‘to keep options open’. What is the main risk?","options":["Spreading resources so thin that it wins none of them","Too little data","Legal problems","Too much focus"],"answer":0,"why":"Keeping options open costs focus; strategy means choosing."},{"q":"Which tool most directly counters the inability to close doors?","options":["A ‘not-to-do’ list that explicitly abandons options","A longer to-do list","Delaying decisions","More brainstorming"],"answer":0,"why":"Deliberately naming what you will not do makes closing doors concrete."}],"probes":["Which options should I close this quarter?","How can a company decide what not to do?","What did the door experiment show?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":68,"title":"Inability to Close Doors","category":"decision","quiz":[{"q":"In Shin and Ariely’s door game, what did players do when unused doors started disappearing?","options":["Chose randomly","Let them vanish","Spent clicks keeping them open, lowering earnings","Quit the game"],"answer":2,"why":"Fear of losing options caused players to sacrifice gains to keep doors open."},{"q":"A startup pursues five markets ‘to keep options open’. What is the main risk?","options":["Spreading resources so thin that it wins none of them","Too little data","Legal problems","Too much focus"],"answer":0,"why":"Keeping options open costs focus; strategy means choosing."},{"q":"Which tool most directly counters the inability to close doors?","options":["A ‘not-to-do’ list that explicitly abandons options","A longer to-do list","Delaying decisions","More brainstorming"],"answer":0,"why":"Deliberately naming what you will not do makes closing doors concrete."}],"probes":["Which options should I close this quarter?","How can a company decide what not to do?","What did the door experiment show?"],"when":"I say “I’ll keep that option open”","then":"I’ll name what it costs me to keep it."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="5">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#fcb424">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>What you’ve already spent is gone either way. Only what happens next counts.</h2></section>
+<section class="band cols how">
     <div><h2>Throwing good money after bad</h2><p>A rational decision weighs only future costs and benefits. Yet past investment feels like something we would ‘waste’ by quitting, and abandoning it would mean admitting a mistake. So we finish bad films, keep failing projects alive and stay in relationships that stopped working, letting irrecoverable costs dictate decisions they should have no part in.</p></div>
     <aside><h3>From the research</h3><p>Arkes and Blumer (1985) found that theatre-goers who paid full price for season tickets attended more plays than those given discounts — the money already spent drove behaviour. Loss aversion and self-justification both feed the effect.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Leisure</h3><p>You’re an hour into a bad film and you stay because you paid.</p><p class="move"><b>Do this</b>Leave. The money is gone, but you can still save the evening.</p></div><div><h3>Relationships</h3><p>“We’ve been together six years” is your main reason for staying.</p><p class="move"><b>Do this</b>Ask what the next year looks like. The six years are part of you whichever way you go.</p></div><div><h3>Home</h3><p>You keep repairing an old car because you’ve just put 900 into it.</p><p class="move"><b>Do this</b>Compare the next repair with the price of replacing it. Leave the 900 out of the sum.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I catch myself saying “but I’ve already put so much into it”, <b>I’ll ask whether I’d start this today.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">If I had this for free, would I keep going?</p></div><div><h3>Try this week</h3><p>Find one thing you’re finishing out of guilt: a book, a course, a subscription. Stop it, and notice that nothing bad happens.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Britain and France kept funding the Concorde for years after it was clear the jet could never be commercially viable; so much had been spent that stopping felt impossible. Economists still call the sunk cost fallacy the ‘Concorde fallacy’.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Ask: if I were starting from zero today, would I choose this?</li><li>Separate the person who made the original decision from the person evaluating it now.</li><li>Set kill criteria in advance — the conditions under which you will stop.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Listen for “we’ve come too far to stop now” or “otherwise it was all for nothing”. If past spending is the main argument for continuing, the fallacy is in charge.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Sticking with hard things matters. If the goal is still worth the remaining effort, carry on for that reason.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Sunk cost keeps you investing. Effort justification makes you overrate what you got.</p><a class="near g-decision" href="bias-60.html"><img src="images/biases/thumbs/60.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Effort Justification</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>You paid €80 for a concert ticket. On the day you are ill and would genuinely prefer to stay home. What should the €80 contribute to your decision?</b></p><p>Nothing — the money is spent either way. The €80 is gone whichever you choose (unless the ticket can be resold, which is a future benefit). Only the future experience matters.</p></li><li><p><b>A software project is 18 months and $4M in, and new estimates show another $3M is needed for a product now worth $1M. The sponsor says “we can’t waste the $4M”. What is the right comparison?</b></p><p>$3M further cost versus $1M value. Only the future matters: $3M to obtain $1M is a bad deal. The $4M is sunk and is identical in both options.</p></li><li><p><b>Which practice is designed specifically to defeat the sunk cost fallacy?</b></p><p>Writing down kill criteria before a project starts. Pre-committed stop conditions are set before money is sunk, so they cannot be distorted by it. The original champion is the person most exposed to the bias.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":5,"title":"Sunk Cost Fallacy","category":"decision","quiz":[{"q":"You paid €80 for a concert ticket. On the day you are ill and would genuinely prefer to stay home. What should the €80 contribute to your decision?","options":["It should push you to go, otherwise you lose €80","Only if the ticket cannot be resold","Nothing — the money is spent either way","It should push you to stay home to avoid further cost"],"answer":2,"why":"The €80 is gone whichever you choose (unless the ticket can be resold, which is a future benefit). Only the future experience matters."},{"q":"A software project is 18 months and $4M in, and new estimates show another $3M is needed for a product now worth $1M. The sponsor says “we can’t waste the $4M”. What is the right comparison?","options":["$3M further cost versus $1M value","$4M spent versus $3M further cost","$7M total versus $1M value","$4M spent versus $1M value"],"answer":0,"why":"Only the future matters: $3M to obtain $1M is a bad deal. The $4M is sunk and is identical in both options."},{"q":"Which practice is designed specifically to defeat the sunk cost fallacy?","options":["Comparing it to competitors’ spending","Writing down kill criteria before a project starts","Asking the original champion to review the project","Adding more funding milestones"],"answer":1,"why":"Pre-committed stop conditions are set before money is sunk, so they cannot be distorted by it. The original champion is the person most exposed to the bias."}],"probes":["Which of my current commitments would I not start again today?","How does sunk cost differ from loss aversion?","How can a team agree on kill criteria?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":5,"title":"Sunk Cost Fallacy","category":"decision","quiz":[{"q":"You paid €80 for a concert ticket. On the day you are ill and would genuinely prefer to stay home. What should the €80 contribute to your decision?","options":["It should push you to go, otherwise you lose €80","Only if the ticket cannot be resold","Nothing — the money is spent either way","It should push you to stay home to avoid further cost"],"answer":2,"why":"The €80 is gone whichever you choose (unless the ticket can be resold, which is a future benefit). Only the future experience matters."},{"q":"A software project is 18 months and $4M in, and new estimates show another $3M is needed for a product now worth $1M. The sponsor says “we can’t waste the $4M”. What is the right comparison?","options":["$3M further cost versus $1M value","$4M spent versus $3M further cost","$7M total versus $1M value","$4M spent versus $1M value"],"answer":0,"why":"Only the future matters: $3M to obtain $1M is a bad deal. The $4M is sunk and is identical in both options."},{"q":"Which practice is designed specifically to defeat the sunk cost fallacy?","options":["Comparing it to competitors’ spending","Writing down kill criteria before a project starts","Asking the original champion to review the project","Adding more funding milestones"],"answer":1,"why":"Pre-committed stop conditions are set before money is sunk, so they cannot be distorted by it. The original champion is the person most exposed to the bias."}],"probes":["Which of my current commitments would I not start again today?","How does sunk cost differ from loss aversion?","How can a team agree on kill criteria?"],"when":"I catch myself saying “but I’ve already put so much into it”","then":"I’ll ask whether I’d start this today."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

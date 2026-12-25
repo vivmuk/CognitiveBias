@@ -30,7 +30,7 @@
     const entry = id => index().find(b => b.id === Number(id)) || null;
     const pad = n => String(n).padStart(3, '0');
     const href = id => `bias-${id}.html`;
-    const thumb = id => `images/biases/thumbs/${id}.webp`;
+    const thumb = id => ((global.CBH_DRAWN || []).includes(Number(id)) ? `images/biases/drawn/${id}.svg` : `images/biases/thumbs/${id}.webp`);
 
     // Same chapter for everyone on a given day.
     function chapterOfTheDay(date = new Date()) {
@@ -80,6 +80,15 @@
             return n;
         },
         reset() { [LS.progress, LS.quiz, LS.activity].forEach(k => writeStr(k, '')); }
+    };
+
+    // ---------------------------------------------------------------- my plan
+    // If-then plans the learner chose to practise: { [id]: { n: times caught, at } }
+    const Plan = {
+        all() { return readJson('errata-plan', {}); },
+        has(id) { return !!this.all()[id]; },
+        toggle(id) { const p = this.all(); if (p[id]) delete p[id]; else p[id] = { n: 0, at: Date.now() }; writeJson('errata-plan', p); return !!p[id]; },
+        caught(id) { const p = this.all(); if (p[id]) { p[id].n++; writeJson('errata-plan', p); Progress.touch(); } }
     };
 
     // ---------------------------------------------------------------- key (BYOK)
@@ -136,8 +145,8 @@
     // ---------------------------------------------------------------- chat
     // messages: [{role, content}] (user/assistant only — the server adds the chapter's
     // system prompt from biasId). onUpdate(fullText) fires as text arrives.
-    async function chat(messages, { biasId, onUpdate, search = 'off', signal, maxTokens = 1400 } = {}) {
-        const body = { biasId, messages, temperature: 0.7, max_tokens: maxTokens, venice_parameters: { enable_web_search: search } };
+    async function chat(messages, { biasId, mode, onUpdate, search = 'off', signal, maxTokens = 1400 } = {}) {
+        const body = { biasId, mode, messages: messages.map(m => ({ role: m.role, content: m.content })), temperature: 0.7, max_tokens: maxTokens, venice_parameters: { enable_web_search: search } };
 
         const once = async stream => {
             const res = await fetch(API + '/api/venice', { method: 'POST', headers: headers(), signal, body: JSON.stringify({ ...body, stream }) });
@@ -353,5 +362,5 @@
         }
     };
 
-    global.CBH = { API, CATEGORIES, index, entry, pad, href, thumb, chapterOfTheDay, Progress, Key, status, aiState, generateVisual, chat, markdown, esc, UI };
+    global.CBH = { API, CATEGORIES, index, entry, pad, href, thumb, chapterOfTheDay, Progress, Plan, Key, status, aiState, generateVisual, chat, markdown, esc, UI };
 })(window);

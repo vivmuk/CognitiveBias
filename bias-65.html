@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="65">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:11;--hero:#fcbc2f">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Give what you’re best at. It’s usually worth more than your spare Saturday.</h2></section>
+<section class="band cols how">
     <div><h2>Do good by doing what you do best</h2><p>A lawyer earning $500 an hour who spends a day building birdhouses for charity contributes less than if she worked that day and donated the money to hire skilled builders. The ‘folly’ lies not in helping, but in ignoring comparative advantage — unless you value the experience itself, or your unique skills are what is needed.</p></div>
     <aside><h3>From the research</h3><p>Volunteering has real benefits for the volunteer — meaning, social connection, health. The point is not to stop volunteering, but to recognise when you are mainly doing it for yourself.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Charity</h3><p>You’re an accountant and you spend the day painting a fence.</p><p class="move"><b>Do this</b>Offer to do their books. Painting is easier to find.</p></div><div><h3>Friends</h3><p>You spend a weekend badly fixing a friend’s website.</p><p class="move"><b>Do this</b>Offer what you’re good at, or chip in for someone who can do it.</p></div><div><h3>Donations</h3><p>You run a marathon for a good cause.</p><p class="move"><b>Do this</b>Wonderful. Also set up a small monthly donation. That one still works when your knees don’t.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I want to help, <b>I’ll ask what they need most before I choose what to give.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Is this for them or for me? Either is fine, but which?</p></div><div><h3>Try this week</h3><p>Ask one organisation you care about: “What would help you most?” Do that.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Economists point out that the market value of an hour of a high-earning professional’s unskilled volunteer labour is often far below the value of that hour donated as money. Exceptions are celebrities, whose presence raises attention, and pro bono work that uses professional skills directly.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Volunteer your professional skills (legal, medical, financial) where possible.</li><li>Consider donating money if your hourly earnings exceed the cost of hired help.</li><li>Be honest if the main benefit of volunteering is to you — that is fine, but different.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether your volunteering uses your unique skills, or whether your money could buy more of the same help.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Volunteering is good for you, and showing up shows you care. Do it with open eyes.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Volunteer’s folly is a kind of alternative blindness: forgetting what else your hour could do.</p><a class="near g-decision" href="bias-71.html"><img src="images/biases/thumbs/71.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Alternative Blindness</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A surgeon earning $400 an hour spends Saturday painting a shelter. A painter costs $40 an hour. What does the volunteer’s folly suggest?</b></p><p>Working and donating the income could fund many more hours of painting. Comparative advantage: her income could buy far more help than her own unskilled labour provides.</p></li><li><p><b>When is volunteering time instead of money clearly the better choice?</b></p><p>When you contribute unique skills or presence that money can’t easily buy. Pro bono expertise or a celebrity’s attention create value beyond hired labour.</p></li><li><p><b>What is the honest view of volunteering for personal fulfilment?</b></p><p>It is legitimate, but its benefit may be mainly to the volunteer. Recognising who benefits helps you choose consciously rather than mistakenly.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":65,"title":"Volunteer’s Folly","category":"decision","quiz":[{"q":"A surgeon earning $400 an hour spends Saturday painting a shelter. A painter costs $40 an hour. What does the volunteer’s folly suggest?","options":["She should paint faster","Surgeons should not help charities","Working and donating the income could fund many more hours of painting","Painting is most helpful"],"answer":2,"why":"Comparative advantage: her income could buy far more help than her own unskilled labour provides."},{"q":"When is volunteering time instead of money clearly the better choice?","options":["When you are unemployed","Only on weekends","Never","When you contribute unique skills or presence that money can’t easily buy"],"answer":3,"why":"Pro bono expertise or a celebrity’s attention create value beyond hired labour."},{"q":"What is the honest view of volunteering for personal fulfilment?","options":["It is the same as donating","It always helps the cause most","It is legitimate, but its benefit may be mainly to the volunteer","It is selfish and should stop"],"answer":2,"why":"Recognising who benefits helps you choose consciously rather than mistakenly."}],"probes":["How can I use my skills for maximum impact?","Explain comparative advantage in giving.","What do effective-altruism critiques say about this?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":65,"title":"Volunteer’s Folly","category":"decision","quiz":[{"q":"A surgeon earning $400 an hour spends Saturday painting a shelter. A painter costs $40 an hour. What does the volunteer’s folly suggest?","options":["She should paint faster","Surgeons should not help charities","Working and donating the income could fund many more hours of painting","Painting is most helpful"],"answer":2,"why":"Comparative advantage: her income could buy far more help than her own unskilled labour provides."},{"q":"When is volunteering time instead of money clearly the better choice?","options":["When you are unemployed","Only on weekends","Never","When you contribute unique skills or presence that money can’t easily buy"],"answer":3,"why":"Pro bono expertise or a celebrity’s attention create value beyond hired labour."},{"q":"What is the honest view of volunteering for personal fulfilment?","options":["It is the same as donating","It always helps the cause most","It is legitimate, but its benefit may be mainly to the volunteer","It is selfish and should stop"],"answer":2,"why":"Recognising who benefits helps you choose consciously rather than mistakenly."}],"probes":["How can I use my skills for maximum impact?","Explain comparative advantage in giving.","What do effective-altruism critiques say about this?"],"when":"I want to help","then":"I’ll ask what they need most before I choose what to give."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

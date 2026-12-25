@@ -1,37 +1,36 @@
-/* Errata — home: the illusion, one live experiment and the wall of 99. */
+/* Errata — home: the wall of 99, and a finder for your own situation. */
 (function () {
     'use strict';
     const { index, entry, chapterOfTheDay, Progress, UI } = CBH;
     const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
     UI.initChrome();
 
-    // ------------------------------------------------------------ the illusion
-    const hero = $('#illusion'), bridge = $('#bridge'), prove = $('#prove'), text = $('#ill-text'), before = text.textContent;
-    function place() {
-        const h = hero.getBoundingClientRect(), a = $('#sq1').getBoundingClientRect(), b = $('#sq2').getBoundingClientRect();
-        // On phones the square is drawn inside its cell, 27vw wide.
-        const small = matchMedia('(max-width: 760px)').matches, s = small ? innerWidth * .27 : a.width;
-        const cy = a.top + a.height / 2 - h.top, x1 = a.left + a.width / 2 + s / 2 - 1, x2 = b.left + b.width / 2 - s / 2 + 1;
-        Object.assign(bridge.style, { left: x1 - h.left + 'px', width: x2 - x1 + 'px', height: s * .56 + 'px', top: cy - s * .28 + 'px' });
-    }
-    prove.addEventListener('click', () => {
-        const on = prove.getAttribute('aria-pressed') !== 'true';
-        place();
-        prove.setAttribute('aria-pressed', String(on));
-        hero.style.setProperty('--p', on ? 1 : 0);
-        prove.textContent = on ? 'Take it away' : 'Prove it';
-        text.textContent = on ? 'One flat colour, edge to edge. Take the bridge away and they’ll look different again, even now that you know. That’s what a bias is.' : before;
+    // ------------------------------------------------------------ ask about your situation
+    const form = $('#find'), box = $('#found'), said = $('#situation');
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const t = said.value.trim(), go = form.querySelector('.btn');
+        if (t.length < 10) { said.focus(); return UI.toast('Write a sentence about what’s going on.'); }
+        go.disabled = true; go.textContent = 'Looking…';
+        try {
+            if ((await CBH.aiState()) === 'none') { const err = new Error(); err.code = 'NO_KEY'; throw err; }
+            const text = await CBH.chat([{ role: 'user', content: t.slice(0, 1500) }], { mode: 'find', maxTokens: 500 });
+            const hits = text.split('\n').map(l => /^\W*(\d{1,2})\W*[|:]\s*(.+)$/.exec(l.trim())).filter(m => m && entry(m[1])).slice(0, 3);
+            if (!hits.length) throw new Error('No clear match came back. Try adding a detail or two.');
+            box.innerHTML = '<ul>' + hits.map(m => { const b = entry(m[1]); return `<li class="g-${b.category}"><a href="${CBH.href(b.id)}"><img src="${CBH.thumb(b.id)}" alt=""><span><b>${CBH.esc(b.title)}</b>${CBH.esc(m[2].replace(/\*\*/g, ''))}</span></a></li>`; }).join('') + '</ul>';
+        } catch (err) {
+            const ex = UI.explain(err, 'This');
+            box.innerHTML = `<p>${CBH.esc(ex.text)}</p>`;
+            if (ex.key) UI.openKey(ex.text);
+        } finally { go.disabled = false; go.textContent = 'Find my biases'; }
     });
-    addEventListener('resize', place); place();
-
-    LAB.mount($('#lab'), 1);
 
     // ------------------------------------------------------------ the wall
     const wall = $('#wall'), tiles = $$('#wall .tile'), done = Progress.all();
     tiles.forEach(t => { if (done[t.dataset.id] === 'completed') t.insertAdjacentHTML('beforeend', '<span class="done" role="img" aria-label="Learned">✓</span>'); });
     const day = chapterOfTheDay(), big = tiles.find(t => Number(t.dataset.id) === day.id);
     big.classList.add('big');
-    if (big.querySelector('img')) big.querySelector('img').src = `images/biases/bias-${day.id}.webp`;
+    if (!(window.CBH_DRAWN || []).includes(day.id)) big.querySelector('img').src = `images/biases/bias-${day.id}.webp`;
     big.querySelector('b').insertAdjacentHTML('beforebegin', '<small class="when">Today’s bias</small>');
     big.querySelector('small:last-of-type').textContent = day.summary;
     wall.prepend(big);

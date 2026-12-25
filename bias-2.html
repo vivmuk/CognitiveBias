@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="2">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:9;--hero:#7bc27b">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Ask who gets let in before you credit what happens inside.</h2></section>
+<section class="band cols how">
     <div><h2>Selection mistaken for effect</h2><p>When a group looks impressive, we credit the activity the group performs. But often the group was filtered for that trait before the activity began. The effect runs in reverse: the attribute causes membership, not the other way round. Copying the activity will not give you the attribute.</p></div>
     <aside><h3>From the research</h3><p>Economists call this a selection effect. Studies that compare admitted students with near-identical rejected applicants often find that elite-school ‘value added’ is much smaller than raw graduate earnings suggest.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Fitness</h3><p>You choose swimming because swimmers have great bodies.</p><p class="move"><b>Do this</b>Pick the sport you’ll still be doing in a year. Their build came first, and it’s partly why they swim.</p></div><div><h3>Education</h3><p>A school boasts about its graduates’ salaries.</p><p class="move"><b>Do this</b>Ask about the students it admitted, and how similar students did elsewhere.</p></div><div><h3>Shopping</h3><p>A face cream is modelled by a 22-year-old with perfect skin.</p><p class="move"><b>Do this</b>Look for results on people who started with skin like yours.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If an ad or brochure shows me impressive people, <b>I’ll ask what they were like before they started.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Did this make them, or did it pick them?</p></div><div><h3>Try this week</h3><p>Find three ads that show selected people as if they were results. Say out loud what the selection was.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>A cosmetics advert shows a model with flawless skin using a moisturiser. The model was hired because of her skin; the cream is not why she looks that way. Elite universities make the same mistake when they credit their teaching for the success of students they selected for being exceptional.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Ask what the entry criteria for the group were before crediting its programme.</li><li>Look for evidence on comparable people who did and did not take part.</li><li>Be sceptical of any product demonstrated by someone pre-selected for the result it promises.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask: did these people get this way by doing the activity, or were they admitted because they were already this way?</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>If people were assigned at random, as in a proper trial, the difference really is the programme.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Survivorship hides the failures. This one mistakes the entry requirement for the effect.</p><a class="near g-probability" href="bias-1.html"><img src="images/biases/thumbs/1.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Survivorship Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A gym chain’s ads feature only its personal trainers, all of whom are extremely fit. What is the most accurate interpretation?</b></p><p>Trainers were hired partly because they were already very fit. Fitness is a hiring criterion for trainers. Their bodies are the selection filter, not the outcome of membership.</p></li><li><p><b>Graduates of an elite business school earn 60% more than average. Which comparison best isolates the school’s actual effect?</b></p><p>Graduates versus similar applicants who were admitted but chose another school. Comparing people with the same admission profile removes the selection effect, leaving only what the school itself adds.</p></li><li><p><b>Which of these is the clearest swimmer’s-body illusion rather than survivorship bias?</b></p><p>Believing a tall basketball team got taller from playing basketball. Height is a selection criterion for basketball. Survivorship is about invisible failures; the swimmer’s body illusion is about reversed cause and effect.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":2,"title":"Swimmer’s Body Illusion","category":"probability","quiz":[{"q":"A gym chain’s ads feature only its personal trainers, all of whom are extremely fit. What is the most accurate interpretation?","options":["The gym’s methods reliably produce that physique","Fit people are naturally drawn to marketing","The photos are probably edited","Trainers were hired partly because they were already very fit"],"answer":3,"why":"Fitness is a hiring criterion for trainers. Their bodies are the selection filter, not the outcome of membership."},{"q":"Graduates of an elite business school earn 60% more than average. Which comparison best isolates the school’s actual effect?","options":["Graduates’ salaries versus the school’s fees","Graduates versus the national average worker","Graduates versus similar applicants who were admitted but chose another school","Graduates now versus graduates ten years ago"],"answer":2,"why":"Comparing people with the same admission profile removes the selection effect, leaving only what the school itself adds."},{"q":"Which of these is the clearest swimmer’s-body illusion rather than survivorship bias?","options":["Believing a coin is due for heads after five tails","Believing most start-ups succeed because you only hear about the successful ones","Believing a forecast because an expert made it","Believing a tall basketball team got taller from playing basketball"],"answer":3,"why":"Height is a selection criterion for basketball. Survivorship is about invisible failures; the swimmer’s body illusion is about reversed cause and effect."}],"probes":["Which ‘programmes’ in my life might just be selecting the right people?","How do researchers separate selection effects from treatment effects?","Is my company’s hiring hiding a swimmer’s-body illusion?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":2,"title":"Swimmer’s Body Illusion","category":"probability","quiz":[{"q":"A gym chain’s ads feature only its personal trainers, all of whom are extremely fit. What is the most accurate interpretation?","options":["The gym’s methods reliably produce that physique","Fit people are naturally drawn to marketing","The photos are probably edited","Trainers were hired partly because they were already very fit"],"answer":3,"why":"Fitness is a hiring criterion for trainers. Their bodies are the selection filter, not the outcome of membership."},{"q":"Graduates of an elite business school earn 60% more than average. Which comparison best isolates the school’s actual effect?","options":["Graduates’ salaries versus the school’s fees","Graduates versus the national average worker","Graduates versus similar applicants who were admitted but chose another school","Graduates now versus graduates ten years ago"],"answer":2,"why":"Comparing people with the same admission profile removes the selection effect, leaving only what the school itself adds."},{"q":"Which of these is the clearest swimmer’s-body illusion rather than survivorship bias?","options":["Believing a coin is due for heads after five tails","Believing most start-ups succeed because you only hear about the successful ones","Believing a forecast because an expert made it","Believing a tall basketball team got taller from playing basketball"],"answer":3,"why":"Height is a selection criterion for basketball. Survivorship is about invisible failures; the swimmer’s body illusion is about reversed cause and effect."}],"probes":["Which ‘programmes’ in my life might just be selecting the right people?","How do researchers separate selection effects from treatment effects?","Is my company’s hiring hiding a swimmer’s-body illusion?"],"when":"an ad or brochure shows me impressive people","then":"I’ll ask what they were like before they started."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

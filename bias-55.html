@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="55">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:8;--hero:#87cf90">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 <section id="try"><div class="intro"><h2>A billionaire walks into a bar</h2></div><div id="lab"></div></section>
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>The average may describe nobody. Ask about the middle and the extremes.</h2></section>
+<section class="band cols how">
     <div><h2>Bill Gates walks into a bar</h2><p>Averages work well for normally distributed things like height. But income, book sales, company size, city populations and investment returns follow power laws, where a few extremes dominate. In these domains, the mean misleads and the median or full distribution matters more.</p></div>
     <aside><h3>From the research</h3><p>Nassim Taleb distinguishes ‘Mediocristan’ (height, weight) from ‘Extremistan’ (wealth, book sales, pandemics). Averages are informative in the first and dangerous in the second.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Salaries</h3><p>The average pay in the job ad looks great.</p><p class="move"><b>Do this</b>Ask what the person in the middle earns. A few high earners can pull the average up.</p></div><div><h3>Weather</h3><p>The average temperature there is a pleasant 18 degrees.</p><p class="move"><b>Do this</b>Check the nights and the hottest month before you pack.</p></div><div><h3>Parenting</h3><p>Your child is below the average for walking.</p><p class="move"><b>Do this</b>Ask for the normal range. Half of all healthy children are on the slow side of the middle.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I hear an average, <b>I’ll ask for the highest, the lowest and the middle.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Could one extreme case be doing all the work?</p></div><div><h3>Try this week</h3><p>Work out your average spending per day, then your typical day. Find the one or two days that explain the gap.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>If Bill Gates walks into a bar with 50 people, the average wealth jumps by over a billion dollars while the median barely moves. A river with an average depth of one metre can still drown you if its middle is four metres deep.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Ask for the median and the range alongside the mean.</li><li>Plot the distribution before summarising it.</li><li>In extreme-valued domains, plan for the tails, not the average.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Before trusting an average, ask what the distribution looks like. If outliers can be enormous, the average tells you little.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>For things like height or shoe size, nobody is a thousand times bigger. The average works well there.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>This one’s about what an average hides. Will Rogers is about moving it without changing anything.</p><a class="near g-probability" href="bias-58.html"><img src="images/biases/thumbs/58.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Will Rogers Phenomenon</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A billionaire joins 50 people in a bar. What happens to the mean and median wealth?</b></p><p>The mean rises sharply; the median barely changes. One extreme value shifts the mean while the middle of the distribution stays put.</p></li><li><p><b>Which of these is best summarised by an average?</b></p><p>Adult body height. Height is roughly normally distributed; the others are dominated by extremes.</p></li><li><p><b>A fund reports an ‘average client return of 12%’. What is the most useful follow-up question?</b></p><p>What is the median return and the spread across clients?. A few huge winners can inflate the mean; the median and spread show typical experience.</p></li></ol></noscript>
@@ -69,17 +82,18 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":55,"title":"The Problem with Averages","category":"probability","quiz":[{"q":"A billionaire joins 50 people in a bar. What happens to the mean and median wealth?","options":["The mean rises sharply; the median barely changes","The median rises; the mean is unchanged","Both rise sharply","Neither changes"],"answer":0,"why":"One extreme value shifts the mean while the middle of the distribution stays put."},{"q":"Which of these is best summarised by an average?","options":["City populations","Adult body height","Book sales per author","Startup valuations"],"answer":1,"why":"Height is roughly normally distributed; the others are dominated by extremes."},{"q":"A fund reports an ‘average client return of 12%’. What is the most useful follow-up question?","options":["What is the median return and the spread across clients?","Is it tax-free?","Which year?","Who manages the fund?"],"answer":0,"why":"A few huge winners can inflate the mean; the median and spread show typical experience."}],"probes":["Which averages in my work hide the distribution?","Explain Mediocristan versus Extremistan.","When should I use the median instead of the mean?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/lab.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":55,"title":"The Problem with Averages","category":"probability","quiz":[{"q":"A billionaire joins 50 people in a bar. What happens to the mean and median wealth?","options":["The mean rises sharply; the median barely changes","The median rises; the mean is unchanged","Both rise sharply","Neither changes"],"answer":0,"why":"One extreme value shifts the mean while the middle of the distribution stays put."},{"q":"Which of these is best summarised by an average?","options":["City populations","Adult body height","Book sales per author","Startup valuations"],"answer":1,"why":"Height is roughly normally distributed; the others are dominated by extremes."},{"q":"A fund reports an ‘average client return of 12%’. What is the most useful follow-up question?","options":["What is the median return and the spread across clients?","Is it tax-free?","Which year?","Who manages the fund?"],"answer":0,"why":"A few huge winners can inflate the mean; the median and spread show typical experience."}],"probes":["Which averages in my work hide the distribution?","Explain Mediocristan versus Extremistan.","When should I use the median instead of the mean?"],"when":"I hear an average","then":"I’ll ask for the highest, the lowest and the middle."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/lab.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

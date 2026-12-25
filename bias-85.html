@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="85">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:15;--hero:#fab628">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>You don’t need motivation. You need a first step that takes two minutes.</h2></section>
+<section class="band cols how">
     <div><h2>Why we put off what matters</h2><p>Procrastination arises when an unpleasant effort is immediate and the payoff is distant. Combined with hyperbolic discounting and weak self-control, it means tax returns, health check-ups and big projects slide indefinitely. Deadlines and commitment devices are the most effective remedies.</p></div>
     <aside><h3>From the research</h3><p>Piers Steel’s meta-analysis (2007) found that procrastination is most strongly related to task aversiveness, impulsiveness and the delay of rewards.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Paperwork</h3><p>The tax return has been on the list for two months.</p><p class="move"><b>Do this</b>Today, only open the folder and find one receipt. That’s the whole task.</p></div><div><h3>Health</h3><p>You should book the dentist.</p><p class="move"><b>Do this</b>Do it now, before the next paragraph. It takes ninety seconds.</p></div><div><h3>Big dreams</h3><p>One day you’ll write the book.</p><p class="move"><b>Do this</b>Tell a friend you’ll send them one page on Friday. A page to a person beats a plan.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I push something to tomorrow for the second time, <b>I’ll do two minutes of it right away.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">What about this do I not want to feel?</p></div><div><h3>Try this week</h3><p>Take the thing you’ve put off longest. Cut it into steps of under ten minutes and do one a day, at the same time every day.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Ariely and Wertenbroch (2002) gave students options for deadlines. Those with externally imposed, evenly spaced deadlines performed better than those who chose their own or had a single final deadline. Many students who set their own deadlines spaced them poorly.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Set binding intermediate deadlines, ideally externally enforced.</li><li>Break tasks into small steps with immediate rewards.</li><li>Make starting easy — commit to five minutes.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Notice which tasks you keep moving to tomorrow, and what feelings they trigger.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Sometimes you’re not avoiding it. You’ve seen that it doesn’t matter. Then cross it off for good.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>That’s the reason behind it: a small effort now feels bigger than a large benefit later.</p><a class="near g-decision" href="bias-51.html"><img src="images/biases/thumbs/51.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Hyperbolic Discounting</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Ariely and Wertenbroch’s study, which students performed best?</b></p><p>Those with externally imposed, evenly spaced deadlines. External intermediate deadlines worked best; self-set ones helped less.</p></li><li><p><b>What is the core mechanism behind procrastination?</b></p><p>Immediate costs and distant rewards, amplified by impulsiveness. Steel’s meta-analysis linked procrastination to aversive tasks and delayed rewards.</p></li><li><p><b>Which tactic most directly addresses procrastination on a long report?</b></p><p>Breaking it into small tasks with intermediate deadlines and accountability. Small steps and commitments bring rewards and pressure closer to the present.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":85,"title":"Procrastination","category":"decision","quiz":[{"q":"In Ariely and Wertenbroch’s study, which students performed best?","options":["Those with externally imposed, evenly spaced deadlines","Those who chose their own deadlines","Those with no deadlines","Those with one final deadline"],"answer":0,"why":"External intermediate deadlines worked best; self-set ones helped less."},{"q":"What is the core mechanism behind procrastination?","options":["Immediate costs and distant rewards, amplified by impulsiveness","Laziness","Perfectionism only","Lack of intelligence"],"answer":0,"why":"Steel’s meta-analysis linked procrastination to aversive tasks and delayed rewards."},{"q":"Which tactic most directly addresses procrastination on a long report?","options":["Waiting for inspiration","Breaking it into small tasks with intermediate deadlines and accountability","Multitasking","Working only under pressure"],"answer":1,"why":"Small steps and commitments bring rewards and pressure closer to the present."}],"probes":["Help me design deadlines for my project.","Why do I procrastinate on specific tasks?","What does research say about procrastination and emotion?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":85,"title":"Procrastination","category":"decision","quiz":[{"q":"In Ariely and Wertenbroch’s study, which students performed best?","options":["Those with externally imposed, evenly spaced deadlines","Those who chose their own deadlines","Those with no deadlines","Those with one final deadline"],"answer":0,"why":"External intermediate deadlines worked best; self-set ones helped less."},{"q":"What is the core mechanism behind procrastination?","options":["Immediate costs and distant rewards, amplified by impulsiveness","Laziness","Perfectionism only","Lack of intelligence"],"answer":0,"why":"Steel’s meta-analysis linked procrastination to aversive tasks and delayed rewards."},{"q":"Which tactic most directly addresses procrastination on a long report?","options":["Waiting for inspiration","Breaking it into small tasks with intermediate deadlines and accountability","Multitasking","Working only under pressure"],"answer":1,"why":"Small steps and commitments bring rewards and pressure closer to the present."}],"probes":["Help me design deadlines for my project.","Why do I procrastinate on specific tasks?","What does research say about procrastination and emotion?"],"when":"I push something to tomorrow for the second time","then":"I’ll do two minutes of it right away."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

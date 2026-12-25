@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="3">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:10;--hero:#7dc382">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 <section id="try"><div class="intro"><h2>Which of these is random?</h2></div><div id="lab"></div></section>
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Random things clump. A streak on its own is not a message.</h2></section>
+<section class="band cols how">
     <div><h2>Faces in the noise</h2><p>Random processes produce clumps far more often than intuition expects. A truly random sequence of coin tosses contains long runs; random points on a map form clusters. Because we expect randomness to look evenly spread, we read the clumps as meaningful — a hot hand, a cancer cluster, a message from above.</p></div>
     <aside><h3>From the research</h3><p>Gilovich, Vallone and Tversky’s 1985 ‘hot hand’ paper argued that basketball streaks were consistent with chance; later re-analyses found a small real effect, but far smaller than fans and players believed — a useful reminder that the illusion and a weak real signal can coexist.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Health</h3><p>You’ve had three headaches this week, and you started a new tea on Monday.</p><p class="move"><b>Do this</b>Track both for a month before blaming the tea.</p></div><div><h3>Money</h3><p>A fund has beaten the market four years running.</p><p class="move"><b>Do this</b>Out of thousands of funds, some will do that by luck. Look at what happens after the streak, not during it.</p></div><div><h3>Home</h3><p>Everything breaks at once and you feel cursed.</p><p class="move"><b>Do this</b>Count the quiet months too. Bad weeks are what random bad luck looks like.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I spot a pattern in a handful of events, <b>I’ll wait for new data before I act on it.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would chance alone give me something like this?</p></div><div><h3>Try this week</h3><p>Toss a coin 50 times and write down the results. Circle every streak of four or more. You’ll find more than feels right.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>During the 1944 V-1 bombing of London, residents believed the Germans were targeting certain districts because hits seemed clustered. A later statistical analysis by R. D. Clarke showed the impacts fit a random Poisson distribution.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Test the pattern on fresh data you have not yet looked at.</li><li>Simulate or estimate what randomness would produce — streaks are normal.</li><li>Distrust patterns that you discovered only after searching through many possible ones.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Before accepting a pattern, ask how often pure chance would produce something equally striking. If you found the pattern by looking at the data first, be doubly cautious.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>If there’s a plausible cause and acting is cheap, act early. Just treat the pattern as a hunch.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>This sees meaning in a streak. The gambler’s fallacy expects the streak to end.</p><a class="near g-probability" href="bias-29.html"><img src="images/biases/thumbs/29.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Gambler’s Fallacy</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In a sequence of 100 fair coin tosses, how likely is it that there is at least one run of five or more identical results?</b></p><p>Very likely — well over 90%. Long runs are almost guaranteed in 100 tosses (the chance of a run of 5+ is roughly 97%). Our intuition badly underestimates streakiness in randomness.</p></li><li><p><b>A town discovers six childhood leukaemia cases in one street over a decade. What is the most important first question?</b></p><p>How many streets nationwide would show a cluster this size by chance alone?. With thousands of streets, some will show clusters by chance. The base expectation must be established before a cause is sought — otherwise the cluster was ‘found’, not predicted.</p></li><li><p><b>A trader notices a stock rose on 7 of the last 8 Mondays and builds a strategy on it. What best protects them from the clustering illusion?</b></p><p>Testing the rule on an earlier period they have not examined. A pattern found by mining data must be validated on out-of-sample data. Otherwise any of thousands of possible patterns could have appeared by chance.</p></li></ol></noscript>
@@ -69,17 +82,18 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":3,"title":"Clustering Illusion","category":"probability","quiz":[{"q":"In a sequence of 100 fair coin tosses, how likely is it that there is at least one run of five or more identical results?","options":["About a coin flip — 50%","Impossible to estimate","Very unlikely — under 5%","Very likely — well over 90%"],"answer":3,"why":"Long runs are almost guaranteed in 100 tosses (the chance of a run of 5+ is roughly 97%). Our intuition badly underestimates streakiness in randomness."},{"q":"A town discovers six childhood leukaemia cases in one street over a decade. What is the most important first question?","options":["How many streets nationwide would show a cluster this size by chance alone?","Whether local news has reported it","Whether the families share a doctor","Which factory is nearest the street?"],"answer":0,"why":"With thousands of streets, some will show clusters by chance. The base expectation must be established before a cause is sought — otherwise the cluster was ‘found’, not predicted."},{"q":"A trader notices a stock rose on 7 of the last 8 Mondays and builds a strategy on it. What best protects them from the clustering illusion?","options":["Testing the rule on an earlier period they have not examined","Waiting for one more Monday","Adding more indicators that also show the pattern","Investing a smaller amount"],"answer":0,"why":"A pattern found by mining data must be validated on out-of-sample data. Otherwise any of thousands of possible patterns could have appeared by chance."}],"probes":["Which ‘streaks’ in my work data might just be noise?","How can I quickly estimate whether a cluster is chance?","What did the hot-hand debate ultimately conclude?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/lab.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":3,"title":"Clustering Illusion","category":"probability","quiz":[{"q":"In a sequence of 100 fair coin tosses, how likely is it that there is at least one run of five or more identical results?","options":["About a coin flip — 50%","Impossible to estimate","Very unlikely — under 5%","Very likely — well over 90%"],"answer":3,"why":"Long runs are almost guaranteed in 100 tosses (the chance of a run of 5+ is roughly 97%). Our intuition badly underestimates streakiness in randomness."},{"q":"A town discovers six childhood leukaemia cases in one street over a decade. What is the most important first question?","options":["How many streets nationwide would show a cluster this size by chance alone?","Whether local news has reported it","Whether the families share a doctor","Which factory is nearest the street?"],"answer":0,"why":"With thousands of streets, some will show clusters by chance. The base expectation must be established before a cause is sought — otherwise the cluster was ‘found’, not predicted."},{"q":"A trader notices a stock rose on 7 of the last 8 Mondays and builds a strategy on it. What best protects them from the clustering illusion?","options":["Testing the rule on an earlier period they have not examined","Waiting for one more Monday","Adding more indicators that also show the pattern","Investing a smaller amount"],"answer":0,"why":"A pattern found by mining data must be validated on out-of-sample data. Otherwise any of thousands of possible patterns could have appeared by chance."}],"probes":["Which ‘streaks’ in my work data might just be noise?","How can I quickly estimate whether a cluster is chance?","What did the hot-hand debate ultimately conclude?"],"when":"I spot a pattern in a handful of events","then":"I’ll wait for new data before I act on it."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/lab.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

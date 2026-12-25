@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-memory" data-bias-id="48">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:11;--hero:#91cee9">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>It happened at the same time. That doesn’t make it to blame.</h2></section>
+<section class="band cols how">
     <div><h2>Shooting the messenger</h2><p>Learning by association helped animals avoid poisonous food. But it also makes us connect unrelated events: we credit a ritual for a success, dislike the person who brings bad news, and love products associated with attractive people. Associations formed from single experiences are especially sticky.</p></div>
     <aside><h3>From the research</h3><p>Warren Buffett is said to want bad news delivered straight away — ‘good news can wait’. Organisations that punish messengers learn about problems too late.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Family</h3><p>Every time your partner brings up money, you get annoyed with them.</p><p class="move"><b>Do this</b>Say “thanks for telling me” before anything else. You want the news early.</p></div><div><h3>Shopping</h3><p>The actor in the advert makes the watch look better.</p><p class="move"><b>Do this</b>Picture the watch on your least stylish uncle.</p></div><div><h3>Rituals</h3><p>You wore the blue shirt and got the job.</p><p class="move"><b>Do this</b>Keep the shirt if you like it. Prepare for the interview anyway.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I dislike someone after they bring bad news, <b>I’ll thank them and deal with the news.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Did this cause it, or was it just there?</p></div><div><h3>Try this week</h3><p>Thank one person for telling you something you didn’t want to hear.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Weather presenters report receiving hate mail when they predict bad weather. Companies pay celebrities to appear next to products so that their glamour rubs off. Ivan Pavlov showed dogs could learn to salivate at a sound linked to food.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Reward people for bringing bad news early.</li><li>Separate the product from the face that sells it.</li><li>Test superstitions: do outcomes really differ with and without the ritual?</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether there is a causal link between two things, or whether they simply appeared together once or twice.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Pleasant associations are part of life. Enjoy the song that reminds you of that summer.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Association links things that happened together. Contagion treats an object as if it had caught something.</p><a class="near g-memory" href="bias-54.html"><img src="images/biases/thumbs/54.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Contagion Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A sales director dislikes the analyst who keeps reporting falling market share. What bias is most at work?</b></p><p>Association bias — negative feelings about the news transfer to the messenger. The analyst is linked with the bad news, so emotions about the news attach to the person.</p></li><li><p><b>A tennis player wins after wearing new socks and now always wears them. Which experiment would test whether the socks matter?</b></p><p>Compare her performance over many matches with and without the socks. Only systematic comparison distinguishes causation from a one-time association.</p></li><li><p><b>Which organisational practice counters association bias most directly?</b></p><p>Explicitly rewarding employees who raise problems early. Rewarding messengers breaks the link between bad news and punishment.</p></li></ol></noscript>
@@ -58,7 +71,7 @@
     <figure id="out"><span>Your picture will appear here.</span></figure>
 </div></section>
 <form class="dock" id="dock"><label class="sr-only" for="dock-in">Ask the mentor</label><input type="text" id="dock-in" placeholder="Ask the mentor about this" autocomplete="off"><button class="btn">Ask</button></form>
-<nav class="next" aria-label="More biases"><a class="tile g-probability" style="--hero:var(--gd)" href="bias-47.html"><span>Previous</span><b>Self-Selection Bias</b></a><a class="tile g-probability" style="--hero:#85ce8f" href="bias-49.html"><img src="images/biases/thumbs/49.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Beginner’s Luck</b></a></nav>
+<nav class="next" aria-label="More biases"><a class="tile g-probability" style="--hero:var(--gd)" href="bias-47.html"><img src="images/biases/drawn/47.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Self-Selection Bias</b></a><a class="tile g-probability" style="--hero:#85ce8f" href="bias-49.html"><img src="images/biases/thumbs/49.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Beginner’s Luck</b></a></nav>
 </main>
 <aside class="mentor" id="mentor" hidden aria-label="Mentor">
     <header><b>Association Bias</b><button type="button" id="fresh">Start over</button><button type="button" id="shut">Close</button></header>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":48,"title":"Association Bias","category":"memory","quiz":[{"q":"A sales director dislikes the analyst who keeps reporting falling market share. What bias is most at work?","options":["Association bias — negative feelings about the news transfer to the messenger","Social loafing","Base-rate neglect","Authority bias"],"answer":0,"why":"The analyst is linked with the bad news, so emotions about the news attach to the person."},{"q":"A tennis player wins after wearing new socks and now always wears them. Which experiment would test whether the socks matter?","options":["Wear them only in finals","Ask other players","Buy more socks","Compare her performance over many matches with and without the socks"],"answer":3,"why":"Only systematic comparison distinguishes causation from a one-time association."},{"q":"Which organisational practice counters association bias most directly?","options":["Explicitly rewarding employees who raise problems early","More meetings","Annual reviews","Celebrity speakers"],"answer":0,"why":"Rewarding messengers breaks the link between bad news and punishment."}],"probes":["Do I punish people who bring bad news?","How do brands exploit association bias?","Which superstitions shape my work habits?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":48,"title":"Association Bias","category":"memory","quiz":[{"q":"A sales director dislikes the analyst who keeps reporting falling market share. What bias is most at work?","options":["Association bias — negative feelings about the news transfer to the messenger","Social loafing","Base-rate neglect","Authority bias"],"answer":0,"why":"The analyst is linked with the bad news, so emotions about the news attach to the person."},{"q":"A tennis player wins after wearing new socks and now always wears them. Which experiment would test whether the socks matter?","options":["Wear them only in finals","Ask other players","Buy more socks","Compare her performance over many matches with and without the socks"],"answer":3,"why":"Only systematic comparison distinguishes causation from a one-time association."},{"q":"Which organisational practice counters association bias most directly?","options":["Explicitly rewarding employees who raise problems early","More meetings","Annual reviews","Celebrity speakers"],"answer":0,"why":"Rewarding messengers breaks the link between bad news and punishment."}],"probes":["Do I punish people who bring bad news?","How do brands exploit association bias?","Which superstitions shape my work habits?"],"when":"I dislike someone after they bring bad news","then":"I’ll thank them and deal with the news."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

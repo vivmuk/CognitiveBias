@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="24">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:11;--hero:#83c98b">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>With enough chances, unlikely things happen every day.</h2></section>
+<section class="band cols how">
     <div><h2>The improbable is inevitable</h2><p>We are impressed by coincidences because we compute their probability from our own narrow perspective. But we live among billions of people and experience countless events daily, most of which we never notice. Given so many chances, ‘one in a million’ events happen constantly. What is improbable for a specific person at a specific time is almost certain across a population.</p></div>
     <aside><h3>From the research</h3><p>Statisticians Persi Diaconis and Frederick Mosteller called this the ‘law of truly large numbers’: with a large enough sample, any outrageous thing is likely to happen.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Friends</h3><p>You think of an old friend and she calls.</p><p class="move"><b>Do this</b>Think of all the times you thought of someone and the phone stayed silent.</p></div><div><h3>Dreams</h3><p>You dreamed of an accident, and then one happened.</p><p class="move"><b>Do this</b>You have several dreams a night. Some are bound to match.</p></div><div><h3>Travel</h3><p>You meet your neighbour in Lisbon.</p><p class="move"><b>Do this</b>Enjoy it. Think how many people you’d have been just as amazed to meet.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If something feels too unlikely to be chance, <b>I’ll count how many chances it had to happen.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">How many times did it not happen?</p></div><div><h3>Try this week</h3><p>Keep a list of coincidences for a week. Next to each, write down the near misses you’d normally forget.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In 1950, the church in Beatrice, Nebraska, exploded during the time of choir practice — yet all fifteen choir members happened to be late that evening, for unrelated reasons. It looks like providence, but among the many thousands of churches and evenings, some striking coincidences are statistically expected.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Estimate the number of opportunities for a coincidence to happen.</li><li>Remember the many times you thought of someone who didn’t call.</li><li>Don’t base decisions on ‘signs’; look for repeatable evidence.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask how many similar events could have occurred, and how many people experienced nothing remarkable. The denominator is usually enormous and invisible.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Coincidences make lovely stories and good reasons to call someone. They’re poor reasons to change your life.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Coincidence is about one striking match. Clustering is about patterns in many events.</p><a class="near g-probability" href="bias-3.html"><img src="images/biases/thumbs/3.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Clustering Illusion</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In a room of 23 people, what is the probability that at least two share a birthday?</b></p><p>About 50%. The birthday paradox: with 23 people there are 253 pairs, giving about a 50% chance. Coincidences are more common than intuition suggests.</p></li><li><p><b>You think of an old friend and she calls the next minute. What is the most sensible interpretation?</b></p><p>A coincidence made memorable because you forget the countless times you thought of people who didn’t call. We count the hits and ignore the misses; across thousands of thoughts and calls, such matches are expected.</p></li><li><p><b>What is the ‘law of truly large numbers’?</b></p><p>With enough opportunities, extremely unlikely events become very likely to occur somewhere. Diaconis and Mosteller’s principle explains why astonishing coincidences are statistically routine.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":24,"title":"Coincidence","category":"probability","quiz":[{"q":"In a room of 23 people, what is the probability that at least two share a birthday?","options":["About 50%","About 6%","About 90%","About 25%"],"answer":0,"why":"The birthday paradox: with 23 people there are 253 pairs, giving about a 50% chance. Coincidences are more common than intuition suggests."},{"q":"You think of an old friend and she calls the next minute. What is the most sensible interpretation?","options":["A coincidence made memorable because you forget the countless times you thought of people who didn’t call","She sensed your thoughts","Telepathy","It’s a sign to reconnect"],"answer":0,"why":"We count the hits and ignore the misses; across thousands of thoughts and calls, such matches are expected."},{"q":"What is the ‘law of truly large numbers’?","options":["Large samples always produce averages","With enough opportunities, extremely unlikely events become very likely to occur somewhere","Big numbers are hard to understand","Lotteries always pay out"],"answer":1,"why":"Diaconis and Mosteller’s principle explains why astonishing coincidences are statistically routine."}],"probes":["Which ‘signs’ have influenced my decisions?","Explain the birthday paradox intuitively.","How do fraudsters exploit coincidences?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":24,"title":"Coincidence","category":"probability","quiz":[{"q":"In a room of 23 people, what is the probability that at least two share a birthday?","options":["About 50%","About 6%","About 90%","About 25%"],"answer":0,"why":"The birthday paradox: with 23 people there are 253 pairs, giving about a 50% chance. Coincidences are more common than intuition suggests."},{"q":"You think of an old friend and she calls the next minute. What is the most sensible interpretation?","options":["A coincidence made memorable because you forget the countless times you thought of people who didn’t call","She sensed your thoughts","Telepathy","It’s a sign to reconnect"],"answer":0,"why":"We count the hits and ignore the misses; across thousands of thoughts and calls, such matches are expected."},{"q":"What is the ‘law of truly large numbers’?","options":["Large samples always produce averages","With enough opportunities, extremely unlikely events become very likely to occur somewhere","Big numbers are hard to understand","Lotteries always pay out"],"answer":1,"why":"Diaconis and Mosteller’s principle explains why astonishing coincidences are statistically routine."}],"probes":["Which ‘signs’ have influenced my decisions?","Explain the birthday paradox intuitively.","How do fraudsters exploit coincidences?"],"when":"something feels too unlikely to be chance","then":"I’ll count how many chances it had to happen."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

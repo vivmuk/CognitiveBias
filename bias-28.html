@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="28">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#8dd193">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Start with how common it is, then look at the details.</h2></section>
+<section class="band cols how">
     <div><h2>Ignoring how common things are</h2><p>Vivid, specific descriptions seduce us into ignoring dull statistics. A person who looks like a librarian is more likely to be a salesperson simply because there are vastly more salespeople. Doctors, investors and juries all make this error when they let individual details drown out how common or rare an outcome is in the first place.</p></div>
     <aside><h3>From the research</h3><p>Kahneman and Tversky’s ‘Tom W.’ and ‘engineer–lawyer’ studies showed that people largely ignored stated base rates when given a stereotypical description. Gerd Gigerenzer showed that natural frequencies make base rates far easier to use.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Health</h3><p>Your symptoms match a rare disease you found online.</p><p class="move"><b>Do this</b>Common things are common. Start with what most people with these symptoms turn out to have.</p></div><div><h3>Test results</h3><p>A screening test comes back positive.</p><p class="move"><b>Do this</b>Ask: “Out of 100 people with this result, how many really have it?”</p></div><div><h3>People</h3><p>A quiet man with glasses: librarian or lorry driver?</p><p class="move"><b>Do this</b>There are far more lorry drivers. Quiet ones too.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If a description fits perfectly, <b>I’ll first ask how common that thing is.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Out of everyone like this, how many are really that?</p></div><div><h3>Try this week</h3><p>Guess the base rate for three things that worry you, then look them up. Note how far off you were.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Dobelli describes Mark, a thin man with glasses who likes Mozart. Is he more likely to be a literature professor in Frankfurt or a truck driver? Most say professor — but there are only a handful of such professors and tens of thousands of truck drivers. Doctors learn the same lesson: “When you hear hoofbeats, think horses, not zebras.”</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Start every estimate from the base rate, then adjust for specific evidence.</li><li>Translate percentages into natural frequencies (e.g. 10 out of 1,000).</li><li>Ask what fraction of positive tests are true positives.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Before using a description, ask: how many people or cases are there in each category to begin with?</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Strong, specific evidence can outweigh a low base rate. A biopsy beats a hunch.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Both come from judging by how well a story fits. This one forgets how common things are.</p><a class="near g-probability" href="bias-41.html"><img src="images/biases/thumbs/41.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Conjunction Fallacy</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A disease affects 1 in 1,000 people. A test catches 100% of cases but has a 5% false-positive rate. You test positive. Roughly what is the chance you have the disease?</b></p><p>About 2%. Of 1,000 people: 1 true positive and about 50 false positives. 1 out of 51 is about 2%. The low base rate dominates.</p></li><li><p><b>Steve is shy, tidy and loves detail. Is he more likely a librarian or a farmer (in a country with 20 times more farmers)?</b></p><p>Farmer, because farmers vastly outnumber librarians. Even if the description fits librarians better, the base rate of farmers is so much higher that ‘farmer’ remains more probable.</p></li><li><p><b>Which reformulation helps people avoid base-rate neglect most?</b></p><p>Expressing probabilities as natural frequencies, e.g. ‘10 out of 1,000 women’. Gigerenzer’s research shows natural frequencies make Bayesian reasoning much more intuitive.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":28,"title":"Base-Rate Neglect","category":"probability","quiz":[{"q":"A disease affects 1 in 1,000 people. A test catches 100% of cases but has a 5% false-positive rate. You test positive. Roughly what is the chance you have the disease?","options":["95%","50%","About 2%","5%"],"answer":2,"why":"Of 1,000 people: 1 true positive and about 50 false positives. 1 out of 51 is about 2%. The low base rate dominates."},{"q":"Steve is shy, tidy and loves detail. Is he more likely a librarian or a farmer (in a country with 20 times more farmers)?","options":["Farmer, because farmers vastly outnumber librarians","Librarian, because the description fits","Equally likely","Cannot be estimated"],"answer":0,"why":"Even if the description fits librarians better, the base rate of farmers is so much higher that ‘farmer’ remains more probable."},{"q":"Which reformulation helps people avoid base-rate neglect most?","options":["Expressing probabilities as natural frequencies, e.g. ‘10 out of 1,000 women’","Using more decimal places","Adding more case details","Using bigger fonts"],"answer":0,"why":"Gigerenzer’s research shows natural frequencies make Bayesian reasoning much more intuitive."}],"probes":["Where am I ignoring base rates in my decisions?","Walk me through a medical test example.","How do natural frequencies help?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":28,"title":"Base-Rate Neglect","category":"probability","quiz":[{"q":"A disease affects 1 in 1,000 people. A test catches 100% of cases but has a 5% false-positive rate. You test positive. Roughly what is the chance you have the disease?","options":["95%","50%","About 2%","5%"],"answer":2,"why":"Of 1,000 people: 1 true positive and about 50 false positives. 1 out of 51 is about 2%. The low base rate dominates."},{"q":"Steve is shy, tidy and loves detail. Is he more likely a librarian or a farmer (in a country with 20 times more farmers)?","options":["Farmer, because farmers vastly outnumber librarians","Librarian, because the description fits","Equally likely","Cannot be estimated"],"answer":0,"why":"Even if the description fits librarians better, the base rate of farmers is so much higher that ‘farmer’ remains more probable."},{"q":"Which reformulation helps people avoid base-rate neglect most?","options":["Expressing probabilities as natural frequencies, e.g. ‘10 out of 1,000 women’","Using more decimal places","Adding more case details","Using bigger fonts"],"answer":0,"why":"Gigerenzer’s research shows natural frequencies make Bayesian reasoning much more intuitive."}],"probes":["Where am I ignoring base rates in my decisions?","Walk me through a medical test example.","How do natural frequencies help?"],"when":"a description fits perfectly","then":"I’ll first ask how common that thing is."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

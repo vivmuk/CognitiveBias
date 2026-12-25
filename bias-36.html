@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="36">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:11;--hero:#fe7750">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Before you judge someone’s character, look at their day.</h2></section>
+<section class="band cols how">
     <div><h2>Blaming people, ignoring situations</h2><p>When a colleague misses a deadline, we think ‘unreliable’, not ‘overloaded’. When a CEO’s company does well, we credit her genius rather than the economy. Personalities are vivid and situations are invisible, so we explain the world through people. Ironically, we explain our own behaviour mostly by circumstances.</p></div>
     <aside><h3>From the research</h3><p>Lee Ross coined the term in 1977. Research suggests the error is stronger in individualistic cultures, where explanations by personality are more culturally available.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Driving</h3><p>Someone cuts you off. What an idiot.</p><p class="move"><b>Do this</b>Try “maybe they’re late for the hospital”. It costs you nothing and you arrive calmer.</p></div><div><h3>At work</h3><p>A colleague’s email is curt, so they’re rude.</p><p class="move"><b>Do this</b>Assume they were in a hurry. Ask how they’re doing.</p></div><div><h3>Family</h3><p>Your teenager slams the door, so they’re difficult.</p><p class="move"><b>Do this</b>Ask what happened today before you talk about the door.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I think “what a … person”, <b>I’ll come up with two things about their situation that could explain it.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">What would make me act like that?</p></div><div><h3>Try this week</h3><p>Each time someone annoys you, invent a kind explanation. Count how often you find out it was true.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In Jones and Harris’s 1967 study, participants read essays praising or criticising Fidel Castro. Even when told that the writers had been assigned their position by a coin toss, readers still believed the essays reflected the writers’ true opinions.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Generate at least two situational explanations before a character judgement.</li><li>Imagine yourself in the same circumstances.</li><li>When assessing leaders, compare their results with peers in similar conditions.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>When judging someone, ask: what situation would make a reasonable person behave this way?</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>When someone behaves the same way in every situation, it probably is them. Believe the pattern.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>We blame other people’s character and our own circumstances. The self-serving bias is the second half.</p><a class="near g-social" href="bias-45.html"><img src="images/biases/thumbs/45.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Self-Serving Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In the Castro essay study, readers who knew the writer had no choice of position still believed…</b></p><p>The essay reflected the writer’s real opinion. Even with a clear situational cause, readers attributed the essay to personal belief.</p></li><li><p><b>A new employee is curt in meetings. Which explanation should you consider before concluding she is rude?</b></p><p>She may be under pressure, unsure of norms, or working in a second language. Generating situational alternatives is the direct antidote to the fundamental attribution error.</p></li><li><p><b>A football coach is fired after a losing season. What should the board check first?</b></p><p>Injuries, budget and schedule compared with rival clubs. Situational factors often explain results better than personal qualities, yet are routinely ignored.</p></li></ol></noscript>
@@ -58,7 +71,7 @@
     <figure id="out"><span>Your picture will appear here.</span></figure>
 </div></section>
 <form class="dock" id="dock"><label class="sr-only" for="dock-in">Ask the mentor</label><input type="text" id="dock-in" placeholder="Ask the mentor about this" autocomplete="off"><button class="btn">Ask</button></form>
-<nav class="next" aria-label="More biases"><a class="tile g-decision" style="--hero:#fbb928" href="bias-35.html"><img src="images/biases/thumbs/35.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Winner’s Curse</b></a><a class="tile g-probability" style="--hero:var(--gd)" href="bias-37.html"><span>Next</span><b>False Causality</b></a></nav>
+<nav class="next" aria-label="More biases"><a class="tile g-decision" style="--hero:#fbb928" href="bias-35.html"><img src="images/biases/thumbs/35.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>Winner’s Curse</b></a><a class="tile g-probability" style="--hero:var(--gd)" href="bias-37.html"><img src="images/biases/drawn/37.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>False Causality</b></a></nav>
 </main>
 <aside class="mentor" id="mentor" hidden aria-label="Mentor">
     <header><b>Fundamental Attribution Error</b><button type="button" id="fresh">Start over</button><button type="button" id="shut">Close</button></header>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":36,"title":"Fundamental Attribution Error","category":"social","quiz":[{"q":"In the Castro essay study, readers who knew the writer had no choice of position still believed…","options":["The coin toss was rigged","The essay was meaningless","The writer was a skilled debater","The essay reflected the writer’s real opinion"],"answer":3,"why":"Even with a clear situational cause, readers attributed the essay to personal belief."},{"q":"A new employee is curt in meetings. Which explanation should you consider before concluding she is rude?","options":["She may be under pressure, unsure of norms, or working in a second language","She was raised badly","She’s overconfident","She dislikes the team"],"answer":0,"why":"Generating situational alternatives is the direct antidote to the fundamental attribution error."},{"q":"A football coach is fired after a losing season. What should the board check first?","options":["The coach’s personality","Injuries, budget and schedule compared with rival clubs","His previous clubs’ trophies","Fan opinion"],"answer":1,"why":"Situational factors often explain results better than personal qualities, yet are routinely ignored."}],"probes":["Who am I judging by character instead of situation?","How does this error affect leadership evaluations?","Does the error vary across cultures?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":36,"title":"Fundamental Attribution Error","category":"social","quiz":[{"q":"In the Castro essay study, readers who knew the writer had no choice of position still believed…","options":["The coin toss was rigged","The essay was meaningless","The writer was a skilled debater","The essay reflected the writer’s real opinion"],"answer":3,"why":"Even with a clear situational cause, readers attributed the essay to personal belief."},{"q":"A new employee is curt in meetings. Which explanation should you consider before concluding she is rude?","options":["She may be under pressure, unsure of norms, or working in a second language","She was raised badly","She’s overconfident","She dislikes the team"],"answer":0,"why":"Generating situational alternatives is the direct antidote to the fundamental attribution error."},{"q":"A football coach is fired after a losing season. What should the board check first?","options":["The coach’s personality","Injuries, budget and schedule compared with rival clubs","His previous clubs’ trophies","Fan opinion"],"answer":1,"why":"Situational factors often explain results better than personal qualities, yet are routinely ignored."}],"probes":["Who am I judging by character instead of situation?","How does this error affect leadership evaluations?","Does the error vary across cultures?"],"when":"I think “what a … person”","then":"I’ll come up with two things about their situation that could explain it."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

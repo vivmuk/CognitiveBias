@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="1">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:12;--hero:#87cd8f">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 <section id="try"><div class="intro"><h2>Where would you add the armour?</h2></div><div id="lab"></div></section>
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>You only hear from the ones who made it, so go and find the ones who didn’t.</h2></section>
+<section class="band cols how">
     <div><h2>The invisible graveyard</h2><p>Every visible success story is drawn from a much larger pool of attempts, most of which vanished without a trace. Because the failed novels, bankrupt start-ups and broken bands never reach us, the survivors look like the norm and their habits look like the cause of their success. The missing data is not neutral: it is exactly the evidence that would correct the picture.</p></div>
     <aside><h3>From the research</h3><p>The bias is structural rather than emotional: the filter that removes failures operates before the data reaches us. Mutual-fund databases that drop closed funds, for example, systematically overstate average returns.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Career advice</h3><p>A founder on a podcast says quitting their job was the best move they ever made. You start drafting your notice.</p><p class="move"><b>Do this</b>Find two people who quit and went back to a job. Ask what they’d do differently before you decide.</p></div><div><h3>Money</h3><p>Your friend made a killing on one stock and now everyone at dinner has a winner to brag about.</p><p class="move"><b>Do this</b>Notice who’s gone quiet. Ask what the group’s total return was, losers included.</p></div><div><h3>Health</h3><p>“My grandfather smoked all his life and lived to 95.”</p><p class="move"><b>Do this</b>Remember that the ones who died at 60 aren’t at the table to argue.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If someone’s success story makes me want to copy them, <b>I’ll ask how many people did the same thing and failed.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Who isn’t here to tell me about it?</p></div><div><h3>Try this week</h3><p>Pick one person whose path you admire. Spend 20 minutes looking for people who did the same and got nowhere. Write down one thing the winners and losers had in common.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In World War II, the statistician Abraham Wald was shown where returning bombers had bullet holes and asked where to add armour. He recommended armouring the places with no holes — the planes hit there were the ones that never came back.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Before copying a winner, estimate the base rate: how many started, how many survived?</li><li>Deliberately seek out the failures — post-mortems, defunct companies, abandoned projects.</li><li>Treat “they all did X” as meaningless unless the failures did not also do X.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Whenever a sample consists only of things that made it — funds still open, companies still listed, authors still in print — ask what the full starting population looked like.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Success stories are great for motivation and for learning how something is done. They just can’t tell you your odds.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>There, people chose to be in the sample. Here, failure removed them from it.</p><a class="near g-probability" href="bias-47.html"><img src="images/biases/drawn/47.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Self-Selection Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A magazine profiles 20 billionaire founders; 15 dropped out of university. A reader concludes dropping out improves the odds of founding a huge company. What is the core flaw?</b></p><p>It ignores the far larger number of dropouts whose companies failed or were never founded. The profiles only include survivors. Without the denominator — all dropouts who tried — the 15/20 figure says nothing about the odds.</p></li><li><p><b>An investment platform advertises that its 50 listed funds averaged 11% a year over a decade. Which detail would most change your view?</b></p><p>How many funds were closed or merged during that decade and removed from the list. Closed funds are usually the poor performers. Removing them inflates the average of what remains — the classic survivorship distortion in finance.</p></li><li><p><b>Engineers study returning aircraft and find damage concentrated on the wings and fuselage, almost none on the engines. Where should extra armour go?</b></p><p>The engines, because planes hit there did not return. Wald’s insight: the absence of holes on surviving planes marks the fatal zones. The missing aircraft carry the real information.</p></li></ol></noscript>
@@ -58,7 +71,7 @@
     <figure id="out"><span>Your picture will appear here.</span></figure>
 </div></section>
 <form class="dock" id="dock"><label class="sr-only" for="dock-in">Ask the mentor</label><input type="text" id="dock-in" placeholder="Ask the mentor about this" autocomplete="off"><button class="btn">Ask</button></form>
-<nav class="next" aria-label="More biases"><a class="tile g-memory" style="--hero:var(--gd)" href="bias-99.html"><span>Previous</span><b>News Illusion</b></a><a class="tile g-probability" style="--hero:#7bc27b" href="bias-2.html"><img src="images/biases/thumbs/2.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Swimmer’s Body Illusion</b></a></nav>
+<nav class="next" aria-label="More biases"><a class="tile g-memory" style="--hero:var(--gd)" href="bias-99.html"><img src="images/biases/drawn/99.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Previous</span><b>News Illusion</b></a><a class="tile g-probability" style="--hero:#7bc27b" href="bias-2.html"><img src="images/biases/thumbs/2.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><span>Next</span><b>Swimmer’s Body Illusion</b></a></nav>
 </main>
 <aside class="mentor" id="mentor" hidden aria-label="Mentor">
     <header><b>Survivorship Bias</b><button type="button" id="fresh">Start over</button><button type="button" id="shut">Close</button></header>
@@ -69,17 +82,18 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":1,"title":"Survivorship Bias","category":"probability","quiz":[{"q":"A magazine profiles 20 billionaire founders; 15 dropped out of university. A reader concludes dropping out improves the odds of founding a huge company. What is the core flaw?","options":["The sample is too small to be statistically significant","It ignores the far larger number of dropouts whose companies failed or were never founded","Billionaires tend to exaggerate their humble origins","It confuses correlation with an anchor value"],"answer":1,"why":"The profiles only include survivors. Without the denominator — all dropouts who tried — the 15/20 figure says nothing about the odds."},{"q":"An investment platform advertises that its 50 listed funds averaged 11% a year over a decade. Which detail would most change your view?","options":["How many funds were closed or merged during that decade and removed from the list","The funds’ average management fee","Whether the decade included a recession","The size of the largest fund"],"answer":0,"why":"Closed funds are usually the poor performers. Removing them inflates the average of what remains — the classic survivorship distortion in finance."},{"q":"Engineers study returning aircraft and find damage concentrated on the wings and fuselage, almost none on the engines. Where should extra armour go?","options":["The engines, because planes hit there did not return","Nowhere; the data is inconclusive","Spread evenly across the plane","Wings and fuselage, where the damage is"],"answer":0,"why":"Wald’s insight: the absence of holes on surviving planes marks the fatal zones. The missing aircraft carry the real information."}],"probes":["Which survivors am I currently using as role models?","How do I find the ‘graveyard’ data in my industry?","Where does survivorship bias distort investment advice?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/lab.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":1,"title":"Survivorship Bias","category":"probability","quiz":[{"q":"A magazine profiles 20 billionaire founders; 15 dropped out of university. A reader concludes dropping out improves the odds of founding a huge company. What is the core flaw?","options":["The sample is too small to be statistically significant","It ignores the far larger number of dropouts whose companies failed or were never founded","Billionaires tend to exaggerate their humble origins","It confuses correlation with an anchor value"],"answer":1,"why":"The profiles only include survivors. Without the denominator — all dropouts who tried — the 15/20 figure says nothing about the odds."},{"q":"An investment platform advertises that its 50 listed funds averaged 11% a year over a decade. Which detail would most change your view?","options":["How many funds were closed or merged during that decade and removed from the list","The funds’ average management fee","Whether the decade included a recession","The size of the largest fund"],"answer":0,"why":"Closed funds are usually the poor performers. Removing them inflates the average of what remains — the classic survivorship distortion in finance."},{"q":"Engineers study returning aircraft and find damage concentrated on the wings and fuselage, almost none on the engines. Where should extra armour go?","options":["The engines, because planes hit there did not return","Nowhere; the data is inconclusive","Spread evenly across the plane","Wings and fuselage, where the damage is"],"answer":0,"why":"Wald’s insight: the absence of holes on surviving planes marks the fatal zones. The missing aircraft carry the real information."}],"probes":["Which survivors am I currently using as role models?","How do I find the ‘graveyard’ data in my industry?","Where does survivorship bias distort investment advice?"],"when":"someone’s success story makes me want to copy them","then":"I’ll ask how many people did the same thing and failed."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/lab.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

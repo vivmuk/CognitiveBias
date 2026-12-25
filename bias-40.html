@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="40">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:8;--hero:#f8b31f">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Nobody can see the future well, so plan for more than one.</h2></section>
+<section class="band cols how">
     <div><h2>Experts who can’t see the future</h2><p>Forecasts are everywhere — markets, elections, technology — and they are rarely checked. Pundits are rewarded for being bold and interesting, not for being right, and nobody keeps score. Some forecasting skill exists, but it is rarer, narrower and more modest than the confidence of public forecasters suggests.</p></div>
     <aside><h3>From the research</h3><p>Tetlock distinguished ‘hedgehogs’, who know one big idea, from ‘foxes’, who know many little things; foxes forecast better. Good forecasters update often and express predictions in probabilities.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Money</h3><p>An expert says house prices will fall next year, so you wait.</p><p class="move"><b>Do this</b>Ask how their last five predictions turned out. Buy when it suits your life.</p></div><div><h3>Career</h3><p>“In ten years your job won’t exist.”</p><p class="move"><b>Do this</b>Learn something useful in several futures, not just the predicted one.</p></div><div><h3>Weekend</h3><p>The forecast says 70% chance of sun.</p><p class="move"><b>Do this</b>That’s a good forecast, with a number you can check. Take a jacket for the other 30%.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If someone tells me what will happen, <b>I’ll ask how often they’ve been right.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">What will I do if the opposite happens?</p></div><div><h3>Try this week</h3><p>Find an article with predictions for this year. Score it.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Philip Tetlock collected about 28,000 predictions from 284 experts over nearly two decades and found that, on average, they barely beat chance — and the most famous, confident pundits did worst. His later research identified ‘superforecasters’ who did better through humility, numbers and constant updating.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Ask forecasters for their documented hit rate.</li><li>Prefer probabilistic forecasts over confident single answers.</li><li>Plan for multiple scenarios rather than one predicted future.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Before taking a forecast seriously, ask: what is this person’s track record, and what do they gain from predicting?</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Short-range forecasts with fast feedback, such as weather or tomorrow’s traffic, are really quite good.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>This is trusting other people’s crystal balls. Overconfidence is trusting your own.</p><a class="near g-decision" href="bias-15.html"><img src="images/biases/thumbs/15.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Overconfidence Effect</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>What did Philip Tetlock’s long-term study of expert predictions find?</b></p><p>Experts were only marginally better than chance, and famous confident experts did worst. Average expert accuracy was poor, and media prominence was inversely related to accuracy.</p></li><li><p><b>Which forecaster is most worth listening to?</b></p><p>One who gives probabilities, has a scored track record and updates when evidence changes. Calibration, accountability and updating are the hallmarks of Tetlock’s superforecasters.</p></li><li><p><b>A strategy depends on a single economic forecast. What is the most robust alternative?</b></p><p>Plan for several scenarios and choose actions that work reasonably in most of them. Scenario planning reduces dependence on any one unreliable prediction.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":40,"title":"Forecast Illusion","category":"decision","quiz":[{"q":"What did Philip Tetlock’s long-term study of expert predictions find?","options":["Experts were only marginally better than chance, and famous confident experts did worst","Economists were the best forecasters","Forecasts improved with age","Experts were highly accurate"],"answer":0,"why":"Average expert accuracy was poor, and media prominence was inversely related to accuracy."},{"q":"Which forecaster is most worth listening to?","options":["One with the most media appearances","One who gives probabilities, has a scored track record and updates when evidence changes","One who predicts disasters","One who gives a precise, confident number"],"answer":1,"why":"Calibration, accountability and updating are the hallmarks of Tetlock’s superforecasters."},{"q":"A strategy depends on a single economic forecast. What is the most robust alternative?","options":["Plan for several scenarios and choose actions that work reasonably in most of them","Ask more economists","Buy a better forecast","Wait until the forecast comes true"],"answer":0,"why":"Scenario planning reduces dependence on any one unreliable prediction."}],"probes":["Which forecasts am I relying on without checking track records?","What makes a superforecaster?","How should I use expert forecasts in planning?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":40,"title":"Forecast Illusion","category":"decision","quiz":[{"q":"What did Philip Tetlock’s long-term study of expert predictions find?","options":["Experts were only marginally better than chance, and famous confident experts did worst","Economists were the best forecasters","Forecasts improved with age","Experts were highly accurate"],"answer":0,"why":"Average expert accuracy was poor, and media prominence was inversely related to accuracy."},{"q":"Which forecaster is most worth listening to?","options":["One with the most media appearances","One who gives probabilities, has a scored track record and updates when evidence changes","One who predicts disasters","One who gives a precise, confident number"],"answer":1,"why":"Calibration, accountability and updating are the hallmarks of Tetlock’s superforecasters."},{"q":"A strategy depends on a single economic forecast. What is the most robust alternative?","options":["Plan for several scenarios and choose actions that work reasonably in most of them","Ask more economists","Buy a better forecast","Wait until the forecast comes true"],"answer":0,"why":"Scenario planning reduces dependence on any one unreliable prediction."}],"probes":["Which forecasts am I relying on without checking track records?","What makes a superforecaster?","How should I use expert forecasts in planning?"],"when":"someone tells me what will happen","then":"I’ll ask how often they’ve been right."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

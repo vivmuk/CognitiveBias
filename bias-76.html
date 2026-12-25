@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="76">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:10;--hero:#fbb723">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>What you know at work doesn’t follow you home unless you bring it.</h2></section>
+<section class="band cols how">
     <div><h2>Smart here, foolish there</h2><p>A doctor who understands statistics in clinical trials may ignore base rates when investing. An economist who explains incentives may not apply them at home. Knowledge is tied to the context in which it was learned. We overestimate how far our competence reaches.</p></div>
     <aside><h3>From the research</h3><p>Gick and Holyoak’s studies found that only about 30% of people spontaneously applied a solution from one story to an analogous problem — but most did when given a hint. Transfer is possible but rarely automatic.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Home</h3><p>You run million-dollar budgets and have no idea what you spend on food.</p><p class="move"><b>Do this</b>Give your own money one hour a month, with the same tools.</p></div><div><h3>Health</h3><p>You’d service the car at the first strange noise, but not yourself.</p><p class="move"><b>Do this</b>Treat your body like something you’d want to sell in good condition.</p></div><div><h3>Communication</h3><p>You listen patiently to customers and interrupt your children.</p><p class="move"><b>Do this</b>Use your work voice at dinner, just once.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’m stuck with something at home, <b>I’ll ask how I’d handle it at work, and the other way round.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Where else have I already solved this?</p></div><div><h3>Try this week</h3><p>Take one skill you’re good at and use it on a problem in another part of your life.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Taleb tells of a man who drives to the gym and then takes the lift to the stairmaster. Research on ‘transfer of learning’ shows students who learn a principle in one context often fail to recognise it in another context with different surface features (Gick &amp; Holyoak, 1980).</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Practise applying principles across different contexts.</li><li>Seek experts in the specific domain rather than general brilliance.</li><li>Be humble when stepping outside your field.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>When applying expertise, ask whether you have actual feedback and experience in this specific domain.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Some rules truly don’t transfer. Don’t give your partner a performance review.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Here, knowledge fails to travel. There, it travels too far, and you use your one tool on everything.</p><a class="near g-decision" href="bias-92.html"><img src="images/biases/drawn/92.svg" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Déformation Professionnelle</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A successful surgeon invests heavily based on ‘gut feel’, ignoring diversification. What is the main issue?</b></p><p>Expertise in one domain doesn’t transfer automatically to another. Surgical skill was built with feedback in medicine, not in markets.</p></li><li><p><b>In Gick and Holyoak’s studies, what helped people transfer a solution to an analogous problem?</b></p><p>A simple hint that the earlier story was relevant. Transfer often fails spontaneously but improves when the analogy is pointed out.</p></li><li><p><b>What is the best way to make knowledge transferable?</b></p><p>Practise applying principles in varied contexts. Varied practice helps the mind recognise the principle beneath different surface details.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":76,"title":"Domain Dependence","category":"decision","quiz":[{"q":"A successful surgeon invests heavily based on ‘gut feel’, ignoring diversification. What is the main issue?","options":["Expertise in one domain doesn’t transfer automatically to another","Surgeons are bad investors","Lack of time","Investing is luck"],"answer":0,"why":"Surgical skill was built with feedback in medicine, not in markets."},{"q":"In Gick and Holyoak’s studies, what helped people transfer a solution to an analogous problem?","options":["More intelligence","A simple hint that the earlier story was relevant","Longer time","Financial reward"],"answer":1,"why":"Transfer often fails spontaneously but improves when the analogy is pointed out."},{"q":"What is the best way to make knowledge transferable?","options":["Practise applying principles in varied contexts","Memorise definitions","Focus only on one field","Learn it once in depth"],"answer":0,"why":"Varied practice helps the mind recognise the principle beneath different surface details."}],"probes":["Where am I overestimating my expertise?","How do I learn in a way that transfers?","Give examples of experts failing outside their domain."]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":76,"title":"Domain Dependence","category":"decision","quiz":[{"q":"A successful surgeon invests heavily based on ‘gut feel’, ignoring diversification. What is the main issue?","options":["Expertise in one domain doesn’t transfer automatically to another","Surgeons are bad investors","Lack of time","Investing is luck"],"answer":0,"why":"Surgical skill was built with feedback in medicine, not in markets."},{"q":"In Gick and Holyoak’s studies, what helped people transfer a solution to an analogous problem?","options":["More intelligence","A simple hint that the earlier story was relevant","Longer time","Financial reward"],"answer":1,"why":"Transfer often fails spontaneously but improves when the analogy is pointed out."},{"q":"What is the best way to make knowledge transferable?","options":["Practise applying principles in varied contexts","Memorise definitions","Focus only on one field","Learn it once in depth"],"answer":0,"why":"Varied practice helps the mind recognise the principle beneath different surface details."}],"probes":["Where am I overestimating my expertise?","How do I learn in a way that transfers?","Give examples of experts failing outside their domain."],"when":"I’m stuck with something at home","then":"I’ll ask how I’d handle it at work, and the other way round."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="62">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:12;--hero:#fe7e54">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Expect a lot from people, and little from things you can’t control.</h2></section>
+<section class="band cols how">
     <div><h2>Beliefs that fulfil themselves</h2><p>Expectations change reality in two ways. They change behaviour (teachers treat ‘promising’ pupils differently, so they progress) and they change perception (a wine tastes better when we think it is expensive). In markets, results are judged against expectations, not absolute performance.</p></div>
     <aside><h3>From the research</h3><p>The size of the Pygmalion effect has been debated; later reviews found it real but smaller than first reported. Placebo effects and expensive-wine studies (Plassmann et al., 2008) show expectations also change perception itself.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>New Year’s Eve</h3><p>It has to be the best night of the year.</p><p class="move"><b>Do this</b>Plan one thing you’ll enjoy and let the rest surprise you.</p></div><div><h3>Parenting</h3><p>You call one child “the clever one”.</p><p class="move"><b>Do this</b>Children grow into labels. Tell both of them what they did well today.</p></div><div><h3>At work</h3><p>You’ve decided the new colleague won’t last.</p><p class="move"><b>Do this</b>Give them one task that shows you trust them, and watch what they do with it.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’m looking forward to something, <b>I’ll turn down my expectations a notch and enjoy the difference.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Is this disappointing, or is it only less than I pictured?</p></div><div><h3>Try this week</h3><p>Tell one person exactly what you believe they’re capable of. Then act as if it’s true.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In Rosenthal and Jacobson’s ‘Pygmalion’ study (1968), pupils randomly labelled as ‘intellectual bloomers’ showed larger IQ gains in some grades, apparently because teachers expected more. Companies whose earnings beat absolute targets still see share prices fall if they miss analysts’ expectations.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Set high but realistic expectations for others — they matter.</li><li>Lower your expectations for things you cannot control.</li><li>Judge outcomes against independent benchmarks, not just against hopes.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask what you expected before an experience, and whether that expectation could be shaping how you see it or how others respond.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Hope is good for you. Demanding that events obey it isn’t.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Expectations shape how something feels when it arrives. The treadmill is about how quickly that fades.</p><a class="near g-decision" href="bias-46.html"><img src="images/biases/thumbs/46.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Hedonic Treadmill</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In the Pygmalion study, pupils labelled ‘bloomers’ were chosen how?</b></p><p>At random. Random labelling meant any gains came from teachers’ changed expectations.</p></li><li><p><b>A company grows profits by 15% but its share price falls. What is the likely explanation?</b></p><p>Analysts expected more, and markets react to performance relative to expectations. Prices already reflect expectations; missing them disappoints even if results are good.</p></li><li><p><b>People rated the same wine as better when told it cost $90 rather than $10. What did brain scans show?</b></p><p>Greater activity in areas linked to pleasure — the experience itself changed. Plassmann et al. found that price expectations altered the neural experience of pleasantness.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":62,"title":"Handle Your Expectations","category":"social","quiz":[{"q":"In the Pygmalion study, pupils labelled ‘bloomers’ were chosen how?","options":["At random","By test scores","By parental income","By teacher recommendation"],"answer":0,"why":"Random labelling meant any gains came from teachers’ changed expectations."},{"q":"A company grows profits by 15% but its share price falls. What is the likely explanation?","options":["Analysts expected more, and markets react to performance relative to expectations","Markets are irrational","Insider trading","Profit is irrelevant"],"answer":0,"why":"Prices already reflect expectations; missing them disappoints even if results are good."},{"q":"People rated the same wine as better when told it cost $90 rather than $10. What did brain scans show?","options":["Participants were lying","Greater activity in areas linked to pleasure — the experience itself changed","Only experts were affected","No difference in brain activity"],"answer":1,"why":"Plassmann et al. found that price expectations altered the neural experience of pleasantness."}],"probes":["How do my expectations shape my team’s performance?","Where should I lower my expectations?","What are the critiques of the Pygmalion study?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":62,"title":"Handle Your Expectations","category":"social","quiz":[{"q":"In the Pygmalion study, pupils labelled ‘bloomers’ were chosen how?","options":["At random","By test scores","By parental income","By teacher recommendation"],"answer":0,"why":"Random labelling meant any gains came from teachers’ changed expectations."},{"q":"A company grows profits by 15% but its share price falls. What is the likely explanation?","options":["Analysts expected more, and markets react to performance relative to expectations","Markets are irrational","Insider trading","Profit is irrelevant"],"answer":0,"why":"Prices already reflect expectations; missing them disappoints even if results are good."},{"q":"People rated the same wine as better when told it cost $90 rather than $10. What did brain scans show?","options":["Participants were lying","Greater activity in areas linked to pleasure — the experience itself changed","Only experts were affected","No difference in brain activity"],"answer":1,"why":"Plassmann et al. found that price expectations altered the neural experience of pleasantness."}],"probes":["How do my expectations shape my team’s performance?","Where should I lower my expectations?","What are the critiques of the Pygmalion study?"],"when":"I’m looking forward to something","then":"I’ll turn down my expectations a notch and enjoy the difference."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

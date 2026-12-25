@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-memory" data-bias-id="83">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:8;--hero:#57869f">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>The loudest reason is rarely the main one. Look for the quiet one.</h2></section>
+<section class="band cols how">
     <div><h2>The loud detail wins</h2><p>Our attention goes to what stands out: dramatic events, unusual features, visible people. We then treat what we notice as what matters. Journalists, investors and managers attribute outcomes to salient causes — the vivid explanation — rather than to quieter, more powerful forces.</p></div>
     <aside><h3>From the research</h3><p>Salience is a key driver of the availability heuristic and of media distortions. Investors overreact to striking news and underreact to slow, unspectacular trends.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Health</h3><p>You blame the one glass of wine for feeling awful.</p><p class="move"><b>Do this</b>Look at the dull suspects first: sleep, water, stress, no daylight.</p></div><div><h3>Money</h3><p>You’re cross about the 90 speeding ticket.</p><p class="move"><b>Do this</b>The quiet 40 a month for something you don’t use costs you five times that every year.</p></div><div><h3>People</h3><p>You remember the one odd thing the candidate wore.</p><p class="move"><b>Do this</b>Write down three things they said.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If one thing jumps out at me, <b>I’ll look for two boring causes.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">What’s important here that isn’t interesting?</p></div><div><h3>Try this week</h3><p>Go through last month’s spending. Find the biggest amount that you never think about.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Taylor and Fiske (1975) found that observers of a conversation judged the person facing them as more influential — simply because that person was more visible. After an accident involving a driver on drugs, the drugs become ‘the cause’ even if weather and road design mattered more.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>List all plausible causes before choosing one.</li><li>Look for base rates and quieter variables.</li><li>Be wary of explanations that are memorable but untested.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask what factors you can’t see or that aren’t dramatic. Are they being underweighted?</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Loud things sometimes deserve it. If the smoke alarm goes off, look for the fire.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Salience grabs you now. Availability is what comes back later when you try to remember.</p><a class="near g-memory" href="bias-11.html"><img src="images/biases/thumbs/11.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Availability Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Taylor and Fiske’s study, why was one conversation partner rated as more influential?</b></p><p>They were more visible to the observer. Visual salience alone made one person seem more causal.</p></li><li><p><b>After a crash, headlines focus on the driver’s unusual hair colour. What is the problem?</b></p><p>A salient but irrelevant feature is treated as meaningful. Striking features grab attention but rarely explain outcomes.</p></li><li><p><b>Which practice best counters the salience effect in post-mortems?</b></p><p>Systematically listing all contributing factors, including mundane ones. Structured analysis ensures quiet causes are considered alongside dramatic ones.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":83,"title":"Salience Effect","category":"memory","quiz":[{"q":"In Taylor and Fiske’s study, why was one conversation partner rated as more influential?","options":["They used stronger arguments","They spoke more","They were more visible to the observer","They were older"],"answer":2,"why":"Visual salience alone made one person seem more causal."},{"q":"After a crash, headlines focus on the driver’s unusual hair colour. What is the problem?","options":["Privacy","Nothing","The headline is too short","A salient but irrelevant feature is treated as meaningful"],"answer":3,"why":"Striking features grab attention but rarely explain outcomes."},{"q":"Which practice best counters the salience effect in post-mortems?","options":["Systematically listing all contributing factors, including mundane ones","Reading media coverage","Asking the most senior person","Focusing on the most dramatic error"],"answer":0,"why":"Structured analysis ensures quiet causes are considered alongside dramatic ones."}],"probes":["What quiet factors am I ignoring?","How do investors fall for salience?","How is salience related to availability?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":83,"title":"Salience Effect","category":"memory","quiz":[{"q":"In Taylor and Fiske’s study, why was one conversation partner rated as more influential?","options":["They used stronger arguments","They spoke more","They were more visible to the observer","They were older"],"answer":2,"why":"Visual salience alone made one person seem more causal."},{"q":"After a crash, headlines focus on the driver’s unusual hair colour. What is the problem?","options":["Privacy","Nothing","The headline is too short","A salient but irrelevant feature is treated as meaningful"],"answer":3,"why":"Striking features grab attention but rarely explain outcomes."},{"q":"Which practice best counters the salience effect in post-mortems?","options":["Systematically listing all contributing factors, including mundane ones","Reading media coverage","Asking the most senior person","Focusing on the most dramatic error"],"answer":0,"why":"Structured analysis ensures quiet causes are considered alongside dramatic ones."}],"probes":["What quiet factors am I ignoring?","How do investors fall for salience?","How is salience related to availability?"],"when":"one thing jumps out at me","then":"I’ll look for two boring causes."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

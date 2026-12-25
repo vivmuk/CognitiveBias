@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="61">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#86cd8a">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 <section id="try"><div class="intro"><h2>Which hospital has the odd days?</h2></div><div id="lab"></div></section>
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Small numbers jump around, so don’t read much into them.</h2></section>
+<section class="band cols how">
     <div><h2>Small samples produce extreme results</h2><p>The smaller the group, the more likely it is to show extreme values — highest and lowest. When we rank small units such as schools, stores or towns, the top and bottom of the list are crowded with small ones. People then invent causal stories for what is simply statistical scatter.</p></div>
     <aside><h3>From the research</h3><p>Tversky and Kahneman coined the ‘belief in the law of small numbers’ (1971), showing that even research psychologists expected small samples to resemble the population far more than they do.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Reviews</h3><p>5.0 stars, from four reviews.</p><p class="move"><b>Do this</b>4.6 from two thousand is the safer bet.</p></div><div><h3>Health</h3><p>Your weight went up a kilo since yesterday.</p><p class="move"><b>Do this</b>Compare weekly averages. A day tells you mostly about salt and water.</p></div><div><h3>People</h3><p>You met two rude people in a city and now it’s a rude city.</p><p class="move"><b>Do this</b>That’s two people.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If a result surprises me, <b>I’ll ask how many cases it’s based on.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I believe this if I had ten times as many?</p></div><div><h3>Try this week</h3><p>Look for “studies show” in the news and find out how many people took part.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Wainer and Zwerling (2006) noted that the US schools with the highest test scores were disproportionately small — prompting the Gates Foundation to fund smaller schools. But the lowest-scoring schools were small too. Kidney-cancer rates are both highest and lowest in small rural US counties for the same reason.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Always look at the sample size behind a figure.</li><li>Compare against what chance alone would produce.</li><li>Look at both ends of the ranking, not just the top.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>When you see a surprising top or bottom ranking, check the sample sizes. If the extremes are dominated by small units, suspect noise.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>One case is enough when the claim is “this can happen”. It’s never enough for “this usually happens”.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Clustering is seeing patterns in chance. This explains why small samples produce so many of them.</p><a class="near g-probability" href="bias-3.html"><img src="images/biases/thumbs/3.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Clustering Illusion</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>The highest-performing schools in a ranking are mostly small. What should you check before concluding small schools are better?</b></p><p>Whether the lowest-performing schools are also mostly small. If small schools dominate both extremes, size produces variance, not quality.</p></li><li><p><b>Hospital A has 15 births a day and Hospital B has 45. Which will record more days on which over 60% of babies are boys?</b></p><p>Hospital A, the smaller one. Smaller samples deviate more from 50%, so extreme days are more common in the small hospital.</p></li><li><p><b>A store with 30 customers a day has the region’s highest satisfaction score. What is the most cautious interpretation?</b></p><p>Its small sample makes extreme scores — high or low — more likely. With few customers, scores swing widely; the top spot may be noise.</p></li></ol></noscript>
@@ -69,17 +82,18 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":61,"title":"The Law of Small Numbers","category":"probability","quiz":[{"q":"The highest-performing schools in a ranking are mostly small. What should you check before concluding small schools are better?","options":["Building age","Teacher salaries","Parent satisfaction","Whether the lowest-performing schools are also mostly small"],"answer":3,"why":"If small schools dominate both extremes, size produces variance, not quality."},{"q":"Hospital A has 15 births a day and Hospital B has 45. Which will record more days on which over 60% of babies are boys?","options":["Hospital A, the smaller one","About the same","Hospital B, the larger one","Cannot be determined"],"answer":0,"why":"Smaller samples deviate more from 50%, so extreme days are more common in the small hospital."},{"q":"A store with 30 customers a day has the region’s highest satisfaction score. What is the most cautious interpretation?","options":["Its small sample makes extreme scores — high or low — more likely","Its staff should train others","It has the best service","Customers there are less critical"],"answer":0,"why":"With few customers, scores swing widely; the top spot may be noise."}],"probes":["Which of my rankings are driven by small samples?","Explain the hospital problem.","How large a sample do I need?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/lab.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":61,"title":"The Law of Small Numbers","category":"probability","quiz":[{"q":"The highest-performing schools in a ranking are mostly small. What should you check before concluding small schools are better?","options":["Building age","Teacher salaries","Parent satisfaction","Whether the lowest-performing schools are also mostly small"],"answer":3,"why":"If small schools dominate both extremes, size produces variance, not quality."},{"q":"Hospital A has 15 births a day and Hospital B has 45. Which will record more days on which over 60% of babies are boys?","options":["Hospital A, the smaller one","About the same","Hospital B, the larger one","Cannot be determined"],"answer":0,"why":"Smaller samples deviate more from 50%, so extreme days are more common in the small hospital."},{"q":"A store with 30 customers a day has the region’s highest satisfaction score. What is the most cautious interpretation?","options":["Its small sample makes extreme scores — high or low — more likely","Its staff should train others","It has the best service","Customers there are less critical"],"answer":0,"why":"With few customers, scores swing widely; the top spot may be noise."}],"probes":["Which of my rankings are driven by small samples?","Explain the hospital problem.","How large a sample do I need?"],"when":"a result surprises me","then":"I’ll ask how many cases it’s based on."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/lab.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

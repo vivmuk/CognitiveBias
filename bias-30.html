@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="30">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#fcb934">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 <section id="try"><div class="intro"><h2>Spin the wheel, then guess</h2></div><div id="lab"></div></section>
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Bring your own number before you hear theirs.</h2></section>
+<section class="band cols how">
     <div><h2>The first number wins</h2><p>With no solid reference, the mind grabs whatever number is available and works outward from it. Asking prices, opening offers, ‘recommended retail prices’ and even random numbers shape our estimates. Experts are affected too: estate agents and judges have been shown to be anchored by arbitrary numbers.</p></div>
     <aside><h3>From the research</h3><p>Anchoring persists even when people are warned and when anchors are clearly random. Generating reasons why the anchor is inappropriate (‘consider the opposite’) is one of the few techniques that reliably weakens it.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Salary</h3><p>They ask what you earn now, and the offer lands just above it.</p><p class="move"><b>Do this</b>Research the market rate and name that number first.</p></div><div><h3>Shopping</h3><p>The first car you see is 24,000, so 19,500 feels cheap.</p><p class="move"><b>Do this</b>Look up what the model sells for before you set foot in the showroom.</p></div><div><h3>Home</h3><p>The tradesman says “probably around 4,000” and you haggle to 3,700.</p><p class="move"><b>Do this</b>Get three quotes before you respond to any of them.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’m about to talk about a price, <b>I’ll write down my own number first.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Where did this number come from?</p></div><div><h3>Try this week</h3><p>Before you look at any price this week, guess it. Before any negotiation, write your figure on paper and keep it in your pocket.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Dan Ariely asked students to write down the last two digits of their social security number, then bid on items like wine and keyboards. Students with high digits bid 60–120% more than those with low digits. In Tversky and Kahneman’s study, a spun wheel of fortune influenced estimates of the number of African countries in the UN.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Make your own estimate before seeing anyone else’s number.</li><li>In negotiations, consider making the first offer — or explicitly reject an extreme anchor.</li><li>Generate arguments for why the anchor might be wrong.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask where the first number in the conversation came from, and whether you would have produced a similar estimate without it.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>If you know nothing, a well-informed first number helps. Just check who’s giving it to you.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>An anchor pulls your own estimate. Contrast changes how the thing itself looks.</p><a class="near g-memory" href="bias-10.html"><img src="images/biases/thumbs/10.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Contrast Effect</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Ariely’s study, what influenced how much students bid for wine and gadgets?</b></p><p>The last two digits of their social security number. A random, irrelevant number anchored their valuations — students with high digits bid significantly more.</p></li><li><p><b>A seller lists a used car at €18,000, far above market value. What is the best negotiating response?</b></p><p>Ignore the anchor, state your own figure based on market data and explain why. Countering near the anchor accepts its frame. Re-anchoring on objective data weakens its pull.</p></li><li><p><b>Which technique has been shown to reduce anchoring effects?</b></p><p>Listing reasons why the anchor might be inappropriate. ‘Consider the opposite’ forces retrieval of information inconsistent with the anchor; warnings alone are largely ineffective.</p></li></ol></noscript>
@@ -69,17 +82,18 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":30,"title":"The Anchor","category":"decision","quiz":[{"q":"In Ariely’s study, what influenced how much students bid for wine and gadgets?","options":["The last two digits of their social security number","Their income","The product’s brand","How hungry they were"],"answer":0,"why":"A random, irrelevant number anchored their valuations — students with high digits bid significantly more."},{"q":"A seller lists a used car at €18,000, far above market value. What is the best negotiating response?","options":["Counter at €16,000","Ask what their lowest price is","Split the difference","Ignore the anchor, state your own figure based on market data and explain why"],"answer":3,"why":"Countering near the anchor accepts its frame. Re-anchoring on objective data weakens its pull."},{"q":"Which technique has been shown to reduce anchoring effects?","options":["Taking more time","Listing reasons why the anchor might be inappropriate","Being warned about anchoring","Using a calculator"],"answer":1,"why":"‘Consider the opposite’ forces retrieval of information inconsistent with the anchor; warnings alone are largely ineffective."}],"probes":["Which anchors shaped my last salary negotiation?","Should I make the first offer?","How do retailers use anchor prices?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/lab.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":30,"title":"The Anchor","category":"decision","quiz":[{"q":"In Ariely’s study, what influenced how much students bid for wine and gadgets?","options":["The last two digits of their social security number","Their income","The product’s brand","How hungry they were"],"answer":0,"why":"A random, irrelevant number anchored their valuations — students with high digits bid significantly more."},{"q":"A seller lists a used car at €18,000, far above market value. What is the best negotiating response?","options":["Counter at €16,000","Ask what their lowest price is","Split the difference","Ignore the anchor, state your own figure based on market data and explain why"],"answer":3,"why":"Countering near the anchor accepts its frame. Re-anchoring on objective data weakens its pull."},{"q":"Which technique has been shown to reduce anchoring effects?","options":["Taking more time","Listing reasons why the anchor might be inappropriate","Being warned about anchoring","Using a calculator"],"answer":1,"why":"‘Consider the opposite’ forces retrieval of information inconsistent with the anchor; warnings alone are largely ineffective."}],"probes":["Which anchors shaped my last salary negotiation?","Should I make the first offer?","How do retailers use anchor prices?"],"when":"I’m about to talk about a price","then":"I’ll write down my own number first."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/lab.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

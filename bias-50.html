@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="50">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:10;--hero:#fec434">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Notice when your opinion changes right after you didn’t get what you wanted.</h2></section>
+<section class="band cols how">
     <div><h2>The sour grapes reflex</h2><p>Holding two inconsistent thoughts is uncomfortable, so the mind resolves the tension, usually by adjusting the belief rather than admitting a mistake. We decide we never wanted the job we were rejected for, that the expensive car was worth it, that the failing plan is still smart. This protects self-esteem at the cost of learning.</p></div>
     <aside><h3>From the research</h3><p>Leon Festinger introduced cognitive dissonance theory in 1957. His study of a doomsday cult showed that when the prophecy failed, believers became more committed — dissonance was reduced by reinterpreting, not abandoning, belief.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Dating</h3><p>They didn’t call back, and suddenly they weren’t your type.</p><p class="move"><b>Do this</b>Say “I liked them and it didn’t work out.” It hurts more, and it passes sooner.</p></div><div><h3>Shopping</h3><p>The expensive coat is uncomfortable, but it’s “an investment”.</p><p class="move"><b>Do this</b>Say “I made a mistake” out loud and return it.</p></div><div><h3>Habits</h3><p>You know smoking’s bad, but stress is worse, right?</p><p class="move"><b>Do this</b>Write both facts side by side without the “but”.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I start explaining why it’s actually better this way, <b>I’ll ask if I thought so yesterday.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Is this a reason, or a plaster?</p></div><div><h3>Try this week</h3><p>Finish this sentence honestly three times: “I was wrong about …”.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In Aesop’s fable, a fox that can’t reach some grapes decides they were sour anyway. In Festinger and Carlsmith’s 1959 experiment, students paid only $1 to tell others a boring task was fun later rated the task as more enjoyable than students paid $20 — they had insufficient justification for lying, so they changed their opinion.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Admit mistakes explicitly; it relieves the pressure to rationalise.</li><li>Write down your beliefs before decisions so you can check later rationalisations.</li><li>Ask a neutral friend whether your new view is a justification or a genuine update.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Notice sudden changes in how much you value something right after you fail to get it, or right after you commit to it.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Making peace with what you can’t change is healthy. The trouble starts when it stops you from learning.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Effort justification is one form of it: “it was hard, so it must be good”.</p><a class="near g-decision" href="bias-60.html"><img src="images/biases/thumbs/60.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Effort Justification</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Festinger and Carlsmith’s study, who rated the boring task as more enjoyable?</b></p><p>Students paid $1 to say it was fun. With only $1 of justification, students resolved the dissonance of lying by believing the task was actually enjoyable.</p></li><li><p><b>After being rejected by a company, you suddenly decide it was a terrible place to work. Which fable captures this?</b></p><p>The fox and the sour grapes. Devaluing what we couldn’t get reduces the dissonance of failure.</p></li><li><p><b>What happened to members of the doomsday cult studied by Festinger when the predicted apocalypse did not occur?</b></p><p>Many became even more committed and began recruiting. Rather than admitting error, committed believers reinterpreted the failure, deepening their commitment.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":50,"title":"Cognitive Dissonance","category":"decision","quiz":[{"q":"In Festinger and Carlsmith’s study, who rated the boring task as more enjoyable?","options":["Students paid $1 to say it was fun","Students paid nothing and said nothing","Students paid $20 to say it was fun","Both paid groups equally"],"answer":0,"why":"With only $1 of justification, students resolved the dissonance of lying by believing the task was actually enjoyable."},{"q":"After being rejected by a company, you suddenly decide it was a terrible place to work. Which fable captures this?","options":["The goose that laid golden eggs","The boy who cried wolf","The fox and the sour grapes","The tortoise and the hare"],"answer":2,"why":"Devaluing what we couldn’t get reduces the dissonance of failure."},{"q":"What happened to members of the doomsday cult studied by Festinger when the predicted apocalypse did not occur?","options":["Most left the group","Many became even more committed and began recruiting","They sued the leader","They forgot the prophecy"],"answer":1,"why":"Rather than admitting error, committed believers reinterpreted the failure, deepening their commitment."}],"probes":["Which of my beliefs changed suspiciously after a decision?","How does cognitive dissonance affect brand loyalty?","What happened in ‘When Prophecy Fails’?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":50,"title":"Cognitive Dissonance","category":"decision","quiz":[{"q":"In Festinger and Carlsmith’s study, who rated the boring task as more enjoyable?","options":["Students paid $1 to say it was fun","Students paid nothing and said nothing","Students paid $20 to say it was fun","Both paid groups equally"],"answer":0,"why":"With only $1 of justification, students resolved the dissonance of lying by believing the task was actually enjoyable."},{"q":"After being rejected by a company, you suddenly decide it was a terrible place to work. Which fable captures this?","options":["The goose that laid golden eggs","The boy who cried wolf","The fox and the sour grapes","The tortoise and the hare"],"answer":2,"why":"Devaluing what we couldn’t get reduces the dissonance of failure."},{"q":"What happened to members of the doomsday cult studied by Festinger when the predicted apocalypse did not occur?","options":["Most left the group","Many became even more committed and began recruiting","They sued the leader","They forgot the prophecy"],"answer":1,"why":"Rather than admitting error, committed believers reinterpreted the failure, deepening their commitment."}],"probes":["Which of my beliefs changed suspiciously after a decision?","How does cognitive dissonance affect brand loyalty?","What happened in ‘When Prophecy Fails’?"],"when":"I start explaining why it’s actually better this way","then":"I’ll ask if I thought so yesterday."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

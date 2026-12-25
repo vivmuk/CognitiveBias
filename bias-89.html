@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="89">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:17;--hero:#f98961">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>The person who needs your yes will always sound optimistic.</h2></section>
+<section class="band cols how">
     <div><h2>Lying to win the deal</h2><p>Unlike innocent optimism, strategic misrepresentation is deliberate: underestimating costs and timelines wins contracts, budgets and approval. Once a project starts, sunk costs make cancellation unlikely. The bigger the project and the more distant the accountability, the bigger the distortion.</p></div>
     <aside><h3>From the research</h3><p>Flyvbjerg concluded that overruns are best explained by political-economic factors (strategic misrepresentation) plus optimism bias, not by technical errors.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Builders</h3><p>“Three weeks, tops.”</p><p class="move"><b>Do this</b>Ask for the last two clients’ numbers and ask them how long it took.</p></div><div><h3>Job interviews</h3><p>“It’s very flexible and there’s hardly any overtime.”</p><p class="move"><b>Do this</b>Ask someone who left why they did.</p></div><div><h3>Dating profiles</h3><p>Everyone’s adventurous and loves long walks.</p><p class="move"><b>Do this</b>Meet for a coffee. Behaviour is harder to polish than a profile.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If someone needs my approval, <b>I’ll ask how similar projects really went.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">What do they lose if they’re wrong? What do I?</p></div><div><h3>Try this week</h3><p>Get one estimate this week in writing, with what happens if it’s late.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Bent Flyvbjerg’s research on large infrastructure projects found that around nine out of ten went over budget, with rail projects averaging 45% cost overruns. The Sydney Opera House was originally estimated at A$7 million and completed ten years late at A$102 million.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Use reference-class forecasting based on similar past projects.</li><li>Tie the proposer’s rewards to accurate estimates.</li><li>Make independent reviews a condition of approval.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>When someone’s proposal is surprisingly cheap or fast, ask what incentives they have to win approval — and what happens if they miss.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Everyone puts their best foot forward, and you do too. Expect some polish and check what matters.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>The planning fallacy is fooling yourself. This is fooling the person who decides.</p><a class="near g-decision" href="bias-91.html"><img src="images/biases/thumbs/91.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Planning Fallacy</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>According to Flyvbjerg’s research, how often do large infrastructure projects go over budget?</b></p><p>Around nine out of ten times. Flyvbjerg found overruns are the norm, not the exception.</p></li><li><p><b>What distinguishes strategic misrepresentation from optimism bias?</b></p><p>It is deliberate distortion to win approval. Optimism bias is unconscious; strategic misrepresentation is intentional.</p></li><li><p><b>Which method best counters strategic misrepresentation in project approval?</b></p><p>Reference-class forecasting and independent reviews. Comparing with actual outcomes of similar projects exposes unrealistic proposals.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":89,"title":"Strategic Misrepresentation","category":"social","quiz":[{"q":"According to Flyvbjerg’s research, how often do large infrastructure projects go over budget?","options":["Never, if well planned","Rarely","Around nine out of ten times","About half the time"],"answer":2,"why":"Flyvbjerg found overruns are the norm, not the exception."},{"q":"What distinguishes strategic misrepresentation from optimism bias?","options":["It is deliberate distortion to win approval","It is always illegal","It only affects engineers","Nothing"],"answer":0,"why":"Optimism bias is unconscious; strategic misrepresentation is intentional."},{"q":"Which method best counters strategic misrepresentation in project approval?","options":["Reference-class forecasting and independent reviews","Adding a fixed 10% buffer","Choosing the lowest bid","Trusting experienced bidders"],"answer":0,"why":"Comparing with actual outcomes of similar projects exposes unrealistic proposals."}],"probes":["How do I check a vendor’s estimate?","Explain reference-class forecasting.","What lessons does the Sydney Opera House offer?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":89,"title":"Strategic Misrepresentation","category":"social","quiz":[{"q":"According to Flyvbjerg’s research, how often do large infrastructure projects go over budget?","options":["Never, if well planned","Rarely","Around nine out of ten times","About half the time"],"answer":2,"why":"Flyvbjerg found overruns are the norm, not the exception."},{"q":"What distinguishes strategic misrepresentation from optimism bias?","options":["It is deliberate distortion to win approval","It is always illegal","It only affects engineers","Nothing"],"answer":0,"why":"Optimism bias is unconscious; strategic misrepresentation is intentional."},{"q":"Which method best counters strategic misrepresentation in project approval?","options":["Reference-class forecasting and independent reviews","Adding a fixed 10% buffer","Choosing the lowest bid","Trusting experienced bidders"],"answer":0,"why":"Comparing with actual outcomes of similar projects exposes unrealistic proposals."}],"probes":["How do I check a vendor’s estimate?","Explain reference-class forecasting.","What lessons does the Sydney Opera House offer?"],"when":"someone needs my approval","then":"I’ll ask how similar projects really went."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

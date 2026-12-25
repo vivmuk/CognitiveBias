@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="74">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:8;--hero:#fc885b">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Would you like the idea if it were yours? Then use it.</h2></section>
+<section class="band cols how">
     <div><h2>If we didn’t think of it, it’s no good</h2><p>Ideas we create feel more valuable, fit our thinking, and serve our status. External ideas seem foreign and threatening. Organisations reinvent solutions, ignore competitors’ innovations and reject acquisitions’ practices, wasting resources and missing opportunities.</p></div>
     <aside><h3>From the research</h3><p>Research on the IKEA effect and on effort justification suggests NIH is partly ownership: we value what we build. Open innovation strategies try to counter it.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Home</h3><p>Your partner’s way of loading the dishwasher is wrong.</p><p class="move"><b>Do this</b>Try it for a week. If the dishes come out clean, it’s a way.</p></div><div><h3>At work</h3><p>“We’ve never done it like that here.”</p><p class="move"><b>Do this</b>Ask what would have to be true for it to work. Try it small.</p></div><div><h3>Advice</h3><p>Your mother told you months ago, and now a podcast says the same.</p><p class="move"><b>Do this</b>Call her and say she was right.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I want to reject someone’s idea, <b>I’ll first say what’s good about it.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I defend this if I’d thought of it?</p></div><div><h3>Try this week</h3><p>Use one idea from someone else exactly as they suggested it. Give them the credit.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Katz and Allen (1982) found that R&amp;D teams that had worked together for a long time communicated less with outside colleagues — and their performance declined. In one widely cited case, Xerox PARC developed the graphical user interface, but Xerox leadership failed to exploit it; Apple did.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Evaluate ideas blind to their source when possible.</li><li>Reward teams for adopting good external solutions.</li><li>Rotate team members and bring in outside perspectives.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>When rejecting an external idea, ask whether you would judge it the same if your team had invented it.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Your own situation really can be different. Say how, specifically, and it’s an argument and not a reflex.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>There, you overrate what you made. Here, you underrate what others made.</p><a class="near g-decision" href="bias-60.html"><img src="images/biases/thumbs/60.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Effort Justification</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>What did Katz and Allen find about long-tenured R&amp;D teams?</b></p><p>They communicated less with outsiders and performed worse. Insularity grew over time, reducing external input and performance.</p></li><li><p><b>A team rejects a superior open-source library and builds its own. Which bias is most likely?</b></p><p>Not-invented-here syndrome. Valuing internal creation over better external solutions is the hallmark of NIH.</p></li><li><p><b>Which practice best counters NIH?</b></p><p>Evaluating proposals without revealing whether they are internal or external. Blind evaluation removes the source as a factor in judgement.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":74,"title":"Not-Invented-Here Syndrome","category":"social","quiz":[{"q":"What did Katz and Allen find about long-tenured R&D teams?","options":["They communicated less with outsiders and performed worse","They had higher morale","They were more innovative","They became more open to external ideas"],"answer":0,"why":"Insularity grew over time, reducing external input and performance."},{"q":"A team rejects a superior open-source library and builds its own. Which bias is most likely?","options":["Hindsight bias","Base-rate neglect","Social loafing","Not-invented-here syndrome"],"answer":3,"why":"Valuing internal creation over better external solutions is the hallmark of NIH."},{"q":"Which practice best counters NIH?","options":["Stronger team identity","More internal brainstorming","Evaluating proposals without revealing whether they are internal or external","Longer tenure"],"answer":2,"why":"Blind evaluation removes the source as a factor in judgement."}],"probes":["Which external ideas has my team dismissed?","How do companies build open innovation?","What is the Xerox PARC story really about?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":74,"title":"Not-Invented-Here Syndrome","category":"social","quiz":[{"q":"What did Katz and Allen find about long-tenured R&D teams?","options":["They communicated less with outsiders and performed worse","They had higher morale","They were more innovative","They became more open to external ideas"],"answer":0,"why":"Insularity grew over time, reducing external input and performance."},{"q":"A team rejects a superior open-source library and builds its own. Which bias is most likely?","options":["Hindsight bias","Base-rate neglect","Social loafing","Not-invented-here syndrome"],"answer":3,"why":"Valuing internal creation over better external solutions is the hallmark of NIH."},{"q":"Which practice best counters NIH?","options":["Stronger team identity","More internal brainstorming","Evaluating proposals without revealing whether they are internal or external","Longer tenure"],"answer":2,"why":"Blind evaluation removes the source as a factor in judgement."}],"probes":["Which external ideas has my team dismissed?","How do companies build open innovation?","What is the Xerox PARC story really about?"],"when":"I want to reject someone’s idea","then":"I’ll first say what’s good about it."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

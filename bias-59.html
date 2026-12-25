@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="59">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:11;--hero:#f8b32c">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>If the answer won’t change what you do, stop looking.</h2></section>
+<section class="band cols how">
     <div><h2>More data, worse decisions</h2><p>Gathering information feels responsible, so we keep collecting long after it is useful. Extra data delays decisions, costs money and can distract from the few factors that matter. The key question is not ‘could this be relevant?’ but ‘would this change what I do?’</p></div>
     <aside><h3>From the research</h3><p>Daniel Kahneman notes that experts often perform worse with more cues because irrelevant data dilutes the diagnostic ones. Simple models with few variables frequently outperform complex ones.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Shopping</h3><p>You read a fourteenth review of a kettle.</p><p class="move"><b>Do this</b>Ask what the next review could say that would change your mind. Nothing? Buy it.</p></div><div><h3>Health</h3><p>You search your symptoms until three in the morning.</p><p class="move"><b>Do this</b>Decide now: if it’s not better by Thursday, I’ll call the doctor. Then close the laptop.</p></div><div><h3>Travel</h3><p>You compare 40 flights to save 11.</p><p class="move"><b>Do this</b>Set a 15-minute timer and book the best one you’ve found.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I want to look up one more thing, <b>I’ll say what I’d do differently after each possible answer.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Do I need to know this, or am I putting off deciding?</p></div><div><h3>Try this week</h3><p>Set a time limit for one decision: small ones 5 minutes, medium ones a day. Keep to it.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In a study by Baron, Beattie and Hershey (1988), doctors facing a diagnosis already strongly indicated by evidence still ordered tests that could not change the treatment decision. Organisations commission studies to delay uncomfortable choices.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Define in advance which information would change your decision.</li><li>Set deadlines for research.</li><li>Focus on the few variables that matter most.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Before seeking more information, write down what you would do if the answer were X and if it were Y. If both lead to the same action, stop.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Before something big and hard to undo, more information can be worth a lot. And curiosity needs no excuse, if you’re not using it to stall.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>The paradox of choice is too many options. This one’s too much information about them.</p><a class="near g-decision" href="bias-21.html"><img src="images/biases/thumbs/21.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>The Paradox of Choice</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A doctor orders a costly test whose result would not change the treatment. What bias is this?</b></p><p>Information bias. The information is sought even though it cannot alter the decision.</p></li><li><p><b>What is the most efficient question before commissioning more research?</b></p><p>Would any plausible answer change what we decide to do?. If no plausible result would change your action, the information has no decision value.</p></li><li><p><b>Why can more information make predictions worse?</b></p><p>Irrelevant information dilutes attention to the few factors that matter. Noise crowds out signal, and confidence rises without accuracy.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":59,"title":"Information Bias","category":"decision","quiz":[{"q":"A doctor orders a costly test whose result would not change the treatment. What bias is this?","options":["Information bias","Liking bias","Contrast effect","Anchoring"],"answer":0,"why":"The information is sought even though it cannot alter the decision."},{"q":"What is the most efficient question before commissioning more research?","options":["Would any plausible answer change what we decide to do?","Could this be relevant?","Who else has done this research?","Can we afford it?"],"answer":0,"why":"If no plausible result would change your action, the information has no decision value."},{"q":"Why can more information make predictions worse?","options":["It can’t — more is always better","Computers can’t process it","It makes people less confident","Irrelevant information dilutes attention to the few factors that matter"],"answer":3,"why":"Noise crowds out signal, and confidence rises without accuracy."}],"probes":["What information am I gathering that won’t change my decision?","How do I set a research cut-off?","Why do simple models often beat experts?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":59,"title":"Information Bias","category":"decision","quiz":[{"q":"A doctor orders a costly test whose result would not change the treatment. What bias is this?","options":["Information bias","Liking bias","Contrast effect","Anchoring"],"answer":0,"why":"The information is sought even though it cannot alter the decision."},{"q":"What is the most efficient question before commissioning more research?","options":["Would any plausible answer change what we decide to do?","Could this be relevant?","Who else has done this research?","Can we afford it?"],"answer":0,"why":"If no plausible result would change your action, the information has no decision value."},{"q":"Why can more information make predictions worse?","options":["It can’t — more is always better","Computers can’t process it","It makes people less confident","Irrelevant information dilutes attention to the few factors that matter"],"answer":3,"why":"Noise crowds out signal, and confidence rises without accuracy."}],"probes":["What information am I gathering that won’t change my decision?","How do I set a research cut-off?","Why do simple models often beat experts?"],"when":"I want to look up one more thing","then":"I’ll say what I’d do differently after each possible answer."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="39">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:11;--hero:#a2da98">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Count the lives you didn’t live. Was it skill, or did you get away with it?</h2></section>
+<section class="band cols how">
     <div><h2>The outcomes that didn’t happen</h2><p>Every outcome is one of many possible paths. A risky strategy that worked might, in most possible worlds, have ended in ruin. Because the alternative paths are invisible, we underestimate risk and overestimate the skill of people who took big gambles and won.</p></div>
     <aside><h3>From the research</h3><p>Nassim Taleb popularised the idea in ‘Fooled by Randomness’: wealth obtained through high-risk strategies should be valued less than the same wealth earned through robust ones.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Driving</h3><p>You text at the wheel all the time and nothing’s happened.</p><p class="move"><b>Do this</b>Imagine a hundred of you doing it for a year. How many crash?</p></div><div><h3>Money</h3><p>Your brother-in-law put everything into one coin and tripled it.</p><p class="move"><b>Do this</b>In most versions of that story he lost it. Don’t take lessons from the lucky version.</p></div><div><h3>Your own success</h3><p>It all worked out, so you’d do it again.</p><p class="move"><b>Do this</b>Name the two moments when it could easily have gone the other way.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I admire a result, <b>I’ll picture the same choice made a hundred times.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">In how many versions of this does it end well?</p></div><div><h3>Try this week</h3><p>Write down three things that nearly went wrong in your life and didn’t. Fix the one that could still happen.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Dobelli imagines a wealthy man who won $10 million by playing Russian roulette with a single bullet in a six-chamber revolver. His bank balance looks identical to that of a dentist who earned the same through decades of work — but in one of six alternative paths he would be dead.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Judge risk-takers by the full distribution of possible outcomes, not by one result.</li><li>Ask what would have happened if the key uncertain event had gone the other way.</li><li>Prefer strategies that survive most alternative paths.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask: if we replayed this decision a hundred times, how many times would it have turned out this well?</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Risks you can afford to lose are fine to take, even if most versions fail.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Survivorship is about other people who failed. This is about the other ways it could have gone for you.</p><a class="near g-probability" href="bias-1.html"><img src="images/biases/thumbs/1.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Survivorship Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>Two people each have $10M. One won it playing Russian roulette, the other built a dental practice. How should their wealth be judged?</b></p><p>The dentist’s path is far more robust; the gambler’s involved a 1-in-6 chance of death. Accounting for alternative paths reveals the hidden risk behind the gambler’s outcome.</p></li><li><p><b>A trader made huge profits by betting heavily on one event. What best tests whether this was skill?</b></p><p>Whether her strategy would have survived if the event had gone the other way. If the alternative path meant ruin, the profit says more about luck than about a sound strategy.</p></li><li><p><b>Why is ‘it worked, so it was a good idea’ dangerous?</b></p><p>Because it ignores the many alternative paths in which it could have failed. Visible success hides the unrealised paths that reveal the true risk.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":39,"title":"Alternative Paths","category":"probability","quiz":[{"q":"Two people each have $10M. One won it playing Russian roulette, the other built a dental practice. How should their wealth be judged?","options":["Identically — money is money","The gambler showed more courage","The gambler is more skilled","The dentist’s path is far more robust; the gambler’s involved a 1-in-6 chance of death"],"answer":3,"why":"Accounting for alternative paths reveals the hidden risk behind the gambler’s outcome."},{"q":"A trader made huge profits by betting heavily on one event. What best tests whether this was skill?","options":["Whether her strategy would have survived if the event had gone the other way","Her confidence","The size of the profit","Her university"],"answer":0,"why":"If the alternative path meant ruin, the profit says more about luck than about a sound strategy."},{"q":"Why is ‘it worked, so it was a good idea’ dangerous?","options":["Because success is rare","Because ideas should be original","Because it ignores the many alternative paths in which it could have failed","Because it encourages modesty"],"answer":2,"why":"Visible success hides the unrealised paths that reveal the true risk."}],"probes":["Which of my successes depended on a lucky path?","How do I evaluate risky strategies fairly?","What does Taleb mean by alternative histories?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":39,"title":"Alternative Paths","category":"probability","quiz":[{"q":"Two people each have $10M. One won it playing Russian roulette, the other built a dental practice. How should their wealth be judged?","options":["Identically — money is money","The gambler showed more courage","The gambler is more skilled","The dentist’s path is far more robust; the gambler’s involved a 1-in-6 chance of death"],"answer":3,"why":"Accounting for alternative paths reveals the hidden risk behind the gambler’s outcome."},{"q":"A trader made huge profits by betting heavily on one event. What best tests whether this was skill?","options":["Whether her strategy would have survived if the event had gone the other way","Her confidence","The size of the profit","Her university"],"answer":0,"why":"If the alternative path meant ruin, the profit says more about luck than about a sound strategy."},{"q":"Why is ‘it worked, so it was a good idea’ dangerous?","options":["Because success is rare","Because ideas should be original","Because it ignores the many alternative paths in which it could have failed","Because it encourages modesty"],"answer":2,"why":"Visible success hides the unrealised paths that reveal the true risk."}],"probes":["Which of my successes depended on a lucky path?","How do I evaluate risky strategies fairly?","What does Taleb mean by alternative histories?"],"when":"I admire a result","then":"I’ll picture the same choice made a hundred times."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

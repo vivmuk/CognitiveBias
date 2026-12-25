@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="4">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#fe825c">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>A crowd is only evidence if the people in it decided separately.</h2></section>
+<section class="band cols how">
     <div><h2>The pull of the crowd</h2><p>Copying others was a sound survival heuristic: if your group suddenly ran, running first and asking later was wise. Today the same instinct drives fashion, bestseller lists, stock bubbles and canned laughter. The more uncertain the situation and the more similar the crowd is to us, the stronger the pull — even when every member is copying everyone else and nobody actually knows.</p></div>
     <aside><h3>From the research</h3><p>Asch found that a single ally who broke unanimity cut conformity sharply. Social proof is strongest under uncertainty and similarity — conditions marketers deliberately recreate with reviews, counters and testimonials.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Eating out</h3><p>You choose the busy restaurant over the empty one next door.</p><p class="move"><b>Do this</b>Check whether the first few tables simply attracted the rest. Read the menu of both.</p></div><div><h3>At work</h3><p>Everyone nods, so you nod.</p><p class="move"><b>Do this</b>Write down your view before the meeting and read it out when it’s your turn.</p></div><div><h3>Emergencies</h3><p>Someone collapses on the street and nobody moves.</p><p class="move"><b>Do this</b>Point at one person and give them a job: “You in the red coat, call an ambulance.”</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’m about to do something because everyone else is, <b>I’ll say what I’d choose if I were the only one here.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Are they informed, or are they just copying each other?</p></div><div><h3>Try this week</h3><p>Once this week, decide before you look at the ratings, the queue or what others ordered. See if you’re happy with it.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In Solomon Asch’s 1950s experiments, participants judged which of three lines matched a reference line. When planted confederates unanimously gave an obviously wrong answer, about a third of responses conformed.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Form your own judgement in writing before seeing others’ opinions.</li><li>Ask whether the crowd has independent information or is copying itself.</li><li>Look for one credible dissenter — it dramatically weakens conformity pressure.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Notice when ‘everyone is doing it’ or ‘bestselling’ is the main argument. Ask what you would think if you had to judge it with no one else in the room.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>In an unfamiliar place, copying locals is quick and usually sensible: which side to stand on, which stall to eat at.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Social proof is following strangers. Groupthink is protecting harmony with your own team.</p><a class="near g-social" href="bias-25.html"><img src="images/biases/thumbs/25.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Groupthink</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A restaurant with a queue outside sits next to an empty one with better reviews. You join the queue. What is the most precise description of what happened?</b></p><p>You used the queue as information, assuming the people in it know something you don’t. Social proof treats others’ behaviour as evidence. The queue may itself be the product of earlier people copying each other.</p></li><li><p><b>In Asch’s line experiments, what most reduced conformity?</b></p><p>Having just one other person give the correct answer. Breaking unanimity with even a single dissenter dramatically weakened the pressure to conform.</p></li><li><p><b>A product page shows “2,340 people bought this today”. Which question best neutralises social proof?</b></p><p>Would I buy this if I were the only person who had ever seen it?. Imagining the decision without the crowd isolates your own assessment of the product’s merits from herd information.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":4,"title":"Social Proof","category":"social","quiz":[{"q":"A restaurant with a queue outside sits next to an empty one with better reviews. You join the queue. What is the most precise description of what happened?","options":["You were anchored by the price","You used the queue as information, assuming the people in it know something you don’t","You fell for the endowment effect","You were avoiding regret"],"answer":1,"why":"Social proof treats others’ behaviour as evidence. The queue may itself be the product of earlier people copying each other."},{"q":"In Asch’s line experiments, what most reduced conformity?","options":["Having just one other person give the correct answer","Making the lines longer","Paying participants for correct answers","Telling participants it was a test"],"answer":0,"why":"Breaking unanimity with even a single dissenter dramatically weakened the pressure to conform."},{"q":"A product page shows “2,340 people bought this today”. Which question best neutralises social proof?","options":["Would I buy this if I were the only person who had ever seen it?","Is that number accurate?","Are those buyers similar to me?","How many will buy it tomorrow?"],"answer":0,"why":"Imagining the decision without the crowd isolates your own assessment of the product’s merits from herd information."}],"probes":["Where am I following a crowd at work right now?","How do investment bubbles grow out of social proof?","When is following the crowd actually rational?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":4,"title":"Social Proof","category":"social","quiz":[{"q":"A restaurant with a queue outside sits next to an empty one with better reviews. You join the queue. What is the most precise description of what happened?","options":["You were anchored by the price","You used the queue as information, assuming the people in it know something you don’t","You fell for the endowment effect","You were avoiding regret"],"answer":1,"why":"Social proof treats others’ behaviour as evidence. The queue may itself be the product of earlier people copying each other."},{"q":"In Asch’s line experiments, what most reduced conformity?","options":["Having just one other person give the correct answer","Making the lines longer","Paying participants for correct answers","Telling participants it was a test"],"answer":0,"why":"Breaking unanimity with even a single dissenter dramatically weakened the pressure to conform."},{"q":"A product page shows “2,340 people bought this today”. Which question best neutralises social proof?","options":["Would I buy this if I were the only person who had ever seen it?","Is that number accurate?","Are those buyers similar to me?","How many will buy it tomorrow?"],"answer":0,"why":"Imagining the decision without the crowd isolates your own assessment of the product’s merits from herd information."}],"probes":["Where am I following a crowd at work right now?","How do investment bubbles grow out of social proof?","When is following the crowd actually rational?"],"when":"I’m about to do something because everyone else is","then":"I’ll say what I’d choose if I were the only one here."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-decision" data-bias-id="60">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:13;--hero:#f9b224">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Hard work doesn’t make it good. Look at it as if someone else had made it.</h2></section>
+<section class="band cols how">
     <div><h2>Why we overvalue what we toiled for</h2><p>Hard work creates dissonance if the result is mediocre, so we raise our assessment of the result. Hazing rituals, tough admissions processes and self-assembled furniture all benefit: the pain inflates the value. This leads us to defend projects and groups that cost us dearly.</p></div>
     <aside><h3>From the research</h3><p>The IKEA effect only held when the assembly was completed. Participants who built and then destroyed their creations, or failed to finish, showed no extra valuation.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Home</h3><p>The wardrobe you built leans, and you love it.</p><p class="move"><b>Do this</b>Love it, but don’t put it above the bed. Ask someone honest.</p></div><div><h3>Writing</h3><p>You can’t cut the paragraph that took you all day.</p><p class="move"><b>Do this</b>The reader doesn’t know how long it took. Cut it.</p></div><div><h3>Groups</h3><p>The training was brutal, so the club must be special.</p><p class="move"><b>Do this</b>List what you get from it now, leaving out what it took to get in.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’m defending something I worked hard on, <b>I’ll ask what I’d say if a stranger showed it to me.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Is it good, or was it just hard?</p></div><div><h3>Try this week</h3><p>Delete or give away one thing you made that isn’t good. Keep what you learned.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Aronson and Mills (1959) found women who endured an embarrassing initiation to join a dull discussion group rated it more interesting than those with a mild or no initiation. Norton, Mochon and Ariely’s ‘IKEA effect’ (2012) showed people valued their self-assembled boxes almost as much as expert-built ones.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Evaluate results as if someone else had made them.</li><li>Ask outsiders for an independent assessment.</li><li>Separate pride in effort from judgement of quality.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether you would value this result as highly if someone else had produced it effortlessly.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>Pride in your own work is one of life’s pleasures. Keep the wonky shelf if it makes you smile.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Sunk cost is about whether to carry on. This is about how good you think the result is.</p><a class="near g-decision" href="bias-5.html"><img src="images/biases/thumbs/5.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Sunk Cost Fallacy</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Aronson and Mills’ study, who rated a boring group discussion as most interesting?</b></p><p>Those with a severe, embarrassing initiation. The greater the effort to join, the greater the need to justify it by valuing the group.</p></li><li><p><b>What does the ‘IKEA effect’ describe?</b></p><p>Overvaluing things we built ourselves. Self-assembly inflates the value we place on the result.</p></li><li><p><b>A team has spent two years building an internal tool. A cheaper commercial product would do better. Why do they resist switching?</b></p><p>Effort justification makes them overvalue the tool they built. Their invested effort inflates the perceived quality of their own creation.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":60,"title":"Effort Justification","category":"decision","quiz":[{"q":"In Aronson and Mills’ study, who rated a boring group discussion as most interesting?","options":["Those with no initiation","Those with a severe, embarrassing initiation","All rated it equally","Those with a mild initiation"],"answer":1,"why":"The greater the effort to join, the greater the need to justify it by valuing the group."},{"q":"What does the ‘IKEA effect’ describe?","options":["Buying more than planned in big stores","Overvaluing things we built ourselves","Preference for Scandinavian design","Preferring flat-pack furniture"],"answer":1,"why":"Self-assembly inflates the value we place on the result."},{"q":"A team has spent two years building an internal tool. A cheaper commercial product would do better. Why do they resist switching?","options":["Rational cost analysis","Commercial tools are always worse","Effort justification makes them overvalue the tool they built","Lack of budget"],"answer":2,"why":"Their invested effort inflates the perceived quality of their own creation."}],"probes":["Which of my projects do I overvalue because they were hard?","How can teams evaluate their own products objectively?","What are the limits of the IKEA effect?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":60,"title":"Effort Justification","category":"decision","quiz":[{"q":"In Aronson and Mills’ study, who rated a boring group discussion as most interesting?","options":["Those with no initiation","Those with a severe, embarrassing initiation","All rated it equally","Those with a mild initiation"],"answer":1,"why":"The greater the effort to join, the greater the need to justify it by valuing the group."},{"q":"What does the ‘IKEA effect’ describe?","options":["Buying more than planned in big stores","Overvaluing things we built ourselves","Preference for Scandinavian design","Preferring flat-pack furniture"],"answer":1,"why":"Self-assembly inflates the value we place on the result."},{"q":"A team has spent two years building an internal tool. A cheaper commercial product would do better. Why do they resist switching?","options":["Rational cost analysis","Commercial tools are always worse","Effort justification makes them overvalue the tool they built","Lack of budget"],"answer":2,"why":"Their invested effort inflates the perceived quality of their own creation."}],"probes":["Which of my projects do I overvalue because they were hard?","How can teams evaluate their own products objectively?","What are the limits of the IKEA effect?"],"when":"I’m defending something I worked hard on","then":"I’ll ask what I’d say if a stranger showed it to me."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

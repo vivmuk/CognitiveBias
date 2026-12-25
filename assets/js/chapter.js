@@ -1,7 +1,7 @@
 /* Errata — chapter: experiment, quiz, mentor panel and "your own case". */
 (function () {
     'use strict';
-    const { Progress, UI, esc, markdown, generateVisual, aiState } = CBH;
+    const { Progress, Plan, UI, esc, markdown, generateVisual, aiState } = CBH;
     const $ = s => document.querySelector(s);
     const data = JSON.parse($('#chapter-data').textContent), ID = data.id;
     UI.initChrome();
@@ -17,6 +17,26 @@
         Progress.set(ID, was ? 'in-progress' : 'completed'); sync();
     });
     sync();
+
+    // ------------------------------------------------------------ my plan
+    const keepBtn = $('#keep');
+    const syncPlan = () => { const on = Plan.has(ID); keepBtn.setAttribute('aria-pressed', String(on)); keepBtn.textContent = on ? 'In my plan ✓' : 'Add to my plan'; };
+    keepBtn.addEventListener('click', () => { UI.toast(Plan.toggle(ID) ? 'Added. Count each time you catch it on the My plan page.' : 'Removed from your plan.'); syncPlan(); });
+    syncPlan();
+
+    // ------------------------------------------------------------ your life + AI
+    const life = $('#life');
+    const jobs = {
+        check: t => `Here’s something I’m dealing with: ${t}\n\nIs ${data.title} at work here, or is it something else? Point to the exact detail that shows it, then give me one thing to do next.`,
+        plan: t => `About me: ${t}\n\nThe standard plan for this chapter is: If ${data.when}, ${data.then}\nRewrite it so it fits my actual days. Give me three specific if-then plans with real times, places or people from what I told you, and one sentence I can say out loud in the moment.`,
+        practise: t => `Let’s role-play so I can practise with ${data.title}.${t ? ` Base it on my life: ${t}` : ' Pick an everyday situation.'}\n\nPlay the other person. Set the scene in one sentence, then speak in character, one short message at a time, and wait for my reply. After my third reply, step out of character and tell me what I caught, what I missed and one better line I could have used.`
+    };
+    const names = { check: 'Check this for me', plan: 'Make this plan fit my life', practise: 'Let me practise with you' };
+    document.querySelectorAll('[data-job]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.job, t = life.value.trim();
+        if (k !== 'practise' && t.length < 10) { life.focus(); return UI.toast('Write a sentence about your situation first.'); }
+        open(); send(jobs[k](t), names[k] + (t ? `: ${t}` : '.'));
+    }));
 
     // ------------------------------------------------------------ quiz
     const box = $('#quiz');
@@ -57,7 +77,7 @@
 
     function draw() {
         thread.innerHTML = '';
-        if (messages.length) return messages.forEach(m => bubble(m.role === 'user' ? 'me' : 'ai', m.role === 'user' ? esc(m.content) : markdown(m.content)));
+        if (messages.length) return messages.forEach(m => bubble(m.role === 'user' ? 'me' : 'ai', m.role === 'user' ? esc(m.show || m.content) : markdown(m.content)));
         bubble('ai', '<p>I’ve read this chapter. Bring me a decision you’re facing, argue with the research, or start here:</p>');
         bubble('probes', data.probes.map(p => `<button type="button">${esc(p)}</button>`).join('')).addEventListener('click', e => { if (e.target.tagName === 'BUTTON') send(e.target.textContent); });
     }
@@ -68,12 +88,12 @@
     dock.addEventListener('submit', e => { e.preventDefault(); const t = $('#dock-in').value; $('#dock-in').value = ''; open(); send(t); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden && !document.querySelector('dialog[open]')) shut(); });
 
-    async function send(text) {
+    async function send(text, show) {
         text = String(text || '').trim();
         if (!text || controller) return;
         if (!messages.length) thread.innerHTML = '';
-        messages.push({ role: 'user', content: text }); save();
-        bubble('me', esc(text));
+        messages.push({ role: 'user', content: text, show }); save();
+        bubble('me', esc(show || text));
         ask.value = ''; grow();
         await reply();
     }
@@ -105,8 +125,9 @@
     ask.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!controller) send(ask.value); } });
     $('#composer').addEventListener('submit', e => { e.preventDefault(); if (controller) controller.abort(); else send(ask.value); });
     draw();
-    // The ask bar steps aside while an experiment is on screen.
-    if ($('#lab')) new IntersectionObserver(e => dock.classList.toggle('away', e[0].isIntersecting), { rootMargin: '-35% 0px -25%' }).observe($('#lab'));
+    // The ask bar steps aside where something else needs the space.
+    const busy = new Set(), io = new IntersectionObserver(es => { es.forEach(e => busy[e.isIntersecting ? 'add' : 'delete'](e.target)); dock.classList.toggle('away', busy.size > 0); }, { rootMargin: '-35% 0px 0px' });
+    ['#lab', '.plan', '.life', '#quiz', '.own'].forEach(q => { const el = $(q); if (el) io.observe(el); });
 
     // ------------------------------------------------------------ your own case
     const go = $('#render'), fig = $('#out'), dl = $('#save');

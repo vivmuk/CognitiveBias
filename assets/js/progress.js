@@ -1,9 +1,22 @@
 /* Errata — progress. */
 (function () {
     'use strict';
-    const { index, Progress, CATEGORIES, href, thumb, esc, UI } = CBH;
+    const { index, entry, Plan, Progress, CATEGORIES, href, thumb, esc, UI } = CBH;
     const $ = s => document.querySelector(s);
     UI.initChrome();
+
+    const plans = JSON.parse(document.getElementById('plans').textContent);
+    function renderPlan() {
+        const p = Plan.all(), ids = Object.keys(p).sort((a, b) => p[b].at - p[a].at);
+        $('#mine').innerHTML = ids.map(id => { const b = entry(id), x = plans[id]; return `<li class="g-${b.category}"><a href="${href(id)}">${esc(b.title)}</a><p>If ${esc(x[0])}, ${esc(x[1])}</p><div class="acts"><button class="btn" type="button" data-caught="${id}">I caught it${p[id].n ? `: ${p[id].n}` : ''}</button><button class="btn line" type="button" data-drop="${id}">Remove</button></div></li>`; }).join('');
+        $('#mine-empty').hidden = ids.length > 0;
+    }
+    $('#mine').addEventListener('click', e => {
+        const c = e.target.dataset.caught, d = e.target.dataset.drop;
+        if (c) Plan.caught(c); else if (d) Plan.toggle(d); else return;
+        renderPlan();
+    });
+    renderPlan();
 
     function render() {
         const list = index(), p = Progress.all(), quiz = Progress.quiz();

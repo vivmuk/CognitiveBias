@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="56">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:10;--hero:#fb8863">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Don’t pay people for kindness. Thank them.</h2></section>
+<section class="band cols how">
     <div><h2>When money kills good will</h2><p>We operate in two worlds: a social world of norms and goodwill, and a market world of prices. Introducing money into social relationships can crowd out the intrinsic reasons people had — duty, pride, kindness — so effort declines when pay is too low or stops.</p></div>
     <aside><h3>From the research</h3><p>Gneezy and Rustichini’s companion paper is titled ‘Pay Enough or Don’t Pay at All’: students paid a tiny amount for collecting donations collected less than unpaid students.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Neighbours</h3><p>You offer 20 to the friend who helped you move.</p><p class="move"><b>Do this</b>Buy the pizza and turn up when they move.</p></div><div><h3>Parenting</h3><p>You pay your child for good grades.</p><p class="move"><b>Do this</b>Praise the effort and ask what was interesting. Money teaches that learning is a chore.</p></div><div><h3>Your hobby</h3><p>You start selling your pottery and stop enjoying it.</p><p class="move"><b>Do this</b>Keep some pieces that are never for sale.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If someone does something out of good will, <b>I’ll thank them personally instead of paying them.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Is this a favour or a job?</p></div><div><h3>Try this week</h3><p>Thank three people for something specific they did. Say what difference it made.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Uri Gneezy and Aldo Rustichini (2000) studied Israeli day-care centres that introduced a small fine for late pick-ups. Late arrivals increased: the fine turned a moral obligation into a price. When the fine was removed, lateness stayed high. Bruno Frey found Swiss residents were less willing to accept a nuclear waste site when offered compensation.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Use recognition and meaning before money for voluntary efforts.</li><li>If you pay, pay properly — or not at all.</li><li>Preserve social norms by framing rewards as appreciation, not price.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Before adding pay or penalties, ask what currently motivates people. If it’s duty, pride or relationships, a price may replace it.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>For dull or hard work, pay, and pay well. Appreciation doesn’t cover the rent.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Incentives steer behaviour. This one’s about when they push out the reason people cared.</p><a class="near g-social" href="bias-18.html"><img src="images/biases/thumbs/18.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Incentive Super-Response Tendency</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>Day-care centres introduced a small fine for late pick-ups. What happened?</b></p><p>Late arrivals increased, as the fine became a price for lateness. The fine replaced the moral obligation with a market transaction, so lateness rose.</p></li><li><p><b>What happened when the day-care centres removed the fine?</b></p><p>Lateness stayed high — the social norm did not recover. Once crowded out, intrinsic motivation doesn’t automatically come back.</p></li><li><p><b>A charity wants volunteers to collect more donations. Based on Gneezy’s research, which plan is riskiest?</b></p><p>Paying a small token amount per hour. A tiny payment crowds out intrinsic motivation without providing real financial motivation.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":56,"title":"Motivation Crowding","category":"social","quiz":[{"q":"Day-care centres introduced a small fine for late pick-ups. What happened?","options":["No change","Parents protested and withdrew","Late arrivals fell sharply","Late arrivals increased, as the fine became a price for lateness"],"answer":3,"why":"The fine replaced the moral obligation with a market transaction, so lateness rose."},{"q":"What happened when the day-care centres removed the fine?","options":["Lateness returned to its original low level","Lateness disappeared","Parents arrived early","Lateness stayed high — the social norm did not recover"],"answer":3,"why":"Once crowded out, intrinsic motivation doesn’t automatically come back."},{"q":"A charity wants volunteers to collect more donations. Based on Gneezy’s research, which plan is riskiest?","options":["Public recognition for top collectors","Not paying and emphasising the cause","Paying a small token amount per hour","Paying a substantial wage"],"answer":2,"why":"A tiny payment crowds out intrinsic motivation without providing real financial motivation."}],"probes":["Where might rewards backfire in my team?","How should a charity motivate volunteers?","What is the difference between social and market norms?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":56,"title":"Motivation Crowding","category":"social","quiz":[{"q":"Day-care centres introduced a small fine for late pick-ups. What happened?","options":["No change","Parents protested and withdrew","Late arrivals fell sharply","Late arrivals increased, as the fine became a price for lateness"],"answer":3,"why":"The fine replaced the moral obligation with a market transaction, so lateness rose."},{"q":"What happened when the day-care centres removed the fine?","options":["Lateness returned to its original low level","Lateness disappeared","Parents arrived early","Lateness stayed high — the social norm did not recover"],"answer":3,"why":"Once crowded out, intrinsic motivation doesn’t automatically come back."},{"q":"A charity wants volunteers to collect more donations. Based on Gneezy’s research, which plan is riskiest?","options":["Public recognition for top collectors","Not paying and emphasising the cause","Paying a small token amount per hour","Paying a substantial wage"],"answer":2,"why":"A tiny payment crowds out intrinsic motivation without providing real financial motivation."}],"probes":["Where might rewards backfire in my team?","How should a charity motivate volunteers?","What is the difference between social and market norms?"],"when":"someone does something out of good will","then":"I’ll thank them personally instead of paying them."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

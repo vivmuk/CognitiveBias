@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-probability" data-bias-id="41">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:11;--hero:#85cc86">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Every extra detail makes a story better and less likely.</h2></section>
+<section class="band cols how">
     <div><h2>Why more detail feels more likely</h2><p>Each added detail makes a story more plausible and vivid, but mathematically less probable: the probability of A and B together can never exceed the probability of A alone. Forecasters, investors and juries are seduced by rich, coherent scenarios that feel convincing precisely because they contain more conditions.</p></div>
     <aside><h3>From the research</h3><p>Tversky and Kahneman found the fallacy even among statistically trained participants. Detailed forecasts — such as ‘a flood in North America in which more than 1,000 people drown, caused by an earthquake in California’ — were rated more likely than simpler ones.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Worrying</h3><p>You picture exactly how the trip goes wrong, step by step.</p><p class="move"><b>Do this</b>Each step has to happen for it to come true. Multiply them and it shrinks fast.</p></div><div><h3>Scams</h3><p>The email knows your bank, the date and a “case number”.</p><p class="move"><b>Do this</b>Details aren’t proof. Call the bank on the number on your card.</p></div><div><h3>Plans</h3><p>The plan works if the loan, the builder and the buyer all come through.</p><p class="move"><b>Do this</b>Three things at 80% each make about 50%. Have a version that needs only one.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If a story convinces me with details, <b>I’ll count how many things have to be true.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Is it likely, or is it just easy to picture?</p></div><div><h3>Try this week</h3><p>Break one plan into the steps that all have to go right. Give each a percentage and multiply.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>In Tversky and Kahneman’s ‘Linda problem’ (1983), Linda is described as a former philosophy student concerned with social justice. Most people rate ‘Linda is a bank teller and active in the feminist movement’ as more likely than ‘Linda is a bank teller’ — a logical impossibility.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Break detailed scenarios into their component conditions and estimate each.</li><li>Multiply probabilities: three 80% events together are only about 51% likely.</li><li>Compare the detailed story with its simpler, more general version.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>When a scenario feels convincing, count its conditions. Each one must be true, so each one lowers the overall probability.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>When details can be checked, they’re useful. Check one or two.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Here, detail makes something seem likelier than its simpler version. Base-rate neglect forgets how common it was in the first place.</p><a class="near g-probability" href="bias-28.html"><img src="images/biases/thumbs/28.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Base-Rate Neglect</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>Linda, 31, studied philosophy and campaigned against discrimination. Which is more probable?</b></p><p>Linda is a bank teller. A conjunction (A and B) can never be more probable than one of its parts (A) alone.</p></li><li><p><b>A plan needs four independent things to go right, each 85% likely. What is the probability that all four happen?</b></p><p>About 52%. 0.85⁴ ≈ 0.52. Several likely steps combined are far less certain than each step feels.</p></li><li><p><b>An analyst presents a detailed, vivid scenario of how a competitor will collapse. Why should this make you more cautious, not less?</b></p><p>Every extra detail lowers the scenario’s probability even as it raises its plausibility. Plausibility and probability diverge: vivid detail persuades while mathematically reducing likelihood.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":41,"title":"Conjunction Fallacy","category":"probability","quiz":[{"q":"Linda, 31, studied philosophy and campaigned against discrimination. Which is more probable?","options":["Linda is a bank teller and active in the feminist movement","Linda is a bank teller","Both are equally probable","Cannot be determined"],"answer":1,"why":"A conjunction (A and B) can never be more probable than one of its parts (A) alone."},{"q":"A plan needs four independent things to go right, each 85% likely. What is the probability that all four happen?","options":["About 34%","About 52%","About 85%","About 70%"],"answer":1,"why":"0.85⁴ ≈ 0.52. Several likely steps combined are far less certain than each step feels."},{"q":"An analyst presents a detailed, vivid scenario of how a competitor will collapse. Why should this make you more cautious, not less?","options":["Analysts are usually wrong","Competitors rarely collapse","Every extra detail lowers the scenario’s probability even as it raises its plausibility","Detailed reports are too long"],"answer":2,"why":"Plausibility and probability diverge: vivid detail persuades while mathematically reducing likelihood."}],"probes":["Which detailed scenarios am I overrating?","Explain the Linda problem and its critiques.","How should I evaluate multi-step plans?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":41,"title":"Conjunction Fallacy","category":"probability","quiz":[{"q":"Linda, 31, studied philosophy and campaigned against discrimination. Which is more probable?","options":["Linda is a bank teller and active in the feminist movement","Linda is a bank teller","Both are equally probable","Cannot be determined"],"answer":1,"why":"A conjunction (A and B) can never be more probable than one of its parts (A) alone."},{"q":"A plan needs four independent things to go right, each 85% likely. What is the probability that all four happen?","options":["About 34%","About 52%","About 85%","About 70%"],"answer":1,"why":"0.85⁴ ≈ 0.52. Several likely steps combined are far less certain than each step feels."},{"q":"An analyst presents a detailed, vivid scenario of how a competitor will collapse. Why should this make you more cautious, not less?","options":["Analysts are usually wrong","Competitors rarely collapse","Every extra detail lowers the scenario’s probability even as it raises its plausibility","Detailed reports are too long"],"answer":2,"why":"Plausibility and probability diverge: vivid detail persuades while mathematically reducing likelihood."}],"probes":["Which detailed scenarios am I overrating?","Explain the Linda problem and its critiques.","How should I evaluate multi-step plans?"],"when":"a story convinces me with details","then":"I’ll count how many things have to be true."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

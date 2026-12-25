@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-social" data-bias-id="22">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:7;--hero:#fd875d">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Liking the person tells you nothing about the deal.</h2></section>
+<section class="band cols how">
     <div><h2>We buy from people we like</h2><p>We like people who are attractive, similar to us, and who like us. Salespeople, politicians and marketers exploit all three: mirroring our body language, finding shared interests and paying compliments. The liking then spills over onto the product or proposal, which deserves to be judged on its own merits.</p></div>
     <aside><h3>From the research</h3><p>Cialdini lists liking among his principles of influence. Research shows similarity — even trivial, such as sharing a birthday — increases compliance with requests.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Shopping</h3><p>The salesman went to your school and loves your jacket.</p><p class="move"><b>Do this</b>Enjoy the chat. Then ask for the offer in writing and read it at home.</p></div><div><h3>Politics</h3><p>You’d happily have a beer with this candidate.</p><p class="move"><b>Do this</b>Read what they voted for. You’re not choosing a drinking partner.</p></div><div><h3>At work</h3><p>You give the project to the person you enjoy most.</p><p class="move"><b>Do this</b>Write down what the project needs, then see who matches.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I really like the person who’s selling to me, <b>I’ll sleep on it before I say yes.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Would I take this offer from someone I couldn’t stand?</p></div><div><h3>Try this week</h3><p>Notice every compliment you get from someone who wants something. Say thanks, and wait an hour before deciding.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Joe Girard, listed by Guinness as the world’s greatest car salesman, reportedly sent every customer a monthly card that simply said “I like you.” Tupperware parties work because the seller is a friend, and refusing feels like rejecting her.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Mentally separate the person from the deal.</li><li>Imagine the offer was made by someone you don’t know.</li><li>Notice compliments and sudden similarities, especially early in a sales conversation.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Ask whether you would accept the same offer from someone you found neutral or slightly unpleasant.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>For things you’ll do together, like sharing a flat or starting a business, liking each other really does matter.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Liking is about warmth toward you. The halo effect is one good trait spreading to all the others.</p><a class="near g-memory" href="bias-38.html"><img src="images/biases/thumbs/38.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Halo Effect</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>A salesperson discovers you both support the same football club and you end up paying more than planned. What happened?</b></p><p>Liking bias triggered by similarity. Perceived similarity increases liking, and liking transfers to the person’s offer.</p></li><li><p><b>Why are ‘party plan’ sales (like Tupperware parties) so effective?</b></p><p>The seller is a friend, so declining feels like a personal rejection. The host’s friendship replaces evaluation of the product with social liking and obligation.</p></li><li><p><b>You are evaluating two job candidates; one is charming and shares your hobbies. What is the best guard against liking bias?</b></p><p>Use a structured interview with pre-set criteria and scoring. Structured, criteria-based scoring limits the halo of personal rapport.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":22,"title":"Liking Bias","category":"social","quiz":[{"q":"A salesperson discovers you both support the same football club and you end up paying more than planned. What happened?","options":["Liking bias triggered by similarity","The anchor effect","Reciprocity","Authority bias"],"answer":0,"why":"Perceived similarity increases liking, and liking transfers to the person’s offer."},{"q":"Why are ‘party plan’ sales (like Tupperware parties) so effective?","options":["The products are cheaper","There is no time pressure","The seller is a friend, so declining feels like a personal rejection","Guests are wealthier"],"answer":2,"why":"The host’s friendship replaces evaluation of the product with social liking and obligation."},{"q":"You are evaluating two job candidates; one is charming and shares your hobbies. What is the best guard against liking bias?","options":["Ask the charming candidate more questions","Use a structured interview with pre-set criteria and scoring","Trust your instinct","Hire both"],"answer":1,"why":"Structured, criteria-based scoring limits the halo of personal rapport."}],"probes":["Who do I trust mainly because I like them?","How do sales teams manufacture liking?","How do structured interviews counter liking bias?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":22,"title":"Liking Bias","category":"social","quiz":[{"q":"A salesperson discovers you both support the same football club and you end up paying more than planned. What happened?","options":["Liking bias triggered by similarity","The anchor effect","Reciprocity","Authority bias"],"answer":0,"why":"Perceived similarity increases liking, and liking transfers to the person’s offer."},{"q":"Why are ‘party plan’ sales (like Tupperware parties) so effective?","options":["The products are cheaper","There is no time pressure","The seller is a friend, so declining feels like a personal rejection","Guests are wealthier"],"answer":2,"why":"The host’s friendship replaces evaluation of the product with social liking and obligation."},{"q":"You are evaluating two job candidates; one is charming and shares your hobbies. What is the best guard against liking bias?","options":["Ask the charming candidate more questions","Use a structured interview with pre-set criteria and scoring","Trust your instinct","Hire both"],"answer":1,"why":"Structured, criteria-based scoring limits the halo of personal rapport."}],"probes":["Who do I trust mainly because I like them?","How do sales teams manufacture liking?","How do structured interviews counter liking bias?"],"when":"I really like the person who’s selling to me","then":"I’ll sleep on it before I say yes."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>

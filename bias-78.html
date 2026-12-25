@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=506131f0">
+<link rel="stylesheet" href="assets/css/site.css?v=78521051">
 </head>
 <body class="g-memory" data-bias-id="78">
 <a class="skip" href="#read">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="ch" style="--len:13;--hero:#91cef1">
     <header class="top on-colour">
     <a class="name" href="./">Errata</a>
-    <a class="nr" href="./#all">All 99</a>
-    <a class="nr far" href="./#try">Experiments</a>
-    <a class="nr far" href="dashboard.html">Progress</a>
+    <a class="nr far" href="./">All 99</a>
+    <a class="nr far" href="experiments.html">Experiments</a>
+    <a class="nr" href="dashboard.html">My plan</a>
     <button class="nr" type="button" data-jump>Search</button>
     <button class="nr far" type="button" data-open-key>AI key</button>
 </header>
@@ -38,14 +38,27 @@
     </div>
 </div>
 
-<section class="band cols how" id="read">
+<section class="band key" id="read"><h2>Your memory edits as it plays back. Keep the original.</h2></section>
+<section class="band cols how">
     <div><h2>Memory rewrites itself</h2><p>Memory is not a recording but a reconstruction. Each time we recall a belief, we rebuild it under the influence of what we think now. As a result, we underestimate how much our views have changed, and we fail to learn from past errors.</p></div>
     <aside><h3>From the research</h3><p>Neisser and Harsch found that after almost three years, many participants’ memories of where they heard about Challenger were very different from their original reports — but confidence stayed high.</p></aside>
 </section>
+<section class="band daily"><h2>Where you’ll meet it</h2><div class="scenes"><div><h3>Relationships</h3><p>“You said you’d do it!” “I never said that!”</p><p class="move"><b>Do this</b>You may both be sincere. Put agreements in a message.</p></div><div><h3>Your past self</h3><p>You’ve always believed what you believe now.</p><p class="move"><b>Do this</b>Find an old diary, post or email, and say hello to someone else.</p></div><div><h3>Childhood</h3><p>You remember that day perfectly.</p><p class="move"><b>Do this</b>Ask a sibling to tell you the same day. Enjoy the differences.</p></div></div></section>
+<section class="plan">
+    <div class="card"><h2>Your plan</h2><p>If I’d swear that’s how it was, <b>I’ll look for something written down at the time.</b></p><button class="btn" type="button" id="keep" aria-pressed="false">Add to my plan</button></div>
+    <div class="side"><div><h3>Ask yourself</h3><p class="q">Do I remember it, or do I remember telling it?</p></div><div><h3>Try this week</h3><p>Write three sentences every evening: what happened, what you thought, what you expect. Read them in a month.</p></div></div>
+</section>
+<section class="band life"><div class="cols"><div><h2>Now use it on your own life</h2><p class="sub">Tell the AI mentor what’s going on. It has read this chapter and answers for your situation.</p></div>
+    <div><label class="sr-only" for="life">Your situation</label><textarea id="life" rows="4" maxlength="1500" placeholder="A decision, an argument, something you’re about to buy"></textarea>
+    <div class="acts"><button class="btn" type="button" data-job="check">Check my situation</button><button class="btn line" type="button" data-job="plan">Fit the plan to me</button><button class="btn line" type="button" data-job="practise">Practise in a role-play</button></div></div></div></section>
 <section class="band case"><h2>The classic case</h2><p>Gregory Markus (1986) compared people’s political attitudes in 1973 and 1982. When asked in 1982 what they had believed in 1973, their answers matched their 1982 views more than their actual 1973 views. After the Challenger disaster, Neisser and Harsch (1992) found ‘flashbulb’ memories changed substantially over time — though people remained confident.</p></section>
 <section class="band cols">
     <div><h2>What to do about it</h2><ul class="moves" style="margin-top:28px"><li>Keep a decision journal recording beliefs and reasons at the time.</li><li>Compare your predictions with outcomes regularly.</li><li>Treat vivid memories as reconstructions, not recordings.</li></ul></div>
     <div class="tell"><h2>How to catch it</h2><p>Look for records of what you actually thought before. If they surprise you, your memory has been rewritten.</p></div>
+</section>
+<section class="band cols">
+    <div class="tell"><h2>When it’s fine</h2><p>For the feeling and the meaning of your life, memory is good enough. For facts and fairness, it isn’t.</p></div>
+    <div class="tell"><h2>Easily confused with</h2><p>Hindsight bias rewrites what you predicted. This rewrites what you believed.</p><a class="near g-memory" href="bias-14.html"><img src="images/biases/thumbs/14.webp" alt="" width="400" height="497" loading="lazy" decoding="async"><b>Hindsight Bias</b></a></div>
 </section>
 <section class="band quiz" id="test"><h2>Three questions</h2><div id="quiz">
     <noscript><ol><li><p><b>In Markus’ study, how did people recall their political views from nine years earlier?</b></p><p>As closer to their current views than they actually were. Memory reconstructed past beliefs to match present ones.</p></li><li><p><b>What did Neisser and Harsch find about ‘flashbulb’ memories of the Challenger disaster?</b></p><p>They changed substantially, yet people remained confident. Vivid memories feel accurate but are reconstructed and often wrong.</p></li><li><p><b>What is the most effective tool against falsification of history in your decisions?</b></p><p>A decision journal written at the time of each decision. Written records preserve what you actually believed, enabling real learning.</p></li></ol></noscript>
@@ -69,16 +82,17 @@
     <div><h2>You’ll fall for them again tomorrow.</h2>
     <p>Knowing a bias doesn’t switch it off. It buys you a second to ask a better question. The chapters follow Rolf Dobelli’s <em>The Art of Thinking Clearly</em>, with original explanations, cases and questions.</p></div>
     <ul>
-        <li><a href="./#all">All 99 biases</a></li>
+        <li><a href="./">All 99 biases</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
         <li><a href="bias-1.html" data-random>Take me to a random one</a></li>
-        <li><a href="dashboard.html">Your progress</a></li>
+        <li><a href="dashboard.html">My plan and progress</a></li>
         <li><button type="button" data-open-key>AI key</button></li>
         <li class="theme"><button type="button" data-theme-set="">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></li>
     </ul>
 </footer>
-<script type="application/json" id="chapter-data">{"id":78,"title":"Falsification of History","category":"memory","quiz":[{"q":"In Markus’ study, how did people recall their political views from nine years earlier?","options":["As more extreme","They couldn’t recall at all","Accurately","As closer to their current views than they actually were"],"answer":3,"why":"Memory reconstructed past beliefs to match present ones."},{"q":"What did Neisser and Harsch find about ‘flashbulb’ memories of the Challenger disaster?","options":["Only details of time changed","They were perfectly stable","People forgot entirely","They changed substantially, yet people remained confident"],"answer":3,"why":"Vivid memories feel accurate but are reconstructed and often wrong."},{"q":"What is the most effective tool against falsification of history in your decisions?","options":["Repeating your reasoning aloud","A decision journal written at the time of each decision","Asking colleagues years later","Trusting your memory"],"answer":1,"why":"Written records preserve what you actually believed, enabling real learning."}],"probes":["Set up a decision-journal template for me.","How reliable are eyewitness memories?","How has my thinking changed without me noticing?"]}</script>
-<script src="assets/data/index.js?v=506131f0"></script>
-<script src="assets/js/core.js?v=506131f0"></script>
-<script src="assets/js/chapter.js?v=506131f0"></script>
+<script type="application/json" id="chapter-data">{"id":78,"title":"Falsification of History","category":"memory","quiz":[{"q":"In Markus’ study, how did people recall their political views from nine years earlier?","options":["As more extreme","They couldn’t recall at all","Accurately","As closer to their current views than they actually were"],"answer":3,"why":"Memory reconstructed past beliefs to match present ones."},{"q":"What did Neisser and Harsch find about ‘flashbulb’ memories of the Challenger disaster?","options":["Only details of time changed","They were perfectly stable","People forgot entirely","They changed substantially, yet people remained confident"],"answer":3,"why":"Vivid memories feel accurate but are reconstructed and often wrong."},{"q":"What is the most effective tool against falsification of history in your decisions?","options":["Repeating your reasoning aloud","A decision journal written at the time of each decision","Asking colleagues years later","Trusting your memory"],"answer":1,"why":"Written records preserve what you actually believed, enabling real learning."}],"probes":["Set up a decision-journal template for me.","How reliable are eyewitness memories?","How has my thinking changed without me noticing?"],"when":"I’d swear that’s how it was","then":"I’ll look for something written down at the time."}</script>
+<script src="assets/data/index.js?v=78521051"></script>
+<script src="assets/js/core.js?v=78521051"></script>
+<script src="assets/js/chapter.js?v=78521051"></script>
 </body>
 </html>
