@@ -7,6 +7,16 @@
 
     // ------------------------------------------------------------ ask about your situation
     const form = $('#find'), box = $('#found'), said = $('#situation');
+    // The reply is private notes, "Answer:", then lines of "id | sentence" (or a name in place of the id).
+    function matches(text) {
+        const seen = new Set();
+        return text.split(/^\W*Answer\W*$/im).pop().split('\n').map(l => {
+            const m = /^[\s*#-]*([^|]{1,60}?)[\s*]*\|\s*(.+)$/.exec(l);
+            if (!m || /^notes/i.test(m[1])) return null;
+            const name = m[1].toLowerCase(), b = /^\d+$/.test(m[1]) ? entry(m[1]) : index().find(x => name.includes(x.title.toLowerCase()));
+            return b && !seen.has(b.id) && seen.add(b.id) ? [b, m[2].replace(/\*\*/g, '')] : null;
+        }).filter(Boolean).slice(0, 3);
+    }
     form.addEventListener('submit', async e => {
         e.preventDefault();
         const t = said.value.trim(), go = form.querySelector('.btn');
@@ -14,10 +24,11 @@
         go.disabled = true; go.textContent = 'Looking…';
         try {
             if ((await CBH.aiState()) === 'none') { const err = new Error(); err.code = 'NO_KEY'; throw err; }
-            const text = await CBH.chat([{ role: 'user', content: t.slice(0, 1500) }], { mode: 'find', maxTokens: 500 });
-            const hits = text.split('\n').map(l => /^\W*(\d{1,2})\W*[|:]\s*(.+)$/.exec(l.trim())).filter(m => m && entry(m[1])).slice(0, 3);
+            const ask = () => CBH.chat([{ role: 'user', content: t.slice(0, 1500) }], { mode: 'find', maxTokens: 700 });
+            let hits = matches(await ask());
+            if (!hits.length) hits = matches(await ask());
             if (!hits.length) throw new Error('No clear match came back. Try adding a detail or two.');
-            box.innerHTML = '<ul>' + hits.map(m => { const b = entry(m[1]); return `<li class="g-${b.category}"><a href="${CBH.href(b.id)}"><img src="${CBH.thumb(b.id)}" alt=""><span><b>${CBH.esc(b.title)}</b>${CBH.esc(m[2].replace(/\*\*/g, ''))}</span></a></li>`; }).join('') + '</ul>';
+            box.innerHTML = '<ul>' + hits.map(([b, why]) => { return `<li class="g-${b.category}"><a href="${CBH.href(b.id)}"><img src="${CBH.thumb(b.id)}" alt=""><span><b>${CBH.esc(b.title)}</b>${CBH.esc(why)}</span></a></li>`; }).join('') + '</ul>';
         } catch (err) {
             const ex = UI.explain(err, 'This');
             box.innerHTML = `<p>${CBH.esc(ex.text)}</p>`;
